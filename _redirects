@@ -1,0 +1,26 @@
+/quote      /enquiry   301
+/quote/*    https://bbb-quotes.netlify.app/q/:splat   200
+/q/*  https://bbb-quotes.netlify.app/q/:splat  200
+# Other domains and www all go to the main address
+https://bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://www.bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://www.bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://travelfairygodmother.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://travelfairygodmother.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://www.travelfairygodmother.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://www.travelfairygodmother.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://travelfairygodmother.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://travelfairygodmother.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://www.travelfairygodmother.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://www.travelfairygodmother.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+https://www.bibbidibobbidibonni.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+http://www.bibbidibobbidibonni.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat  301!
+
+# Old and short addresses
+/home  /  301
+/blog  /travel-guides  301
+/guides  /travel-guides  301
+/quote  /enquiry  301
+/free-quote  /enquiry  301
+/destinations  /#destinations  301
