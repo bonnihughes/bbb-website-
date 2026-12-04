@@ -45,31 +45,35 @@
 
   <main id="main">
   <style>
-    .qz{max-width:880px;margin:0 auto;padding:clamp(40px,6vw,80px) 24px clamp(56px,7vw,96px)}
-    .qz-card{background:linear-gradient(135deg,#fffdf8,#fbf3e2);border:1.5px solid rgba(233,196,144,.85);border-radius:8px 22px 22px 8px;box-shadow:inset 14px 0 18px -14px rgba(120,86,30,.35),0 0 0 6px rgba(233,196,144,.1),0 0 40px 4px rgba(233,196,144,.25);padding:clamp(26px,4vw,48px)}
-    .qz-progress{display:flex;gap:6px;margin-bottom:22px}
-    .qz-progress i{flex:1;height:5px;border-radius:5px;background:#ecdcbc}
-    .qz-progress i.on{background:linear-gradient(90deg,#c99a45,#f3d98f)}
-    .qz-chapter{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#b07f2c;font-size:18px;margin:0 0 6px}
-    .qz h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(25px,3.4vw,36px);line-height:1.2;color:#1d1338;margin:0 0 22px}
-    .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-    .qz-opts button{display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:14px 18px;border:1.5px solid #d9d2ea;border-radius:16px;background:#fff;color:#1d1338;font:500 16px/1.4 Poppins,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-    .qz-opts button b{font-size:22px;line-height:1}
-    .qz-opts button:hover{border-color:#e9c490;box-shadow:0 0 0 4px rgba(233,196,144,.2);transform:translateY(-1px)}
+    .qz-wrap{background:rgb(244,250,252);border-bottom:1px solid rgb(230,227,239)}
+    .qz{max-width:1040px;margin:0 auto;padding:clamp(40px,6vw,80px) 24px clamp(56px,7vw,96px)}
+    .qz-card{background:#fff;border:1px solid rgb(230,227,239);border-radius:16px;overflow:hidden}
+    .qz-q{padding:clamp(26px,4vw,48px)}
+    .qz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+    .qz-eyebrow{font-family:"Playfair Display SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.05em;color:rgb(70,52,154);margin:0}
+    .qz-bar{flex:0 0 160px;height:6px;border-radius:6px;background:rgb(236,231,243);overflow:hidden}
+    .qz-bar span{display:block;height:100%;background:rgb(29,19,56);border-radius:6px;transition:width .3s}
+    .qz h2{font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1.14;letter-spacing:-.022em;color:rgb(29,19,56);margin:0 0 24px;text-wrap:balance}
+    .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .qz-opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:62px;padding:14px 18px;border:1.5px solid rgb(29,19,56);border-radius:999px;background:#fff;color:rgb(29,19,56);font:500 16px/1.35 Poppins,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+    .qz-opts button::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+    .qz-opts button:hover{background:rgb(255,211,234)}
     .qz-opts button:focus-visible,.qz-nav button:focus-visible,.qz a:focus-visible{outline:3px solid #ffd3ea;outline-offset:2px}
-    .qz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:14.5px;color:#6b6283}
-    .qz-nav button{background:none;border:0;color:#1d1338;font:500 14.5px Poppins,system-ui,sans-serif;text-decoration:underline;text-decoration-color:#e9c490;text-underline-offset:3px;cursor:pointer;min-height:44px}
-    .qz-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(20px,3vw,36px);align-items:start}
-    .qz-result img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-    .qz-result p{font-size:17px;line-height:1.7;margin:0 0 12px;color:#3d3558}
-    .qz-result ul{margin:0 0 18px;padding-left:20px;display:grid;gap:6px;font-size:16px;line-height:1.55;list-style:disc}
-    .qz-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#1d1338;color:#fff!important;font-weight:600;font-size:16px;text-decoration:none}
-    .qz-also{margin-top:14px;font-size:14.5px}
-    .qz-also a{color:#1d1338;text-decoration:underline;text-decoration-color:#e9c490;text-underline-offset:3px}
+    .qz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:14.5px}
+    .qz-nav button{background:none;border:0;padding:0;color:rgb(29,19,56);font:500 15px Poppins,system-ui,sans-serif;border-bottom:1.5px solid #e9c490;cursor:pointer;min-height:32px}
+    .qz-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .qz-res .ph{min-height:300px;position:relative}
+    .qz-res .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0!important;box-shadow:none!important;border-radius:0}
+    .qz-res .tx{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+    .qz-res .tx>p{font-size:17px;line-height:1.7;margin:0;color:rgb(61,53,88)}
+    .qz-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .qz-tags li{padding:8px 14px;border-radius:999px;background:rgb(255,211,234);color:rgb(29,19,56);font-size:14px;font-weight:500}
+    .qz-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+    .qz-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:rgb(29,19,56);color:#fff!important;font-weight:600;font-size:16px;text-decoration:none}
+    .qz-sec{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgb(29,19,56);color:rgb(29,19,56)!important;font-weight:600;font-size:15px;text-decoration:none}
+    .qz-also{margin:6px 0 0;padding-top:16px;border-top:1px solid rgb(236,231,243);font-size:15px;color:rgb(61,53,88)}
+    .qz-also a{color:rgb(29,19,56);font-weight:600;border-bottom:1.5px solid #e9c490;text-decoration:none}
     .qz [hidden]{display:none!important}
-    .qz-step{animation:qzIn .45s ease both}
-    @keyframes qzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){.qz-step{animation:none}}
   </style>
 
   <section aria-labelledby="quiz-h" style="background: rgb(29, 19, 56); color: rgb(221, 214, 245);">
@@ -81,61 +85,59 @@
     </div>
   </section>
 
-  <section class="qz" aria-live="polite">
+  <section class="qz-wrap" aria-live="polite"><div class="qz">
     <div class="qz-card" data-quiz>
-      <noscript><p>The quiz needs JavaScript. You can <a href="/enquiry">send me your ideas here</a> instead.</p></noscript>
+      <noscript><p style="padding:32px">The quiz needs JavaScript. You can <a href="/enquiry">send me your ideas here</a> instead.</p></noscript>
     </div>
-  </section>
+  </div></section>
 </main>
 <script>
 (function(){
   var box=document.querySelector('[data-quiz]');if(!box)return;
   var Q=[
     {t:'Who is coming on this adventure?',o:[
-      ['🧸','Little ones under 5',{dlp:3,wdw:1,dcl:2,uni:0}],
-      ['🎒','School-age children',{dlp:2,wdw:3,dcl:2,uni:1}],
-      ['🎢','Teens who love a thrill',{dlp:1,wdw:2,dcl:1,uni:3}],
-      ['🥂','Just us grown-ups',{dlp:2,wdw:1,dcl:2,uni:2}]]},
+      ['','Little ones under 5',{dlp:3,wdw:1,dcl:2,uni:0}],
+      ['','School-age children',{dlp:2,wdw:3,dcl:2,uni:1}],
+      ['','Teens who love a thrill',{dlp:1,wdw:2,dcl:1,uni:3}],
+      ['','Just us grown-ups',{dlp:2,wdw:1,dcl:2,uni:2}]]},
     {t:'How long can you get away?',o:[
-      ['🌙','A long weekend, up to 5 nights',{dlp:3,wdw:0,dcl:1,uni:0}],
-      ['🗓️','About a week',{dlp:2,wdw:1,dcl:3,uni:1}],
-      ['☀️','Two weeks or more',{dlp:0,wdw:3,dcl:1,uni:3}]]},
+      ['','A long weekend, up to 5 nights',{dlp:3,wdw:0,dcl:1,uni:0}],
+      ['','About a week',{dlp:2,wdw:1,dcl:3,uni:1}],
+      ['','Two weeks or more',{dlp:0,wdw:3,dcl:1,uni:3}]]},
     {t:'How do you feel about getting there?',o:[
-      ['🚆','No long flights, train or drive please',{dlp:4,wdw:0,dcl:1,uni:0}],
-      ['✈️','A short flight is fine',{dlp:2,wdw:0,dcl:2,uni:0}],
-      ['🌍','Happy to fly long-haul',{dlp:0,wdw:3,dcl:2,uni:3}]]},
+      ['','No long flights, train or drive please',{dlp:4,wdw:0,dcl:1,uni:0}],
+      ['','A short flight is fine',{dlp:2,wdw:0,dcl:2,uni:0}],
+      ['','Happy to fly long-haul',{dlp:0,wdw:3,dcl:2,uni:3}]]},
     {t:'Your dream day looks like…',o:[
-      ['🏰','Castles, characters and parades',{dlp:3,wdw:3,dcl:1,uni:0}],
-      ['⚡','Big thrills and movie worlds',{dlp:0,wdw:1,dcl:0,uni:4}],
-      ['🌊','Sea views, shows and being looked after',{dlp:0,wdw:0,dcl:4,uni:0}],
-      ['🌴','Sunshine, pools and a bit of everything',{dlp:0,wdw:3,dcl:2,uni:2}]]},
+      ['','Castles, characters and parades',{dlp:3,wdw:3,dcl:1,uni:0}],
+      ['','Big thrills and movie worlds',{dlp:0,wdw:1,dcl:0,uni:4}],
+      ['','Sea views, shows and being looked after',{dlp:0,wdw:0,dcl:4,uni:0}],
+      ['','Sunshine, pools and a bit of everything',{dlp:0,wdw:3,dcl:2,uni:2}]]},
     {t:'And the budget feels like…',o:[
-      ['💛','Keep it sensible',{dlp:3,wdw:1,dcl:0,uni:1}],
-      ['💜','Somewhere in the middle',{dlp:2,wdw:2,dcl:1,uni:2}],
-      ['✨','A once-in-a-lifetime treat',{dlp:0,wdw:2,dcl:3,uni:2}]]}
+      ['','Keep it sensible',{dlp:3,wdw:1,dcl:0,uni:1}],
+      ['','Somewhere in the middle',{dlp:2,wdw:2,dcl:1,uni:2}],
+      ['','A once-in-a-lifetime treat',{dlp:0,wdw:2,dcl:3,uni:2}]]}
   ];
   var R={
     dlp:{name:'Disneyland Paris',img:'/images/bbb-dlp-143674.jpg',alt:'The Disneyland Hotel at Disneyland Paris',
       intro:'Your story begins just a train ride away. Disneyland Paris is pure fairytale, close enough for a short break and magical enough to feel like a world away.',
-      pts:['Two parks, Disneyland Park and Disney Adventure World','Easy to reach by Eurostar, a short flight or the car','Perfect for little ones and first Disney trips','I visit every month, so my tips are always up to date'],link:'/disneyland-paris'},
-    wdw:{name:'Walt Disney World, Florida',img:'/images/bbb-wdw-main-street-castle.jpg',alt:'Main Street and Cinderella Castle at Walt Disney World',
+      pts:['Two Disney parks','Eurostar, fly or drive','Great for little ones','Short breaks welcome'],link:'/disneyland-paris'},
+    wdw:{name:'Walt Disney World',img:'/images/bbb-wdw-main-street-castle.jpg',alt:'Main Street and Cinderella Castle at Walt Disney World',
       intro:'Yours is the big one. Four theme parks, sunshine and a fortnight of magic in Orlando, the trip families talk about for years.',
-      pts:['Four theme parks plus two water parks','Two weeks gives time for rest days by the pool','Easy to add Universal Orlando or the beach','I plan the parks, dining and Lightning Lane for you'],link:'/walt-disney-world'},
+      pts:['Four theme parks','Two water parks','Florida sunshine','Add Universal or the beach'],link:'/walt-disney-world'},
     dcl:{name:'A Disney cruise',img:'/images/bbb-dcl-mickey-funnel.jpg',alt:'A Disney Cruise Line ship funnel with Mickey ears',
       intro:'Set sail on your next chapter. A Disney cruise is magic with a sea view, where everyone is looked after and nobody has to plan the day.',
-      pts:['Kids’ clubs, adult-only spaces and nightly shows','A new themed restaurant every evening','Sail the Caribbean, Europe, Alaska and more','Can pair with a Walt Disney World stay'],link:'/disney-cruise-line'},
+      pts:['Kids’ clubs','Broadway-style shows','New restaurant each night','Pairs with Walt Disney World'],link:'/disney-cruise-line'},
     uni:{name:'Universal Orlando',img:'/images/bbb-universal-globe.jpg',alt:'The Universal globe at Universal Orlando',
       intro:'Your adventure is all about the thrills. Universal Orlando brings movie worlds to life, from wizards to dinosaurs, with rides your teens will rave about.',
-      pts:['The Wizarding World of Harry Potter','Epic Universe, the newest park','Big rollercoasters and movie-themed lands','Easy to combine with Walt Disney World'],link:'/universal'}
+      pts:['Wizarding World','Epic Universe','Big thrills','Pairs with Walt Disney World'],link:'/universal'}
   };
   var step=0,ans=[];
-  var steps=['Chapter one','Chapter two','Chapter three','Chapter four','Chapter five'];
-  function bar(n){var h='<div class="qz-progress" aria-hidden="true">';for(var i=0;i<5;i++)h+='<i class="'+(i<n?'on':'')+'"></i>';return h+'</div>';}
   function show(){
     if(step>=Q.length)return result();
-    var q=Q[step],h='<div class="qz-step">'+bar(step+1)+'<p class="qz-chapter">'+steps[step]+' of five</p><h2>'+q.t+'</h2><div class="qz-opts">';
-    q.o.forEach(function(o,i){h+='<button type="button" data-i="'+i+'"><b aria-hidden="true">'+o[0]+'</b><span>'+o[1]+'</span></button>';});
-    h+='</div><div class="qz-nav">'+(step?'<button type="button" data-back>← Back</button>':'<span></span>')+'<span>Question '+(step+1)+' of 5</span></div></div>';
+    var q=Q[step],h='<div class="qz-q"><div class="qz-top"><p class="qz-eyebrow">Question '+(step+1)+' of 5</p><div class="qz-bar" aria-hidden="true"><span style="width:'+((step+1)*20)+'%"></span></div></div><h2>'+q.t+'</h2><div class="qz-opts">';
+    q.o.forEach(function(o,i){h+='<button type="button" data-i="'+i+'">'+o[1]+'</button>';});
+    h+='</div><div class="qz-nav">'+(step?'<button type="button" data-back>Back</button>':'<span></span>')+'<span></span></div></div>';
     box.innerHTML=h;
     var first=box.querySelector('.qz-opts button');if(first&&step)first.focus();
   }
@@ -144,12 +146,12 @@
     ans.forEach(function(a,i){var w=Q[i].o[a][2];for(var k in w)sc[k]+=w[k];});
     var order=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});
     var top=order[0],r=R[top],alt=R[order[1]];
-    var h='<div class="qz-step">'+bar(5)+'<p class="qz-chapter">The end of the quiz, the start of your story</p><h2>Your adventure is… '+r.name+'</h2><div class="qz-result"><img src="'+r.img+'" alt="'+r.alt+'"><div><p>'+r.intro+'</p><ul>';
+    var h='<div class="qz-res"><div class="ph"><img src="'+r.img+'" alt="'+r.alt+'"></div><div class="tx"><p class="qz-eyebrow">Your adventure is</p><h2 style="margin:0">'+r.name+'</h2><p>'+r.intro+'</p><ul class="qz-tags">';
     r.pts.forEach(function(p){h+='<li>'+p+'</li>';});
-    h+='</ul><a class="qz-cta" href="/enquiry?quiz='+top+'">Start planning '+(top==='dcl'?'my cruise':'this trip')+'</a><p class="qz-also">Also a lovely fit: <a href="'+alt.link+'">'+alt.name+'</a> · <a href="'+r.link+'">Read more about '+r.name+'</a></p></div></div><div class="qz-nav"><button type="button" data-restart>Take the quiz again</button><span></span></div></div>';
+    h+='</ul><div class="qz-btns"><a class="qz-cta" href="/enquiry?quiz='+top+'">Plan '+(top==='dcl'?'my cruise':'this trip')+' with me</a><a class="qz-sec" href="'+r.link+'">Find out more</a></div><p class="qz-also">Also a lovely fit for you: <a href="'+alt.link+'">'+alt.name+'</a></p><div class="qz-nav" style="margin-top:0"><button type="button" data-restart>Start the quiz again</button><span></span></div></div></div>';
     box.innerHTML=h;
     try{window.dataLayer&&dataLayer.push({event:'quiz_result',quiz_result:top})}catch(e){}
-    if(window.bbbBurst){var b=box.getBoundingClientRect();setTimeout(function(){window.bbbBurst(b.left+b.width/2,b.top+80,26,120)},150);}
+    if(window.bbbBurst){var b=box.getBoundingClientRect();setTimeout(function(){window.bbbBurst(b.left+b.width*0.7,b.top+90,22,110)},150);}
     box.querySelector('h2').setAttribute('tabindex','-1');box.querySelector('h2').focus();
   }
   box.addEventListener('click',function(e){
