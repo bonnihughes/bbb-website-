@@ -148,7 +148,7 @@
       hero.appendChild(s);
     }
   }
-  function start() { sky(); watchThanks(); twinkle(); setTimeout(twinkle, 1500); chapters(); snow(); night(); }
+  function start() { sky(); watchThanks(); twinkle(); setTimeout(twinkle, 1500); chapters(); night(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
