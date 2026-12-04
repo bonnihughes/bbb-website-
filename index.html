@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head>
+<script>try{if(sessionStorage.getItem('bbb-intro-seen'))document.documentElement.classList.add('bbb-seen')}catch(e){}</script><style>html.bbb-seen #bbb-intro{display:none}</style>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('bbb-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}</script><!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NV3C6N7N');</script><!-- End Google Tag Manager --><script src="/consent.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +13,7 @@
 .scp3:hover { color: rgb(29, 19, 56) !important; }
 .scp4:hover { color: rgb(255, 255, 255) !important; }
 .scp5:hover { color: rgb(233, 196, 144) !important; }
-.scp6:hover { color: rgb(70, 52, 154) !important; }</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><meta name="description" content="Independent UK Disney travel agent and monthly Disneyland Paris visitor. Free planning, no booking fees, ABTA and ATOL protected. Message Bonni today."><link rel="canonical" href="https://bibbidibobbidibonni.co.uk/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Bibbidi Bobbidi Bonni"><meta property="og:title" content="Disney Travel Agent UK | Bibbidi Bobbidi Bonni"><meta property="og:description" content="Stress-free Disney holiday planning for busy UK families. Free service, ABTA and ATOL protected."><meta property="og:image" content="https://bibbidibobbidibonni.co.uk/images/bbb-bonni-dlp-8863a6.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&amp;family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"><style>
+.scp6:hover { color: rgb(70, 52, 154) !important; }</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><meta name="description" content="Independent UK Disney travel agent and monthly Disneyland Paris visitor. Free planning, no booking fees, ABTA and ATOL protected. Message Bonni today."><link rel="canonical" href="https://bibbidibobbidibonni.co.uk/"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:site_name" content="Bibbidi Bobbidi Bonni"><meta property="og:title" content="Disney Travel Agent UK | Bibbidi Bobbidi Bonni"><meta property="og:description" content="Stress-free Disney holiday planning for busy UK families. Free service, ABTA and ATOL protected."><meta property="og:image" content="https://bibbidibobbidibonni.co.uk/images/bbb-bonni-dlp-8863a6.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&amp;family=Playfair+Display:ital@1&amp;family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"><style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: #4a4266; font-family: Poppins, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { margin: 0; font-weight: 400; color: #1d1338; }
@@ -269,6 +270,164 @@
 }
 </script><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"></head>
 <body><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NV3C6N7N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+<!-- Storybook opening (home page only, once per visit) -->
+<style>
+#bbb-intro{--navy:#1d1338;--deep:#120b26;--blush:#ffd3ea}
+
+#bbb-intro{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#2a1d55 0%,var(--navy) 45%,var(--deep) 100%);overflow:hidden;transition:opacity .8s ease,visibility .8s}
+#bbb-intro.done{opacity:0;visibility:hidden}
+#bbb-intro .stars{position:absolute;inset:0;pointer-events:none}
+#bbb-intro .star{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:bbb-tw 3s ease-in-out infinite}
+@keyframes bbb-tw{50%{opacity:.95;transform:scale(1.4)}}
+#bbb-intro .dust{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,#fff6d8 0%,#e9c490 50%,transparent 75%);animation:bbb-rise linear infinite;pointer-events:none;opacity:0}
+@keyframes bbb-rise{10%{opacity:.9}90%{opacity:.6}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+#bbb-intro .aura{position:absolute;width:min(110vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(233,196,144,.42) 0%,rgba(233,196,144,.12) 40%,transparent 68%);animation:bbb-glow 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes bbb-glow{50%{transform:scale(1.08);opacity:.8}}
+#bbb-intro .stage{position:relative;perspective:1800px;display:grid;justify-items:center;gap:26px;transition:transform 1s ease,opacity 1s ease}
+#bbb-intro.reveal .stage{transform:scale(1.35);opacity:0}
+#bbb-intro .book{position:relative;width:min(68vw,320px);aspect-ratio:3/4;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(10deg) rotateZ(-2deg);cursor:pointer;animation:bbb-float 4s ease-in-out infinite}
+#bbb-intro .book:focus-visible{outline:3px solid var(--blush);outline-offset:10px;border-radius:8px}
+@keyframes bbb-float{50%{translate:0 -8px}}
+#bbb-intro.ready .book{transition:transform .9s ease}
+#bbb-intro.open .book{transform:rotateX(0) rotateZ(0) translateX(50%);animation:none}
+#bbb-intro /* the back board and gilded page block */
+.base{position:absolute;inset:-6px -10px -8px -4px;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#8a5d1c,#c99a45 50%,#7a5016);box-shadow:0 34px 70px rgba(0,0,0,.55)}
+#bbb-intro .edges{position:absolute;inset:2px -6px 2px auto;width:10px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(0deg,#fff7e3 0 1px,#e8d3a6 1px 2px);box-shadow:inset 0 0 0 1px #c9a35a}
+#bbb-intro /* inner page */
+.page{opacity:0;visibility:hidden;position:absolute;inset:0;border-radius:3px 10px 10px 3px;background:radial-gradient(ellipse at 60% 40%,#fffaf0 0%,#f6ead0 70%,#ead6ad 100%);box-shadow:inset 8px 0 14px -6px rgba(120,80,20,.35);display:grid;align-content:start;justify-items:center;text-align:center;padding:30% 16% 16%;gap:12px}
+#bbb-intro.open .page{opacity:1;visibility:visible;transition:opacity .4s ease .25s}
+#bbb-intro .page .c{position:absolute;width:24%;color:#c99a45}
+#bbb-intro .page .head{font-family:"Playfair Display SC",Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(24px,6.5vw,33px);line-height:1.1;margin:0;opacity:0;transform:translateY(8px);transition:all .7s ease .9s}
+#bbb-intro .page .sub{display:block;margin-top:10px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:.62em;color:var(--navy)}
+#bbb-intro .page .sign{position:absolute;right:15%;bottom:19%;text-align:right;margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--navy);font-size:clamp(15px,4.2vw,17px);opacity:0;transition:opacity .7s ease 1.2s}
+#bbb-intro.open .page .head,#bbb-intro.open .page .sign{opacity:1;transform:none}
+#bbb-intro /* fluttering pages */
+.leaf{position:absolute;inset:1px 0 1px 0;transform-origin:left center;border-radius:2px 8px 8px 2px;background:linear-gradient(90deg,#efe0bd,#fbf3e1 20%,#f6ead0);box-shadow:inset 0 0 0 1px #e2cd9e;-webkit-backface-visibility:hidden;backface-visibility:hidden;opacity:0}
+#bbb-intro.ready .leaf{transition:transform 1s cubic-bezier(.5,.05,.3,1),opacity .2s}
+#bbb-intro.open .leaf{opacity:1;transform:rotateY(-168deg)}
+#bbb-intro.open .l1{transition-delay:.35s,.35s}#bbb-intro.open .l2{transition-delay:.55s,.55s}#bbb-intro.open .l3{transition-delay:.75s,.75s}
+#bbb-intro /* the golden cover */
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(0deg);z-index:2}
+#bbb-intro.ready .cover{transition:transform 1.3s cubic-bezier(.6,.05,.3,1)}
+#bbb-intro.open .cover{transform:rotateY(-172deg)}
+#bbb-intro .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:4px 12px 12px 4px;overflow:hidden}
+#bbb-intro .front{background:
+  radial-gradient(ellipse at 30% 20%,rgba(255,248,220,.65) 0%,transparent 45%),
+  radial-gradient(ellipse at 75% 85%,rgba(110,70,15,.45) 0%,transparent 55%),
+  linear-gradient(135deg,#f3dc9b 0%,#d6a94f 28%,#b8842c 52%,#e7c672 74%,#a3711f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,240,200,.6),inset 0 0 30px rgba(90,55,10,.45),inset 12px 0 0 rgba(110,70,15,.35);
+  display:grid;align-content:center;justify-items:center;gap:16px;padding:16% 12%;text-align:center}
+#bbb-intro .front::before{content:"";position:absolute;inset:7%;border:2px solid rgba(110,70,15,.55);border-radius:8px;box-shadow:0 1px 0 rgba(255,245,215,.6),inset 0 1px 0 rgba(255,245,215,.6)}
+#bbb-intro .front::after{content:"";position:absolute;inset:-40% auto -40% -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,252,235,.75),transparent);transform:rotate(12deg);animation:bbb-shine 3.4s ease-in-out infinite 0.6s}
+@keyframes bbb-shine{0%{left:-60%}55%,100%{left:130%}}
+#bbb-intro .front .c{position:absolute;width:26%;color:#6b4512;filter:drop-shadow(0 1px 0 rgba(255,240,200,.7))}
+#bbb-intro .c{aspect-ratio:1;height:auto;overflow:visible}
+#bbb-intro .c.tl{top:4%;left:5%}#bbb-intro .c.tr{top:4%;right:4%;transform:scaleX(-1)}#bbb-intro .c.bl{bottom:4%;left:5%;transform:scaleY(-1)}#bbb-intro .c.br{bottom:4%;right:4%;transform:scale(-1)}
+#bbb-intro .once{position:relative;font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--navy);font-size:clamp(15px,4.2vw,18px);margin:0;text-shadow:0 1px 0 rgba(255,245,215,.8)}
+#bbb-intro .title{position:relative;font-family:"Playfair Display SC",Georgia,serif;font-weight:700;color:var(--navy);font-size:clamp(28px,8vw,40px);line-height:1.08;margin:0;text-wrap:balance;text-shadow:0 1px 0 rgba(255,245,215,.85)}
+#bbb-intro .front .orn{width:54%;height:auto;color:#6b4512;filter:drop-shadow(0 1px 0 rgba(255,240,200,.7))}
+#bbb-intro .back{transform:rotateY(180deg);background:linear-gradient(90deg,#f6ead0,#e8d3a6);box-shadow:inset 0 0 0 1px #d9bd83}
+#bbb-intro .hint{color:#f3e6c6;font-size:14px;letter-spacing:.02em;margin:0;animation:bbb-pulse 2s ease-in-out infinite}
+#bbb-intro.open .hint{opacity:0;animation:none;transition:opacity .3s}
+@keyframes bbb-pulse{50%{opacity:.45}}
+#bbb-intro .skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;font:500 14px Poppins,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(233,196,144,.6);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+#bbb-intro .skip:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+#bbb-intro .spark{position:absolute;left:50%;top:50%;width:9px;height:9px;pointer-events:none;background:radial-gradient(circle,#fff 0%,#f3d98f 45%,transparent 70%);border-radius:50%;animation:bbb-fly 1.6s ease-out forwards}
+@keyframes bbb-fly{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bbb-scroll" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 94 V30 C6 14 16 6 32 6 H94"/>
+      <path d="M14 86 V36 C14 22 22 14 36 14 H86" stroke-width="1.2"/>
+      <path d="M32 6 C30 20 40 30 52 26 C62 22 60 10 50 10 C43 10 42 19 48 20"/>
+      <path d="M6 32 C20 30 30 40 26 52 C22 62 10 60 10 50 C10 43 19 42 20 48"/>
+      <path d="M26 26 C34 34 44 40 58 40" stroke-width="1.4"/>
+      <path d="M26 26 C34 34 40 44 40 58" stroke-width="1.4"/>
+    </g>
+    <circle cx="24" cy="24" r="4" fill="currentColor"/>
+    <path d="M64 40 l3 -5 l3 5 l-3 5 z M40 64 l-5 3 l5 3 l5 -3 z" fill="currentColor"/>
+  </symbol>
+</svg>
+<div class="intro" id="bbb-intro" role="dialog" aria-label="Welcome to Bibbidi Bobbidi Bonni">
+  <div class="stars" id="bbb-stars" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"></div>
+  <button class="skip" type="button" id="bbb-skip">Skip</button>
+  <div class="stage">
+    <div class="book" id="bbb-book" role="button" tabindex="0" aria-label="Open the storybook">
+      <div class="base" aria-hidden="true"></div>
+      <div class="edges" aria-hidden="true"></div>
+      <div class="page">
+        <svg class="c tl" aria-hidden="true"><use href="#bbb-scroll"/></svg><svg class="c tr" aria-hidden="true"><use href="#bbb-scroll"/></svg>
+        <svg class="c bl" aria-hidden="true"><use href="#bbb-scroll"/></svg><svg class="c br" aria-hidden="true"><use href="#bbb-scroll"/></svg>
+        <p class="head">Once Upon a Holiday…<span class="sub">the adventure begins</span></p>
+        <p class="sign">Your Travel Fairy Godmother</p>
+      </div>
+      <div class="leaf l3" aria-hidden="true"></div><div class="leaf l2" aria-hidden="true"></div><div class="leaf l1" aria-hidden="true"></div>
+      <div class="cover">
+        <div class="face front">
+          <svg class="c tl" aria-hidden="true"><use href="#bbb-scroll"/></svg><svg class="c tr" aria-hidden="true"><use href="#bbb-scroll"/></svg>
+          <svg class="c bl" aria-hidden="true"><use href="#bbb-scroll"/></svg><svg class="c br" aria-hidden="true"><use href="#bbb-scroll"/></svg>
+          <p class="title">Your Fairytale Awaits…</p>
+          <svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M2 10h44M74 10h44" stroke="currentColor" stroke-width="1.2"/><path d="M60 2l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="currentColor"/><circle cx="48" cy="10" r="1.8" fill="currentColor"/><circle cx="72" cy="10" r="1.8" fill="currentColor"/></svg>
+          <p class="once">By Bibbidi Bobbidi Bonni</p>
+        </div>
+        <div class="face back"></div>
+      </div>
+    </div>
+    <p class="hint" id="bbb-hint">Tap the book to begin</p>
+  </div>
+</div>
+
+<script>
+{
+  let seen=false;try{seen=!!sessionStorage.getItem('bbb-intro-seen')}catch(e){}
+  const intro=document.getElementById('bbb-intro'),book=document.getElementById('bbb-book'),stars=document.getElementById('bbb-stars');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stars.innerHTML=Array.from({length:70},()=>{
+    const s=(Math.random()*2+1).toFixed(1);
+    return `<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s"></span>`;
+  }).join('')+Array.from({length:22},()=>`<span class="dust" style="left:${Math.random()*100}%;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:${(Math.random()*6).toFixed(1)}s"></span>`).join('');
+  let timers=[],opened=false;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  function sparkle(){
+    if(reduce)return;
+    for(let i=0;i<34;i++){
+      const s=document.createElement('span');s.className='spark';
+      const a=Math.random()*Math.PI*2,d=120+Math.random()*180;
+      s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');
+      s.style.animationDelay=(Math.random()*.25)+'s';
+      intro.appendChild(s);setTimeout(()=>s.remove(),1800);
+    }
+  }
+  function finish(){
+    timers.forEach(clearTimeout);timers=[];
+    intro.classList.add('done');document.body.style.overflow='';
+    try{sessionStorage.setItem('bbb-intro-seen','1')}catch(e){}
+    window.bbbIntroDone=true;window.dispatchEvent(new Event('bbb-intro-done'));
+    setTimeout(()=>intro.remove(),900);
+  }
+  function open(){
+    if(opened)return;opened=true;
+    if(reduce){finish();return;}
+    intro.classList.add('open');sparkle();
+    later(()=>intro.classList.add('reveal'),2900);
+    later(finish,3800);
+  }
+  function start(){
+    timers.forEach(clearTimeout);timers=[];opened=false;
+    intro.classList.remove('done','open','reveal','ready');document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.add('ready')));
+    later(open,reduce?900:2000);
+  }
+  book.addEventListener('click',open);
+  book.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  document.getElementById('bbb-skip').addEventListener('click',finish);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.classList.contains('done'))finish();});
+  if(seen){intro.remove();window.bbbIntroDone=true;}else start();
+}
+</script>
+
 <div id="dc-root"><div class="sc-host"><a href="#main" class="scp0" style="position: absolute; left: -9999px; top: 0px; background: rgb(29, 19, 56); color: rgb(255, 255, 255); padding: 12px 18px; z-index: 100;">Skip to content</a><div style="width: 100%; overflow-x: hidden;">
 
   <div class="sc-host"><div style="width: 100%; font-family: Poppins, system-ui, sans-serif;">

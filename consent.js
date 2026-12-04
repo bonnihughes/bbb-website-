@@ -42,7 +42,12 @@
     if (a) { e.preventDefault(); show(); }
   });
 
-  function init() { if (!read()) show(); }
+  function init() {
+    if (read()) return;
+    if (document.getElementById('bbb-intro') && !window.bbbIntroDone) {
+      window.addEventListener('bbb-intro-done', function () { setTimeout(show, 600); }, { once: true });
+    } else show();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
