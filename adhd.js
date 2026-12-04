@@ -20,6 +20,12 @@
 
   // Short summaries for long guides, written by Bonni
   var SUMMARIES = {
+    "/travel-guides/bargain-disney-merch": ["Park merch is lovely but pricey, so buy most of it before you go.", "Ears, bubble wands and character clothes cost a fraction at Primark, Etsy, Amazon and B&M.", "Make your own autograph book, and pack thick Sharpies for gloved characters.", "Find popcorn buckets second-hand on Vinted, eBay or Facebook Marketplace."],
+    "/travel-guides/disneyland-paris-visa-perks": ["Visa cardholders can claim up to four priority tickets for Mickey and the Magician at City Hall. Go early!", "Visa Premier, Platinum, Gold and Infinite cards get free shopping delivery to your Disney hotel or World of Disney.", "Priority seating at Stitch Live! is nice, but rarely needed.", "Take your Visa card and ID, and check the perks before you travel, as they can change."],
+    "/travel-guides/first-disney-cruise": ["Disney ships have kids’ clubs, adult-only spaces, nightly shows and characters on board.", "Rotational dining means a new themed restaurant each night, with the same serving team.", "Eight ships sail the Caribbean and Bahamas, Europe, Alaska and across the Atlantic.", "Book early, arrive the day before you sail and pack a day bag for embarkation day."],
+    "/travel-guides/skiptax": ["UK residents can claim back French VAT on Disneyland Paris shopping with the SkipTax app.", "You need to spend over €100 in one shop and keep everything unused until you leave France.", "Upload receipts on the day, then validate at a PABLO machine before you leave France. Miss this and there’s no refund.", "Use my code P97W2NDM for an extra 1% on your refund."],
+    "/travel-guides/under-3s": ["Disney goes by age, not height, so go before your little one turns 3.", "Under-3s get free park tickets, free stays in your Disney hotel room and free buffet food.", "Under-2s can fly as a lap infant for a fraction of the price of a seat.", "Disney cruises are different and do charge for little ones."],
+    "/travel-guides/walt-disney-world-first-trip": ["Fly direct to Orlando (around 9 to 10 hours) and apply for your ESTA in good time.", "Two weeks gives you time for jet lag, pool days and maybe Universal Orlando too.", "There are four theme parks: Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom.", "Book dining early, start your days early, rest in the afternoon heat and don’t try to do it all."],
     '/travel-guides/disneyland-paris-meal-plans': [
       'Until 31 March 2027 you choose from Standard, Plus or Premium.',
       'From 1 April 2027 there are four new plans: Essential, Extra, Signature and Royal.',
@@ -72,7 +78,7 @@
     var art = document.querySelector('article');
     if (!art) return;
     var heads = [].filter.call(art.querySelectorAll('h2'), function (h) { return !h.closest('aside,nav,section[aria-label]') && h.textContent.trim().length > 3; });
-    if (heads.length < 4) return;
+    if (heads.length < 3) return;
     var words = (art.innerText || '').split(/\s+/).length, mins = Math.max(1, Math.round(words / 220));
     var canon = document.querySelector('link[rel=canonical]'), path = location.pathname;
     try { if (canon) path = new URL(canon.href).pathname; } catch (e) {}
