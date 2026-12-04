@@ -22,7 +22,39 @@
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest && e.target.closest('a,button,[role="button"]');
     if (!t || t.closest('#bbb-intro')) return;
-    burst(e.clientX, e.clientY, 9, 46);
+    burst(e.clientX, e.clientY, 16, 70);
+  }, { passive: true });
+
+  // let the burst be seen before a link opens the next page
+  document.addEventListener('click', function (e) {
+    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download') || a.closest('#bbb-intro')) return;
+    var url; try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    e.preventDefault();
+    setTimeout(function () { location.href = url.href; }, 260);
+  });
+
+  // twinkling stars on round buttons
+  function twinkle() {
+    var els = document.querySelectorAll('a[style*="999px"],button[style*="999px"]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('#bbb-intro,#bbb-consent,header nav') || el.classList.contains('bbb-twinkle')) continue;
+      if (getComputedStyle(el).position === 'static') el.classList.add('bbb-twinkle');
+      else el.classList.add('bbb-twinkle');
+    }
+  }
+
+  // a soft sparkle trail behind the mouse (computers only)
+  var lastT = 0;
+  document.addEventListener('pointermove', function (e) {
+    if (reduce || e.pointerType !== 'mouse') return;
+    var now = Date.now(); if (now - lastT < 45) return; lastT = now;
+    var s = document.createElement('span'); s.className = 'bbb-trail';
+    s.style.left = (e.clientX + (Math.random() * 10 - 5)) + 'px'; s.style.top = (e.clientY + (Math.random() * 10 - 5)) + 'px';
+    document.body.appendChild(s); setTimeout(function () { s.remove(); }, 750);
   }, { passive: true });
 
   // a gentle sparkle when the mouse moves onto a round button (computers only)
@@ -74,7 +106,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  function start() { sky(); watchThanks(); }
+  function start() { sky(); watchThanks(); twinkle(); setTimeout(twinkle, 1500); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

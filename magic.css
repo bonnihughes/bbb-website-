@@ -1,9 +1,9 @@
 /* Magical touches shared by every page */
 
 /* Gold sparkles that burst from buttons and links (drawn by magic.js) */
-.bbb-sparkle{position:fixed;z-index:2147480000;width:8px;height:8px;margin:-4px 0 0 -4px;pointer-events:none;border-radius:50%;
-  background:radial-gradient(circle,#fff 0%,#f3d98f 45%,transparent 70%);animation:bbb-sparkle .8s ease-out forwards}
-.bbb-sparkle.star{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:0;background:#f3d98f;
+.bbb-sparkle{position:fixed;z-index:2147480000;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#f3d98f 45%,transparent 70%);animation:bbb-sparkle 1s ease-out forwards;filter:drop-shadow(0 0 4px rgba(243,217,143,.9))}
+.bbb-sparkle.star{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:0;background:#f3d98f;
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 @keyframes bbb-sparkle{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2) rotate(90deg)}}
 
@@ -31,3 +31,16 @@ main > section + section::before{content:"";position:absolute;z-index:3;top:0;le
 @media (max-width:760px){.bbb-glow{right:-20%;top:72%}}
 
 @media (prefers-reduced-motion:reduce){.bbb-sparkle{display:none}.bbb-sky i,.bbb-glow{animation:none}}
+
+/* twinkling gold stars on round buttons */
+.bbb-twinkle{position:relative;overflow:visible!important}
+.bbb-twinkle::before,.bbb-twinkle::after{content:"";position:absolute;pointer-events:none;width:14px;height:14px;background:#f3d98f;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px rgba(243,217,143,.9));
+  animation:bbb-twink 2.4s ease-in-out infinite}
+.bbb-twinkle::before{top:-7px;right:10px}
+.bbb-twinkle::after{bottom:-6px;left:14px;width:10px;height:10px;animation-delay:1.2s}
+@keyframes bbb-twink{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%,60%{opacity:1;transform:scale(1) rotate(45deg)}}
+.bbb-trail{position:fixed;z-index:2147480000;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,#f3d98f 50%,transparent 75%);animation:bbb-trail .7s ease-out forwards}
+@keyframes bbb-trail{to{opacity:0;transform:translateY(14px) scale(.3)}}
+@media (prefers-reduced-motion:reduce){.bbb-twinkle::before,.bbb-twinkle::after{animation:none;opacity:.8}.bbb-trail{display:none}}
