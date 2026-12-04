@@ -44,3 +44,10 @@ main > section + section::before{content:"";position:absolute;z-index:3;top:0;le
   background:radial-gradient(circle,#fff 0%,#f3d98f 50%,transparent 75%);animation:bbb-trail .7s ease-out forwards}
 @keyframes bbb-trail{to{opacity:0;transform:translateY(14px) scale(.3)}}
 @media (prefers-reduced-motion:reduce){.bbb-twinkle::before,.bbb-twinkle::after{animation:none;opacity:.8}.bbb-trail{display:none}}
+
+/* gold wand cursor on computers */
+@media (hover:hover) and (pointer:fine){
+  html,body,a,button,[role=button],label,summary,select{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cline x1='9' y1='9' x2='29' y2='29' stroke='%231d1338' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='9' y1='9' x2='29' y2='29' stroke='%23e9c490' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='23' y1='23' x2='29' y2='29' stroke='%23c99a45' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M6 0 L7.6 4.4 L12 6 L7.6 7.6 L6 12 L4.4 7.6 L0 6 L4.4 4.4 Z' fill='%23f3d98f' stroke='%231d1338' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E") 6 6,auto!important}
+  input,textarea,[contenteditable]{cursor:text!important}
+}
+.bbb-trail.star{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:0;background:#f3d98f;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px rgba(243,217,143,.9))}

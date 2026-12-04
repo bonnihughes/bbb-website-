@@ -51,8 +51,8 @@
   var lastT = 0;
   document.addEventListener('pointermove', function (e) {
     if (reduce || e.pointerType !== 'mouse') return;
-    var now = Date.now(); if (now - lastT < 45) return; lastT = now;
-    var s = document.createElement('span'); s.className = 'bbb-trail';
+    var now = Date.now(); if (now - lastT < 30) return; lastT = now;
+    var s = document.createElement('span'); s.className = 'bbb-trail' + (Math.random() < .45 ? ' star' : '');
     s.style.left = (e.clientX + (Math.random() * 10 - 5)) + 'px'; s.style.top = (e.clientY + (Math.random() * 10 - 5)) + 'px';
     document.body.appendChild(s); setTimeout(function () { s.remove(); }, 750);
   }, { passive: true });
