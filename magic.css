@@ -89,3 +89,6 @@ ul[data-rail="reviews"]>li>:last-child{margin-top:auto}
 /* "You handle getting excited" box: centred and snug */
 section[aria-labelledby="deserve-h"] div[style*="255, 211, 234"]{justify-content:center!important;align-items:center!important;text-align:center;gap:6px 14px!important;padding:20px 24px!important;border:1.5px solid rgba(233,196,144,.8)}
 section[aria-labelledby="deserve-h"] div[style*="255, 211, 234"] p::after{content:" ✦";color:#c99a45}
+
+/* keep Bonni's face in view wherever the ears photo is cropped */
+img[src*="bbb-bonni-dlp-8863a6"]{object-position:center top!important}
