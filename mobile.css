@@ -1,0 +1,27 @@
+/* Phone and small-tablet fixes shared by every page */
+.bbb-menu-btn{display:none}
+@media (max-width:760px){
+  /* header: logo, Free Quote and a Menu button on one row; links drop down */
+  header > div{flex-wrap:wrap!important;gap:10px 12px!important;padding:10px 16px!important}
+  header > div > a:first-child img{width:140px!important}
+  header > div > a[href="/enquiry"]{padding:10px 16px!important;font-size:14px!important}
+  .bbb-menu-btn{order:5;display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;border:1px solid #d9d2ea;border-radius:999px;background:#fff;color:#1d1338;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}
+  .bbb-menu-btn:focus-visible{outline:3px solid #ffd3ea;outline-offset:2px}
+  .bbb-menu-btn span{display:block;width:18px;height:2px;background:#1d1338;box-shadow:0 -6px 0 #1d1338,0 6px 0 #1d1338}
+  .bbb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  header nav[aria-label="Primary"]{display:none!important;order:10;flex-basis:100%!important;flex-direction:column!important;gap:0!important;padding:4px 0 8px;border-top:1px solid #ece7f3}
+  header.bbb-menu-open nav[aria-label="Primary"]{display:flex!important}
+  header nav[aria-label="Primary"] a{display:flex!important;align-items:center;min-height:46px;padding:0 4px!important;border-bottom:1px solid #f1edf7!important;font-size:16px!important}
+
+  /* sections that were wider than the screen */
+  div[style*="flex: 1 1"]{min-width:0!important}
+  img{max-width:100%}
+
+  /* comfortable tap targets */
+  footer a{display:inline-flex!important;align-items:center;min-height:40px}
+  footer p a{display:inline!important;min-height:0}
+  button{min-height:44px}
+
+  /* readable small print */
+  footer p,footer a{font-size:13.5px!important;line-height:1.6!important}
+}
