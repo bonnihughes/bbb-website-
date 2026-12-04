@@ -20,7 +20,8 @@
   a { color: #1d1338; text-decoration: none; }
   a:hover { color: #6b4fd8; }
   ::selection { background: #e9c490; color: #1d1338; }
-</style><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/mobile.css"><script src="/mobile.js" defer></script><link rel="stylesheet" href="/magic.css"><script src="/magic.js" defer></script><link rel="stylesheet" href="/adhd.css"><script src="/adhd.js" defer></script></head>
+</style><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/mobile.css"><script src="/mobile.js" defer></script><link rel="stylesheet" href="/magic.css"><script src="/magic.js" defer></script><link rel="stylesheet" href="/adhd.css"><script src="/adhd.js" defer></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500&amp;family=Playfair+Display+SC:wght@700&amp;display=swap">
+</head>
 <body><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NV3C6N7N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
 <div id="dc-root"><div class="sc-host"><div style="width: 100%; overflow-x: hidden; background: rgb(251, 250, 247);">
   <div class="sc-host"><div style="width: 100%; font-family: Poppins, system-ui, sans-serif;">
@@ -45,48 +46,70 @@
 
   <main id="main">
   <style>
-    .qz-wrap{background:rgb(244,250,252);border-bottom:1px solid rgb(230,227,239)}
-    .qz{max-width:1040px;margin:0 auto;padding:clamp(40px,6vw,80px) 24px clamp(56px,7vw,96px)}
-    .qz-card{background:#fff;border:1px solid rgb(230,227,239);border-radius:16px;overflow:hidden}
-    .qz-q{padding:clamp(26px,4vw,48px)}
-    .qz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
-    .qz-eyebrow{font-family:"Playfair Display SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.05em;color:rgb(70,52,154);margin:0}
-    .qz-bar{flex:0 0 160px;height:6px;border-radius:6px;background:rgb(236,231,243);overflow:hidden}
-    .qz-bar span{display:block;height:100%;background:rgb(29,19,56);border-radius:6px;transition:width .3s}
-    .qz h2{font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1.14;letter-spacing:-.022em;color:rgb(29,19,56);margin:0 0 24px;text-wrap:balance}
-    .qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    .qz-opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:62px;padding:14px 18px;border:1.5px solid rgb(29,19,56);border-radius:999px;background:#fff;color:rgb(29,19,56);font:500 16px/1.35 Poppins,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
-    .qz-opts button::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
-    .qz-opts button:hover{background:rgb(255,211,234)}
+    .qz-wrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2a78 0%,#1d1338 60%);padding:clamp(36px,6vw,80px) 16px clamp(56px,8vw,100px)}
+    .qz-wrap .stars{position:absolute;inset:0;pointer-events:none}
+    .qz-wrap .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:qzTw 3s ease-in-out infinite}
+    .qz-wrap .stars i.g{background:#f3d98f}
+    @keyframes qzTw{50%{opacity:.15}}
+    .qz{position:relative;max-width:1060px;margin:0 auto;perspective:2200px}
+    .book{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(233,196,144,.35),0 0 60px 4px rgba(233,196,144,.18)}
+    .book::after{content:"";position:absolute;left:4px;right:4px;bottom:-8px;height:8px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(180deg,#efe2c4 0 2px,#d9c59b 2px 3px);z-index:-1}
+    .page{position:relative;min-height:440px;padding:clamp(28px,4vw,52px) clamp(24px,4vw,50px) 64px;background:#fbf5e6;background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.7),transparent 45%),radial-gradient(circle at 85% 90%,rgba(214,190,140,.25),transparent 50%);color:#1d1338}
+    .page.l{border-radius:6px 0 0 6px;box-shadow:inset -26px 0 30px -22px rgba(120,86,30,.45)}
+    .page.r{border-radius:0 6px 6px 0;box-shadow:inset 26px 0 30px -22px rgba(120,86,30,.45)}
+    .page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,154,69,.45);border-radius:3px;pointer-events:none}
+    .pg-no{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#b07f2c}
+    .chap{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(18px,2vw,22px);color:#b07f2c;margin:0 0 10px}
+    .qz h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.15;color:#1d1338;margin:0 0 18px;text-wrap:balance}
+    .flour{display:block;width:170px;height:18px;margin:6px 0 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 18'%3E%3Cg fill='none' stroke='%23c99a45' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 9h64c8 0 10-6 16-6s6 6 0 6'/%3E%3Cpath d='M168 9h-64c-8 0-10 6-16 6s-6-6 0-6'/%3E%3C/g%3E%3Cpath d='M85 3l1.6 4.4L91 9l-4.4 1.6L85 15l-1.6-4.4L79 9l4.4-1.6z' fill='%23e9c490'/%3E%3C/svg%3E") no-repeat}
+    .lead{font-size:16.5px;line-height:1.75;color:#4a4266;margin:0}
+    .choose{font-family:"Playfair Display SC",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#46349a;margin:0 0 14px}
+    .qz-opts{display:flex;flex-direction:column;gap:4px}
+    .qz-opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:58px;padding:10px 14px;border:0;border-bottom:1px dashed rgba(201,154,69,.55);border-radius:6px 6px 0 0;background:transparent;color:#1d1338;font:400 17px/1.4 Poppins,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+    .qz-opts button::before{content:"✦";flex:none;color:#c99a45;font-size:15px;transition:transform .2s}
+    .qz-opts button:hover{background:rgba(255,211,234,.6)}
+    .qz-opts button:hover::before{transform:scale(1.4) rotate(20deg)}
     .qz-opts button:focus-visible,.qz-nav button:focus-visible,.qz a:focus-visible{outline:3px solid #ffd3ea;outline-offset:2px}
-    .qz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:14.5px}
-    .qz-nav button{background:none;border:0;padding:0;color:rgb(29,19,56);font:500 15px Poppins,system-ui,sans-serif;border-bottom:1.5px solid #e9c490;cursor:pointer;min-height:32px}
-    .qz-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-    .qz-res .ph{min-height:300px;position:relative}
-    .qz-res .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0!important;box-shadow:none!important;border-radius:0}
-    .qz-res .tx{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:16px}
-    .qz-res .tx>p{font-size:17px;line-height:1.7;margin:0;color:rgb(61,53,88)}
-    .qz-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-    .qz-tags li{padding:8px 14px;border-radius:999px;background:rgb(255,211,234);color:rgb(29,19,56);font-size:14px;font-weight:500}
-    .qz-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
-    .qz-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:rgb(29,19,56);color:#fff!important;font-weight:600;font-size:16px;text-decoration:none}
-    .qz-sec{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid rgb(29,19,56);color:rgb(29,19,56)!important;font-weight:600;font-size:15px;text-decoration:none}
-    .qz-also{margin:6px 0 0;padding-top:16px;border-top:1px solid rgb(236,231,243);font-size:15px;color:rgb(61,53,88)}
-    .qz-also a{color:rgb(29,19,56);font-weight:600;border-bottom:1.5px solid #e9c490;text-decoration:none}
-    .qz [hidden]{display:none!important}
+    .qz-nav{margin-top:18px}
+    .qz-nav button{background:none;border:0;padding:0;color:#1d1338;font:italic 400 16px "Playfair Display",Georgia,serif;border-bottom:1px solid #e9c490;cursor:pointer;min-height:30px}
+    .illus{position:relative;aspect-ratio:4/5;max-height:430px;margin:0 auto;padding:10px;background:#fff;border:1px solid rgba(201,154,69,.6);box-shadow:0 8px 18px -10px rgba(120,86,30,.5);transform:rotate(-1.2deg)}
+    .illus img{width:100%;height:100%;object-fit:cover;display:block;border:0!important;box-shadow:none!important;border-radius:0}
+    .cap{margin:14px 0 0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#7a6a4a}
+    .drop::first-letter{float:left;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:58px;line-height:.85;padding:6px 8px 0 0;color:#b07f2c}
+    .ink{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 0 20px;padding:0;list-style:none;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:16.5px;color:#46349a}
+    .ink li::before{content:"✦ ";color:#c99a45;font-style:normal}
+    .qz-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .qz-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#1d1338;color:#fff!important;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 0 0 3px rgba(233,196,144,.45)}
+    .qz-sec{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid #1d1338;color:#1d1338!important;font-weight:600;font-size:15px;text-decoration:none}
+    .qz-also{margin:18px 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:16px;color:#4a4266}
+    .qz-also a{color:#1d1338;font-style:normal;font-weight:600;font-family:Poppins,system-ui,sans-serif;font-size:15px;border-bottom:1.5px solid #e9c490;text-decoration:none}
+    .flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;background:#fbf5e6;border-radius:0 6px 6px 0;box-shadow:inset 26px 0 30px -22px rgba(120,86,30,.45);z-index:5;pointer-events:none;animation:qzFlip .65s cubic-bezier(.4,.1,.3,1) forwards;backface-visibility:hidden}
+    @keyframes qzFlip{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg);opacity:.2}}
+    .fade{animation:qzIn .5s ease both}
+    @keyframes qzIn{from{opacity:0}to{opacity:1}}
+    @media (max-width:760px){
+      .book{grid-template-columns:1fr}
+      .page{min-height:0;padding-bottom:56px}
+      .page.l{border-radius:6px 6px 0 0;box-shadow:inset 0 -22px 26px -22px rgba(120,86,30,.4)}
+      .page.r{border-radius:0 0 6px 6px;box-shadow:inset 0 22px 26px -22px rgba(120,86,30,.4)}
+      .flip{display:none}
+      .illus{min-height:220px}
+    }
+    @media (prefers-reduced-motion:reduce){.flip{display:none}.fade{animation:none}.qz-wrap .stars i{animation:none}}
+    html.bbb-calm .flip{display:none}
   </style>
 
   <section aria-labelledby="quiz-h" style="background: rgb(29, 19, 56); color: rgb(221, 214, 245);">
     <div style="max-width: 880px; margin: 0px auto; padding: clamp(40px, 5vw, 72px) 24px; display: flex; flex-direction: column; gap: 16px;">
-      <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 18px; color: rgb(233, 196, 144);">Five quick questions, one minute</p>
+      <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 18px; color: rgb(233, 196, 144);">A one-minute story with five little chapters</p>
       <h1 id="quiz-h" style="font-size: clamp(36px, 5.2vw, 64px); line-height: 1.05; font-weight: 300; color: rgb(255, 255, 255);">Which adventure is yours?</h1>
       <div style="width: 84px; height: 1px; background: rgb(233, 196, 144);"></div>
-      <p style="font-size: clamp(17px, 1.9vw, 20px); line-height: 1.7; max-width: 46ch;">Tell me a little about your family and I'll point you to the holiday that fits you best. Then, if you like, I'll plan it for you for free.</p>
+      <p style="font-size: clamp(17px, 1.9vw, 20px); line-height: 1.7; max-width: 46ch;">Tell me a little about your family and I'll point you to the holiday that fits you best. Then, if you like, I can book it for you and help plan it all, for free.</p>
     </div>
   </section>
 
-  <section class="qz-wrap" aria-live="polite"><div class="qz">
-    <div class="qz-card" data-quiz>
+  <section class="qz-wrap" aria-live="polite"><div class="stars" aria-hidden="true"></div><div class="qz">
+    <div class="book" data-quiz>
       <noscript><p style="padding:32px">The quiz needs JavaScript. You can <a href="/enquiry">send me your ideas here</a> instead.</p></noscript>
     </div>
   </div></section>
@@ -133,11 +156,23 @@
       pts:['Wizarding World','Epic Universe','Big thrills','Pairs with Walt Disney World'],link:'/universal'}
   };
   var step=0,ans=[];
+  var CH=['Chapter one','Chapter two','Chapter three','Chapter four','Chapter five'];
+  var LEAD=['Every great holiday begins with the people in it.','Some stories are short and sweet. Others are long, sunny sagas.','How would you like to travel to your happily-ever-holiday?','Close your eyes and picture the perfect day…','Last page before the big reveal!'];
+  (function(){var st=document.querySelector('.qz-wrap .stars'),h='';for(var i=0;i<60;i++)h+='<i class="'+(i%5?'':'g')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(1)+'s"></i>';st.innerHTML=h;})();
+  var turning=false;
+  function turn(fn){
+    var calm=document.documentElement.classList.contains('bbb-calm')||matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<=760;
+    if(calm){fn();return;}
+    turning=true;var f=document.createElement('div');f.className='flip';box.appendChild(f);
+    setTimeout(function(){fn();turning=false;},380);
+  }
   function show(){
     if(step>=Q.length)return result();
-    var q=Q[step],h='<div class="qz-q"><div class="qz-top"><p class="qz-eyebrow">Question '+(step+1)+' of 5</p><div class="qz-bar" aria-hidden="true"><span style="width:'+((step+1)*20)+'%"></span></div></div><h2>'+q.t+'</h2><div class="qz-opts">';
+    var q=Q[step];
+    var h='<div class="page l fade"><p class="chap">'+CH[step]+'</p><h2>'+q.t+'</h2><span class="flour" aria-hidden="true"></span><p class="lead">'+LEAD[step]+'</p>'+(step?'<div class="qz-nav"><button type="button" data-back>Turn back a page</button></div>':'')+'<span class="pg-no">'+(step*2+1)+'</span></div>';
+    h+='<div class="page r fade"><p class="choose">Choose your path</p><div class="qz-opts">';
     q.o.forEach(function(o,i){h+='<button type="button" data-i="'+i+'">'+o[1]+'</button>';});
-    h+='</div><div class="qz-nav">'+(step?'<button type="button" data-back>Back</button>':'<span></span>')+'<span></span></div></div>';
+    h+='</div><span class="pg-no">'+(step*2+2)+'</span></div>';
     box.innerHTML=h;
     var first=box.querySelector('.qz-opts button');if(first&&step)first.focus();
   }
@@ -146,19 +181,20 @@
     ans.forEach(function(a,i){var w=Q[i].o[a][2];for(var k in w)sc[k]+=w[k];});
     var order=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});
     var top=order[0],r=R[top],alt=R[order[1]];
-    var h='<div class="qz-res"><div class="ph"><img src="'+r.img+'" alt="'+r.alt+'"></div><div class="tx"><p class="qz-eyebrow">Your adventure is</p><h2 style="margin:0">'+r.name+'</h2><p>'+r.intro+'</p><ul class="qz-tags">';
+    var h='<div class="page l fade"><div class="illus"><img src="'+r.img+'" alt="'+r.alt+'"></div><p class="cap">Your next chapter awaits</p><span class="pg-no">11</span></div>';
+    h+='<div class="page r fade"><p class="chap">Once upon a holiday, your adventure is…</p><h2 style="margin-bottom:10px">'+r.name+'</h2><span class="flour" aria-hidden="true"></span><p class="lead drop">'+r.intro+'</p><ul class="ink">';
     r.pts.forEach(function(p){h+='<li>'+p+'</li>';});
-    h+='</ul><div class="qz-btns"><a class="qz-cta" href="/enquiry?quiz='+top+'">Plan '+(top==='dcl'?'my cruise':'this trip')+' with me</a><a class="qz-sec" href="'+r.link+'">Find out more</a></div><p class="qz-also">Also a lovely fit for you: <a href="'+alt.link+'">'+alt.name+'</a></p><div class="qz-nav" style="margin-top:0"><button type="button" data-restart>Start the quiz again</button><span></span></div></div></div>';
+    h+='</ul><div class="qz-btns"><a class="qz-cta" href="/enquiry?quiz='+top+'">Plan '+(top==='dcl'?'my cruise':'this trip')+' with me</a><a class="qz-sec" href="'+r.link+'">Find out more</a></div><p class="qz-also">Another story you might love: <a href="'+alt.link+'">'+alt.name+'</a></p><div class="qz-nav"><button type="button" data-restart>Read the story again</button></div><span class="pg-no">12</span></div>';
     box.innerHTML=h;
     try{window.dataLayer&&dataLayer.push({event:'quiz_result',quiz_result:top})}catch(e){}
-    if(window.bbbBurst){var b=box.getBoundingClientRect();setTimeout(function(){window.bbbBurst(b.left+b.width*0.7,b.top+90,22,110)},150);}
-    box.querySelector('h2').setAttribute('tabindex','-1');box.querySelector('h2').focus();
+    if(window.bbbBurst){var b=box.getBoundingClientRect();setTimeout(function(){window.bbbBurst(b.left+b.width*0.75,b.top+90,24,120)},200);}
+    box.querySelector('h2').setAttribute('tabindex','-1');box.querySelector('h2').focus({preventScroll:true});
   }
   box.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
+    var b=e.target.closest('button');if(!b||turning)return;
     if(b.hasAttribute('data-back')){step--;ans.pop();return show();}
-    if(b.hasAttribute('data-restart')){step=0;ans=[];return show();}
-    if(b.hasAttribute('data-i')){ans[step]=+b.getAttribute('data-i');step++;show();}
+    if(b.hasAttribute('data-restart')){step=0;ans=[];return turn(show);}
+    if(b.hasAttribute('data-i')){ans[step]=+b.getAttribute('data-i');step++;turn(show);}
   });
   show();
 })();
