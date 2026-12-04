@@ -92,3 +92,11 @@ section[aria-labelledby="deserve-h"] div[style*="255, 211, 234"] p::after{conten
 
 /* keep Bonni's face in view wherever the ears photo is cropped */
 img[src*="bbb-bonni-dlp-8863a6"]{object-position:center 15%!important}
+
+/* Two-font system: Playfair Display for headings and accents, Poppins for everything else */
+:is(h1,h2,h3):not(#bbb-intro *){font-family:"Playfair Display",Georgia,serif!important;letter-spacing:-.005em!important}
+h1:not(#bbb-intro *){font-weight:500!important}
+:is(h2,h3):not(#bbb-intro *){font-weight:600!important}
+[style*="Playfair Display SC"]:not(#bbb-intro *){font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:0!important;font-variant:normal!important;text-transform:none!important}
+[style*="Playfair Display SC"]:is([style*="font-size: 13px"],[style*="font-size: 14px"],[style*="font-size: 15px"]):not(#bbb-intro *){font-size:17px!important}
+[style*="Newsreader"]:not(#bbb-intro *){font-family:"Playfair Display",Georgia,serif!important;font-weight:400!important}
