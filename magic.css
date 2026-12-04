@@ -79,7 +79,7 @@ html.bbb-calm .bbb-shoot{display:none}
 @media (max-width:760px){.bbb-moon{width:40px;height:40px;box-shadow:-9px 5px 0 0 #f3d98f;top:3%;left:auto;right:8%}}
 
 /* Gold glowing frame on photos (matches the home opening photo) */
-main img:is([src$=".jpg"],[src$=".jpeg"],[src$=".webp"]):not(#how img):not([data-bbb-hero] img){border:1.5px solid rgba(233,196,144,.75);box-shadow:0 0 0 6px rgba(233,196,144,.12),0 0 46px 6px rgba(233,196,144,.32)}
+main img:is([src$=".jpg"],[src$=".jpeg"],[src$=".webp"],[src*="bbb-visa-perks"],[src*="bbb-skiptax"]):not(#how img):not([data-bbb-hero] img){border:1.5px solid rgba(233,196,144,.75);box-shadow:0 0 0 6px rgba(233,196,144,.12),0 0 46px 6px rgba(233,196,144,.32)}
 
 /* Gold glowing outline on review cards (matches the photos) */
 ul[data-rail="reviews"]{align-items:stretch!important;padding:16px 12px 26px!important;margin-left:-12px;margin-right:-12px}
