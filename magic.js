@@ -106,7 +106,49 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  function start() { sky(); watchThanks(); twinkle(); setTimeout(twinkle, 1500); }
+
+  // Storybook chapters: the four steps turn in like pages as you scroll
+  function chapters() {
+    var pages = document.querySelectorAll('#how ol > li');
+    if (!pages.length || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('bbb-js');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, i = [].indexOf.call(pages, el);
+        setTimeout(function () { el.classList.add('turned'); }, i * 220);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.25 });
+    [].forEach.call(pages, function (p) { p.classList.add('bbb-page'); io.observe(p); });
+  }
+
+  // Seasonal magic: gentle snow through December
+  function snow() {
+    if (reduce || new Date().getMonth() !== 11) return;
+    var box = document.createElement('div'); box.className = 'bbb-snow'; box.setAttribute('aria-hidden', 'true');
+    var n = innerWidth < 760 ? 22 : 40, h = '';
+    for (var i = 0; i < n; i++) {
+      var s = (Math.random() * 4 + 3).toFixed(1);
+      h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s + 'px;height:' + s + 'px;--sx:' + (Math.random() * 120 - 60).toFixed(0) + 'px;animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 18).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = h; document.body.appendChild(box);
+  }
+
+  // Seasonal magic: after dark, a moon and shooting stars in the home opening section
+  function night() {
+    var hr = new Date().getHours();
+    if (hr >= 6 && hr < 18) return;
+    var hero = document.querySelector('[data-bbb-hero]'); if (!hero) return;
+    var m = document.createElement('div'); m.className = 'bbb-moon'; m.setAttribute('aria-hidden', 'true'); hero.appendChild(m);
+    if (reduce) return;
+    for (var i = 0; i < 2; i++) {
+      var s = document.createElement('div'); s.className = 'bbb-shoot'; s.setAttribute('aria-hidden', 'true');
+      s.style.top = (8 + i * 22) + '%'; s.style.left = (55 + i * 25) + '%'; s.style.animationDelay = (i * 4.5) + 's';
+      hero.appendChild(s);
+    }
+  }
+  function start() { sky(); watchThanks(); twinkle(); setTimeout(twinkle, 1500); chapters(); snow(); night(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
