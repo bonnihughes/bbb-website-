@@ -91,4 +91,4 @@ section[aria-labelledby="deserve-h"] div[style*="255, 211, 234"]{justify-content
 section[aria-labelledby="deserve-h"] div[style*="255, 211, 234"] p::after{content:" ✦";color:#c99a45}
 
 /* keep Bonni's face in view wherever the ears photo is cropped */
-img[src*="bbb-bonni-dlp-8863a6"]{object-position:center top!important}
+img[src*="bbb-bonni-dlp-8863a6"]{object-position:center 15%!important}
