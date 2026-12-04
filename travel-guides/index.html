@@ -59,50 +59,67 @@
     <section aria-labelledby="posts-h" style="border-bottom: 1px solid rgb(222, 215, 203);">
       <div style="max-width: 1360px; margin: 0px auto; padding: clamp(48px, 6vw, 88px) clamp(20px, 3.4vw, 56px); display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 4vw, 64px);">
         <h2 id="posts-h" style="flex: 0 0 190px; position: sticky; top: 104px; align-self: flex-start; font-style: italic; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.15;">latest guides</h2>
-        <ul style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px clamp(24px, 3vw, 40px);">
-          <li style="flex: 1 1 280px;">
+        <div data-guide-browser style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 22px;">
+        <style>
+          [data-guide-browser] .gb-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+          [data-guide-browser] .gb-chips span{font-family:"Playfair Display SC",Georgia,serif;font-weight:700;font-size:13.5px;letter-spacing:.04em;color:#1d1338;margin-right:4px;min-width:96px}
+          [data-guide-browser] .gb-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #d9d2ea;background:#fff;color:#1d1338;font:500 14px Poppins,system-ui,sans-serif;cursor:pointer}
+          [data-guide-browser] .gb-chips button[aria-pressed="true"]{background:#1d1338;color:#fff;border-color:#1d1338;box-shadow:0 0 0 3px rgba(233,196,144,.45)}
+          [data-guide-browser] .gb-chips button:focus-visible,[data-guide-browser] input:focus-visible{outline:3px solid #ffd3ea;outline-offset:2px}
+          [data-guide-browser] .gb-search{position:relative;max-width:560px}
+          [data-guide-browser] .gb-search input{width:100%;min-height:50px;padding:0 18px 0 46px;border:1.5px solid #e9c490;border-radius:999px;background:#fff;color:#1d1338;font:400 16px Poppins,system-ui,sans-serif;box-shadow:0 0 0 5px rgba(233,196,144,.1)}
+          [data-guide-browser] .gb-search svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%)}
+          [data-guide-browser] li[hidden]{display:none}
+        </style>
+        <div class="gb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#b07f2c" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#b07f2c" stroke-width="2" stroke-linecap="round"/></svg><label class="bbb-sr" for="gb-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the guides</label><input id="gb-q" type="search" placeholder="Search the guides, e.g. meal plans, cruise, toddler" autocomplete="off"></div>
+        <div class="gb-chips" role="group" aria-label="Filter by destination"><span>Destination</span><button type="button" data-dest="all" aria-pressed="true">All</button><button type="button" data-dest="dlp" aria-pressed="false">Disneyland Paris</button><button type="button" data-dest="wdw" aria-pressed="false">Walt Disney World</button><button type="button" data-dest="dcl" aria-pressed="false">Disney Cruise Line</button></div>
+        <div class="gb-chips" role="group" aria-label="Filter by topic"><span>Topic</span><button type="button" data-topic="all" aria-pressed="true">All</button><button type="button" data-topic="planning" aria-pressed="false">Planning</button><button type="button" data-topic="money" aria-pressed="false">Money saving</button><button type="button" data-topic="dining" aria-pressed="false">Food &amp; dining</button><button type="button" data-topic="little" aria-pressed="false">Little ones</button><button type="button" data-topic="before" aria-pressed="false">Before you go</button><button type="button" data-topic="tips" aria-pressed="false">Perks &amp; tips</button></div>
+        <p data-gb-count aria-live="polite" style="font-size:14.5px;color:#6b6283;margin:0">Showing all 7 guides</p>
+        <p data-gb-empty hidden style="font-size:16px;margin:0">No guides match that yet. <a href="https://wa.me/447404844794" style="color:#1d1338;text-decoration:underline;text-decoration-color:#e9c490;text-underline-offset:3px">Message me</a> and I'll answer your question directly.</p>
+        <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px clamp(24px, 3vw, 40px);">
+          <li style="flex: 1 1 280px;" data-dest="wdw" data-topic="planning">
             <a href="/travel-guides/walt-disney-world-first-trip" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-wdw-main-street-castle.jpg" alt="Main Street, U.S.A. and Cinderella Castle at Walt Disney World" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Walt Disney World</p>
               <h3 style="font-size: 23px; line-height: 1.3;">Your First Walt Disney World Trip from the UK</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dcl" data-topic="planning">
             <a href="/travel-guides/first-disney-cruise" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-dcl-mickey-funnel.jpg" alt="The Mickey funnel on a Disney Cruise Line ship" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Disney Cruise Line</p>
               <h3 style="font-size: 23px; line-height: 1.3;">Your First Disney Cruise: What to Expect</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dlp" data-topic="dining money planning">
             <a href="/travel-guides/disneyland-paris-meal-plans" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-meal-plans-84becd.jpg" alt="Bonni at a Disneyland Paris restaurant with a Mickey waffle breakfast" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Disneyland Paris</p>
               <h3 style="font-size: 23px; line-height: 1.3;">Disneyland Paris Meal Plans: The Full Fairy Godmother Guide</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dlp" data-topic="money tips">
             <a href="/travel-guides/disneyland-paris-visa-perks" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-visa-perks-ae1b01.png" alt="Disneyland Paris Visa perks guide cover" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Disneyland Paris</p>
               <h3 style="font-size: 23px; line-height: 1.3;">The Disneyland Paris Visa Perks Guide</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dlp wdw" data-topic="little money planning">
             <a href="/travel-guides/under-3s" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-under-3-17e9d6.jpg" alt="Taking a little one to Disney before they turn 3, guide cover" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Planning with little ones</p>
               <h3 style="font-size: 23px; line-height: 1.3;">Why You Should Take Your Little One to Disney Before They Turn 3</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dlp wdw dcl" data-topic="before money">
             <a href="/travel-guides/bargain-disney-merch" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-bonni-dlp-8863a6.jpg" alt="Bonni at Disneyland Paris" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Before you go</p>
               <h3 style="font-size: 23px; line-height: 1.3;">Bargain Disney Merch to Buy Before You Go</h3>
             </a>
           </li>
-          <li style="flex: 1 1 280px;">
+          <li style="flex: 1 1 280px;" data-dest="dlp" data-topic="money tips">
             <a href="/travel-guides/skiptax" class="scp0" style="display: flex; flex-direction: column; gap: 12px;">
               <img src="/images/bbb-skiptax-banner.jpg" alt="SkipTax guide cover" style="width: 100%; height: 220px; object-fit: cover; border-radius: 14px;">
               <p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 16px; color: rgb(138, 127, 168);">Money &amp; savings</p>
@@ -110,6 +127,7 @@
             </a>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -126,6 +144,31 @@
       </div>
     </section>
   </main>
+<script>
+(function(){
+  var box=document.querySelector('[data-guide-browser]');if(!box)return;
+  var items=[].slice.call(box.querySelectorAll('li[data-dest]')),q=box.querySelector('#gb-q'),count=box.querySelector('[data-gb-count]'),empty=box.querySelector('[data-gb-empty]');
+  var state={dest:'all',topic:'all'};
+  var words={dlp:'disneyland paris dlp',wdw:'walt disney world florida orlando wdw',dcl:'disney cruise line cruise ship',planning:'planning plan first trip',money:'money saving save budget cheap',dining:'food dining meal restaurant eat',little:'little ones toddler baby under 3 kids',before:'before you go packing pack',tips:'perks tips'};
+  items.forEach(function(li){var t=li.dataset.dest+' '+li.dataset.topic;li._text=(li.innerText+' '+t.split(' ').map(function(k){return words[k]||''}).join(' ')).toLowerCase();});
+  function run(){
+    var term=(q.value||'').trim().toLowerCase(),n=0;
+    items.forEach(function(li){
+      var ok=(state.dest==='all'||li.dataset.dest.split(' ').indexOf(state.dest)>-1)&&(state.topic==='all'||li.dataset.topic.split(' ').indexOf(state.topic)>-1)&&(!term||term.split(/\s+/).every(function(w){return li._text.indexOf(w)>-1}));
+      li.hidden=!ok;if(ok)n++;
+    });
+    count.textContent=n===items.length?'Showing all '+n+' guides':'Showing '+n+' of '+items.length+' guides';
+    empty.hidden=n>0;
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-dest],button[data-topic]');if(!b)return;
+    var g=b.hasAttribute('data-dest')?'dest':'topic';state[g]=b.getAttribute('data-'+g);
+    [].forEach.call(box.querySelectorAll('button[data-'+g+']'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    run();
+  });
+  q.addEventListener('input',run);
+})();
+</script>
 
   <div class="sc-host"><footer style="background: rgb(29, 19, 56); color: rgb(167, 156, 198); font-family: Poppins, system-ui, sans-serif; font-weight: 300;">
   <div style="max-width: 1360px; margin: 0px auto; padding: clamp(44px, 5.5vw, 72px) clamp(20px, 3.4vw, 56px) 28px; display: flex; flex-wrap: wrap; gap: 34px clamp(28px, 4vw, 56px);">
