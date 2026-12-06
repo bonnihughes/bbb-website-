@@ -24,4 +24,7 @@
 
   /* readable small print */
   footer p,footer a{font-size:13.5px!important;line-height:1.6!important}
+
+  /* room under the footer so the floating Accessibility and Message me buttons don't cover the last links */
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 }
