@@ -1,3 +1,6 @@
+# Link in bio page
+https://bio.bibbidibobbidibonni.co.uk/  /bio/  200!
+http://bio.bibbidibobbidibonni.co.uk/*  https://bio.bibbidibobbidibonni.co.uk/:splat  301!
 /quote      /enquiry   301
 /quote/*    https://bbb-quotes.netlify.app/q/:splat   200
 /q/*  https://bbb-quotes.netlify.app/q/:splat  200
