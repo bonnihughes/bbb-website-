@@ -1,3 +1,5 @@
+# Admin site source lives in /admin and is deployed separately (bbb-admin-3ujr); never serve it here
+/admin/*  /404.html  404!
 # Link in bio page
 https://bio.bibbidibobbidibonni.co.uk/  /bio/  200!
 http://bio.bibbidibobbidibonni.co.uk/*  https://bio.bibbidibobbidibonni.co.uk/:splat  301!

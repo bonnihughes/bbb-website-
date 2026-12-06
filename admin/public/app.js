@@ -1,0 +1,240 @@
+// BBB admin site: sign-in, setup, import, and a small stand-in for the hub's dashboard engine,
+// so the hub's own page and scripts run here unchanged against Netlify instead of Claude.
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const show = (id) => { for (const v of ['login', 'setup', 'app', 'boot']) { const el = document.getElementById(v); if (el) el.hidden = v !== id; } document.body.dataset.view = id; };
+  const api = async (path, opts = {}) => {
+    const r = await fetch(path, { credentials: 'same-origin', ...opts });
+    if (r.status === 401 && !path.startsWith('/api/auth')) { location.reload(); throw new Error('signed out'); }
+    return r;
+  };
+
+  // ---------- where each of the hub's data sources lives now ----------
+  const STORES = { card_looks: 'card_looks', cc_notes: 'cc_notes', cc_ok: 'cc_ok', cc_posted: 'cc_posted', cc_statements: 'statements', comm_flags: 'comm_flags', comm_paid: 'comm_paid', delu_score: 'delu_score', enquiries: 'enquiries', eq_settings: 'eq_settings', forecast: 'forecast', income: 'income', jobs_done: 'done', manual_reviews: 'reviews', page_deletes: 'page_deletes', pin: 'pin', post_images: 'post_images', quote_posts: 'quote_posts', quotes: 'quotes', saved_bookings: 'bookings' };
+  const FILES = ['all_links', 'automations', 'birthdays', 'content_feed', 'delusion', 'fb_reviews', 'findings', 'vcrm'];
+  const LIVE = ['bookings', 'next90', 'touch_pre', 'touch_post', 'bday_cal', 'week_meet', 'week_todo', 'week_tgta', 'inbox', 'mm_today', 'content_today', 'quote_open_emails', 'web_enquiries', 'quote_opens', 'reviews', 'fb_page', 'ig_daily', 'ig_profile'];
+  const kindOf = (id) => (STORES[id] ? 'store' : FILES.includes(id) ? 'file' : LIVE.includes(id) ? 'live' : null);
+
+  // ---------- the dashboard engine ----------
+  const S = {}; // id -> {status, data, columns, message, truncated}
+  const loaders = {}, calcs = {}, calcCache = {}, draws = {}, made = new Map(), onDataFns = [];
+  let params = {}, paramsVer = 0, root = null, queued = false, rendering = false;
+  const rowsOf = (a) => (Array.isArray(a) ? a : a && Array.isArray(a.rows) ? a.rows : a && Array.isArray(a.data) ? a.data : a && Array.isArray(a.results) ? a.results : a);
+
+  const liveFetch = async (id) => {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) if (v != null && typeof v !== 'object') q.set(k, String(v));
+    const r = await api(`/api/source/${id}?${q}`);
+    const j = await r.json().catch(() => ({ error: 'Bad answer' }));
+    if (!r.ok) throw Object.assign(new Error(j.error || 'That source failed'), { code: j.code });
+    return j;
+  };
+  async function load(id) {
+    const kind = kindOf(id);
+    try {
+      let rows, columns, truncated = false;
+      if (kind === 'store') {
+        const r = await api(`/api/store/data/bbb/${STORES[id]}`); if (!r.ok) throw new Error('Could not read your saved list');
+        rows = await r.json();
+      } else if (kind === 'file') {
+        const r = await api(`/api/file/${id}`);
+        if (r.status === 404) rows = []; else { if (!r.ok) throw new Error('Could not read this file'); rows = rowsOf(await r.json()); }
+      } else {
+        const answer = await liveFetch(id);
+        if (loaders[id]) {
+          const out = await loaders[id].fn({ answer, args: {}, call: async () => liveFetch(id) });
+          rows = out && out.rows ? out.rows : rowsOf(out); columns = out && out.columns; truncated = !!(out && out.truncated);
+        } else rows = rowsOf(answer);
+      }
+      S[id] = { status: 'ok', data: rows == null ? [] : rows, columns: columns || (Array.isArray(rows) && rows[0] ? Object.keys(rows[0]) : []), truncated };
+    } catch (e) {
+      if (e.message === 'signed out') return;
+      S[id] = { status: 'error', data: [], message: e.message };
+      console.warn(`[admin] ${id}:`, e.message);
+    }
+    schedule();
+  }
+  const view = (s) => ({ status: s.status, data: s.data, columns: s.columns || [], message: s.message || '', refreshing: false, truncated: !!s.truncated, meta: null });
+  function calcData(id) {
+    const c = calcs[id];
+    const ins = c.inputs.map((i) => data(i));
+    if (ins.some((d) => d.status === 'error' || d.status === 'missing')) return { status: 'error', data: null, columns: [], message: 'An input failed', refreshing: false, truncated: false, meta: null };
+    if (ins.some((d) => d.status === 'connect')) return { status: 'connect', data: null, columns: [], message: '', refreshing: false, truncated: false, meta: null };
+    if (ins.some((d) => d.status !== 'ok')) return { status: 'loading', data: null, columns: [], message: '', refreshing: false, truncated: false, meta: null };
+    const refs = ins.map((d) => d.data);
+    const cache = calcCache[id];
+    if (cache && cache.ver === paramsVer && cache.refs.length === refs.length && cache.refs.every((r, i) => r === refs[i])) return cache.out;
+    let out;
+    try { const v = c.fn(...refs); out = { status: 'ok', data: v, columns: Array.isArray(v) && v[0] && typeof v[0] === 'object' ? Object.keys(v[0]) : [], message: '', refreshing: false, truncated: ins.some((d) => d.truncated), meta: null }; }
+    catch (e) { console.error(`[admin] calc ${id}:`, e); out = { status: 'error', data: null, columns: [], message: e.message, refreshing: false, truncated: false, meta: null }; }
+    calcCache[id] = { ver: paramsVer, refs, out };
+    return out;
+  }
+  function data(id) {
+    if (calcs[id]) return calcData(id);
+    if (!S[id]) {
+      if (!kindOf(id)) return { status: 'missing', data: [], columns: [], message: 'No such source', refreshing: false, truncated: false, meta: null };
+      S[id] = { status: 'loading', data: [] }; load(id);
+    }
+    return view(S[id]);
+  }
+  const visible = (el) => root && root.contains(el) && !el.closest('[hidden]');
+  function runDraw(name) {
+    const d = draws[name]; if (!d) return;
+    root.querySelectorAll(`[data-draw="${CSS.escape(name)}"]`).forEach((el) => {
+      if (!visible(el)) return;
+      try {
+        if (typeof d === 'function') d(el);
+        else {
+          let m = made.get(el);
+          if (!m || m.name !== name) { el.replaceChildren(); m = { name, v: d.mount ? d.mount(el) : undefined }; made.set(el, m); }
+          if (d.update) d.update(el, m.v);
+        }
+      } catch (e) { console.error(`[admin] drawing ${name}:`, e); made.delete(el); }
+    });
+  }
+  function render() {
+    queued = false; if (!root) return; rendering = true;
+    for (const fn of onDataFns) { try { fn(); } catch (e) { console.error('[admin] onData:', e); } }
+    for (const name of Object.keys(draws)) runDraw(name);
+    rendering = false;
+  }
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
+
+  const dash = {
+    data, loader: (id, def) => { loaders[id] = def; },
+    calc: (id, def) => { calcs[id] = def; },
+    draw: (name, fn) => { if (fn === undefined) { if (root) runDraw(name); return; } draws[name] = fn; if (root && !rendering) schedule(); },
+    onData: (fn) => { onDataFns.push(fn); try { fn(); } catch (e) { console.error('[admin] onData:', e); } },
+    params: () => ({ ...params }),
+    setParams: (o) => { params = { ...params, ...o }; for (const k of Object.keys(params)) if (params[k] === null) delete params[k]; paramsVer++; schedule(); },
+    resetParams: () => { params = {}; paramsVer++; schedule(); },
+    refresh: (id) => { if (calcs[id]) return; delete S[id]; schedule(); },
+    setLink: (name) => { try { history.replaceState(null, '', '#' + name); } catch {} },
+    colors: ['#46349A', '#E9C490', '#1D1338', '#B9A8DE', '#0e7490', '#be185d', '#b45309', '#2f7d4f'],
+  };
+  window.dash = dash;
+
+  // ---------- what the hub's scripts get from claude.use() ----------
+  const refreshPath = (path) => { const col = path.split('/').slice(0, 3).join('/'); for (const [id, p] of Object.entries(STORES)) if ('data/bbb/' + p === col) dash.refresh(id); };
+  const send = async (method, path, body) => {
+    const r = await api('/api/store/' + path.split('/').map(encodeURIComponent).join('/'), { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Not saved');
+    refreshPath(path); return j;
+  };
+  const dbApi = {
+    doc: (path) => ({
+      set: (d) => send('PUT', path, d),
+      update: (d) => send('PATCH', path, { ...d, __mustExist: true }),
+      delete: () => send('DELETE', path),
+      get: async () => { const r = await api('/api/store/' + path); if (!r.ok) return { exists: false, data: null }; const d = await r.json(); return { exists: true, data: d }; },
+    }),
+    collection: (path) => ({ add: (d) => send('POST', path, d) }),
+  };
+  const assetsApi = {
+    upload: async (file) => { const r = await api('/api/blob/new', { method: 'POST', headers: { 'content-type': file.type || 'application/octet-stream' }, body: file }); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Upload failed'); return { id: j.id, url: '/_blob/' + j.id }; },
+    delete: async (id) => { await api('/api/blob/' + encodeURIComponent(id), { method: 'DELETE' }); },
+  };
+  const downloadsApi = {
+    save: async ({ filename, data: blob }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob instanceof Blob ? blob : new Blob([blob])); a.download = filename || 'download'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); },
+  };
+  window.claude = { use: async (name) => ({ db: dbApi, assets: assetsApi, downloads: downloadsApi, user: { name: 'Bonni' } })[name] || null };
+
+  // ---------- start the hub page ----------
+  const wrap = (code, name) => `(function(){\n${code}\n}).call(window);\n//# sourceURL=hub/${name}`;
+  async function startHub() {
+    show('boot'); $('#boot-msg').textContent = 'Opening your hub…';
+    const r = await api('/api/code/index.html');
+    if (r.status === 404) { openSetup('Import your hub first: it has nothing to show yet.'); return; }
+    const page = await r.text();
+    root = document.getElementById('dash-root');
+    const tpl = document.createElement('template'); tpl.innerHTML = page;
+    const scripts = [...tpl.content.querySelectorAll('script')];
+    const list = scripts.map((s) => ({ src: s.getAttribute('src'), text: s.textContent }));
+    scripts.forEach((s) => s.remove());
+    root.replaceChildren(tpl.content);
+    show('app');
+    for (const s of list) {
+      let code = s.text, name = 'inline';
+      if (s.src) {
+        name = s.src.replace(/[^A-Za-z0-9_.-]/g, '');
+        const c = await api('/api/code/' + name);
+        if (!c.ok) { console.warn('[admin] missing code file', name); continue; }
+        code = await c.text();
+      }
+      const el = document.createElement('script'); el.textContent = wrap(code, name);
+      document.body.append(el);
+    }
+    // the site's own sign-in replaces the hub's PIN lock
+    const hub = root.querySelector('.hub');
+    if (hub) {
+      hub.classList.remove('locked');
+      new MutationObserver(() => { if (hub.classList.contains('locked')) hub.classList.remove('locked'); }).observe(hub, { attributes: true, attributeFilter: ['class'] });
+    }
+    root.querySelectorAll('#lk-lock').forEach((b) => { b.textContent = 'Sign out'; b.addEventListener('click', signOut, true); });
+    new MutationObserver(schedule).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
+    addEventListener('resize', schedule);
+    render();
+  }
+
+  // ---------- sign in / out ----------
+  async function signOut() { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/'; }
+  $('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('#login-msg'); msg.textContent = 'Checking…';
+    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('#login-pw').value }) });
+    const j = await r.json().catch(() => ({}));
+    $('#login-pw').value = '';
+    if (r.ok) { msg.textContent = ''; boot(); } else msg.textContent = j.error || "That didn't work.";
+  });
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'setup') openSetup(); else if (g === 'hub') location.href = '/'; else if (g === 'out') signOut(); }));
+
+  // ---------- setup and import ----------
+  let me = {};
+  async function openSetup(note) {
+    show('setup');
+    $('#setup-note').textContent = note || '';
+    const tick = (el, on, yes, no) => { el.textContent = on ? yes : no; el.className = 'st ' + (on ? 'ok' : 'todo'); };
+    tick($('#st-google'), me.google, 'Connected', me.googleApp ? 'Not connected yet' : 'Needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Netlify');
+    tick($('#st-windsor'), me.windsor, 'Connected', 'Needs WINDSOR_API_KEY in Netlify');
+    $('#google-go').hidden = !me.googleApp;
+    $('#google-go').textContent = me.google ? 'Connect Google again' : 'Connect Google';
+    const r = await api('/api/code/index.html');
+    tick($('#st-hub'), r.ok, 'Imported', 'Not imported yet');
+    const g = new URLSearchParams(location.search).get('google');
+    if (g) $('#setup-note').textContent = { connected: 'Google is connected.', failed: "Google didn't connect. Try again.", cancelled: 'Google wasn\'t connected.', expired: 'That took too long. Try Connect Google again.' }[g] || '';
+  }
+  $('#google-go').addEventListener('click', () => { location.href = '/api/google/start'; });
+  const b64ToBytes = (b64) => { const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; };
+  $('#import-file').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const log = $('#import-log'); const say = (t) => { log.textContent = t; };
+    try {
+      const ex = JSON.parse(await f.text());
+      if (ex.kind !== 'bbb-hub-export') throw new Error("That isn't a hub export file.");
+      const put = async (url, body, type) => { const r = await api(url, { method: 'PUT', headers: { 'content-type': type }, body }); if (!r.ok) throw new Error(`Couldn't save ${url}`); };
+      let n = 0;
+      for (const [name, text] of Object.entries(ex.code || {})) { say(`Code: ${name}`); await put('/api/code/' + encodeURIComponent(name), text, 'text/plain'); n++; }
+      for (const [id, rows] of Object.entries(ex.files || {})) { say(`File: ${id}`); await put('/api/file/' + encodeURIComponent(id), JSON.stringify(rows), 'application/json'); n++; }
+      for (const [path, rows] of Object.entries(ex.stores || {})) {
+        say(`List: ${path}`);
+        const obj = {}; for (const r of rows || []) if (r && r.id != null) obj[String(r.id)] = r;
+        await put('/api/store/data/bbb/' + encodeURIComponent(path), JSON.stringify(obj), 'application/json'); n++;
+      }
+      for (const [id, a] of Object.entries(ex.assets || {})) { say(`Picture or PDF ${id}`); const r = await api('/api/blob/' + encodeURIComponent(id), { method: 'POST', headers: { 'content-type': a.type || 'application/octet-stream' }, body: b64ToBytes(a.b64) }); if (!r.ok) throw new Error(`Couldn't save ${id}`); n++; }
+      say(`Done: ${n} things imported from the export of ${String(ex.at || '').slice(0, 10)}.${ex.code && ex.code['index.html'] ? '' : ' The hub page itself was not in this file, so ask Claude to add it.'}`);
+      openSetup();
+    } catch (err) { say(err.message === 'signed out' ? '' : `That didn't work: ${err.message}`); }
+    e.target.value = '';
+  });
+
+  async function boot() {
+    me = await (await fetch('/api/auth/me')).json().catch(() => ({}));
+    if (!me.signedIn) { show('login'); $('#login-msg').textContent = me.passwordSet ? '' : 'Add ADMIN_PASSWORD in Netlify to switch sign-in on.'; setTimeout(() => $('#login-pw').focus(), 30); return; }
+    if (location.hash === '#setup' || new URLSearchParams(location.search).get('google')) { openSetup(); return; }
+    startHub().catch((e) => { console.error(e); openSetup("The hub didn't open: " + e.message); });
+  }
+  boot();
+})();
