@@ -379,7 +379,11 @@
   var opened={};
   try{ opened=JSON.parse(localStorage.getItem(STORE)||"{}")||{}; }catch(e){ opened={}; }
   function save(){ try{ localStorage.setItem(STORE,JSON.stringify(opened)); }catch(e){} }
-  function hasTicket(){ try{ return localStorage.getItem(TICKET)==="1"; }catch(e){ return false; } }
+  // Golden Ticket appears once a day for every visitor, from 7 December 2026
+  function dayKey(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function ticketLive(){ return dayKey()>="2026-12-07"; }
+  function hasTicket(){ try{ return localStorage.getItem(TICKET)===dayKey(); }catch(e){ return false; } }
+  function signedUp(){ try{ return localStorage.getItem(TICKET+"-signed")==="1"; }catch(e){ return false; } }
 
   var previewTicket=false;
   var canPreview=new URLSearchParams(location.search).has("preview"), preview=false;
@@ -451,7 +455,7 @@
     if(first){ var r=btn.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2); }
     MILESTONES.forEach(function(m){ if(before<m.at && after>=m.at) pendingReward=m; });
     // Golden Ticket: hidden behind a random door, found once per visitor (by their 3rd new door at the latest)
-    if(first && !pendingReward && !hasTicket() && !previewTicket && (Math.random()<0.3 || after>=3 || preview)){ pendingReward={ticket:true}; if(preview) previewTicket=true; }
+    if(!pendingReward && (preview ? !previewTicket : (ticketLive() && !hasTicket()))){ pendingReward={ticket:true}; if(preview) previewTicket=true; }
     updateProgress();
     setTimeout(function(){ show(n); if(n===24) flurry(); }, first?650:120);
   });
@@ -623,7 +627,7 @@
   var FORM_URL="https://script.google.com/macros/s/AKfycbzxk20ZLNc5Lh917xKybLf5Fpfs3Pzspuq06SJgSARLaR4BpmheypUKJoEDUeRAVsbRTg/exec";
   var INTERESTS=["Paris","Walt Disney World","Disney Asia","Summer Sun","Winter Sun","Something else"];
   function showTicket(){
-    if(!preview){ try{ localStorage.setItem(TICKET,"1"); }catch(e){} }
+    if(!preview){ try{ localStorage.setItem(TICKET,dayKey()); }catch(e){} }
     open('<div class="reward"><div class="medal">'+ICON.ticket+'</div><p class="eyebrow">Congratulations!</p><h2>You found a Golden Ticket</h2>'+
       '<p>January Sales are coming, and you\'ll be the first in the know. Let me know what offers you\'d like me to keep an eye out for you.</p>'+
       '<form class="gform" id="gform" novalidate>'+
@@ -637,7 +641,7 @@
         '<label class="consent"><input type="checkbox" name="consent" required><span>Yes, Bonni can email or WhatsApp me about January offers. I can ask to be removed at any time.</span></label>'+
         '<p class="ferr" id="ferr" role="alert"></p>'+
         '<button class="btn solid" type="submit" id="gsend">Add me to the list</button>'+
-      '</form><p class="sign" style="font-size:14px">Only one Golden Ticket per visitor, so don\'t let it slip away</p></div>');
+      '</form><p class="sign" style="font-size:14px">'+(signedUp()?'You\'re already on the list! Add another holiday type, or pass this on to a friend.':'A new Golden Ticket appears every day, so come back tomorrow')+'</p></div>');
     burst(window.innerWidth/2, window.innerHeight/2); flurry();
     var f=$("gform");
     $("elseBox").onchange=function(){ $("elseText").hidden=!this.checked; };
@@ -657,6 +661,7 @@
       if($("elseText").value.trim()) data.other_where=$("elseText").value.trim();
       var b=$("gsend"); b.disabled=true; b.textContent="Sending...";
       fetch(FORM_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}).then(function(){
+        try{ localStorage.setItem(TICKET+"-signed","1"); }catch(e){}
         f.outerHTML='<div class="thanks"><p class="eyebrow">You\'re on the list!</p><p>Thank you, '+esc(name.split(" ")[0])+'. I\'ll be keeping an eye out for the offers you picked, and you\'ll hear from me first when January lands.</p></div>';
         burst(window.innerWidth/2, window.innerHeight/2);
       },function(){ b.disabled=false; b.textContent="Add me to the list"; err.textContent="That didn't send. Please check your connection and try again."; });
@@ -718,7 +723,7 @@
       preview=!preview; $("cal").classList.toggle("previewing",preview);
       this.textContent=preview?"Back to today's doors":"Preview all 24 doors"; render();
     };
-    $("resetBtn").onclick=function(){ opened={}; save(); try{localStorage.removeItem(TICKET)}catch(e){} render(); toast("All doors closed again"); };
+    $("resetBtn").onclick=function(){ opened={}; save(); previewTicket=false; try{localStorage.removeItem(TICKET);localStorage.removeItem(TICKET+"-signed")}catch(e){} render(); toast("All doors closed again"); };
   }
 
   render();
