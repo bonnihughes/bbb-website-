@@ -9,6 +9,19 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Content calendar: shows the live calendar (bonnicalendar.netlify.app) here, behind this site's login
+[[redirects]]
+  from = "/calendar"
+  to = "/calendar/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/calendar/*"
+  to = "https://bonnicalendar.netlify.app/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/_blob/*"
   to = "/api/blob/:splat"
