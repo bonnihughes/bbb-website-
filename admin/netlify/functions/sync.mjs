@@ -7,8 +7,7 @@ export default async (req) => {
   const scope = String((await secrets().get('google-scope')) || '');
   const canWrite = scope.includes('auth/drive.file');
   if (req.method === 'POST') {
-    if (!canWrite) return json({ error: 'Google needs one more permission: tap Connect Google again.', canWrite });
-    return json({ ...(await runSync()), canWrite });
+    return json({ ...(await runSync({ canWrite })), canWrite });
   }
   return json({ ...(await syncStatus()), canWrite });
 };

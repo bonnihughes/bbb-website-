@@ -270,8 +270,8 @@
   async function syncShow(s) {
     const el = $('#st-sync'), info = $('#sync-info'), go = $('#sync-go');
     try { if (!s) { const r = await api('/api/sync'); s = await r.json(); } } catch { el.textContent = 'Couldn\'t check'; el.className = 'st todo'; return; }
-    go.hidden = !s.canWrite;
-    if (!s.canWrite) { el.textContent = 'Needs Connect Google again'; el.className = 'st todo'; info.textContent = 'Tap Connect Google again above once, so this site can make its own sync files in your Drive.'; return; }
+    go.hidden = false;
+    if (!s.canWrite) { el.textContent = 'Half on'; el.className = 'st todo'; info.textContent = `Changes from the hub arrive here (last checked ${when(s.lastRun)}). Tap Connect Google again above once so changes made here can go back to the hub${s.waiting ? ` (${s.waiting} waiting)` : ''}.`; return; }
     el.textContent = s.error ? 'Problem' : 'On'; el.className = 'st ' + (s.error ? 'todo' : 'ok');
     const last = s.last || {};
     info.textContent = s.error ? s.error : `Last checked ${when(s.lastRun)}${last.fromHub ? `, ${last.fromHub} changes from the hub` : ''}${last.toHub ? `, ${last.toHub} sent to the hub` : ''}. ${s.waiting ? `${s.waiting} change${s.waiting === 1 ? '' : 's'} made here waiting to go.` : 'Nothing waiting to go.'} The hub picks changes up at about 6:30am and 5:30pm.`;

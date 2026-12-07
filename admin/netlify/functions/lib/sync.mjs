@@ -8,7 +8,7 @@
 //   (Drive read only) and applies them.
 // When both sides changed the same thing, the newer change wins.
 // No passwords or keys here: Google access is the refresh token kept in Netlify Blobs.
-import { db, files, readCol, writeCol, okId } from './common.mjs';
+import { db, files, assets, readCol, writeCol, okId } from './common.mjs';
 import { accessToken } from './google.mjs';
 
 const OUTBOX = 'sync/outbox';   // { "<list>/<id>": { list, id, doc|null, at } } changes not sent yet
@@ -87,6 +87,15 @@ export async function applyHub(file, out, loc) {
     }
   }
   for (const [list, cl] of byList) await writeCol(`data/bbb/${list}`, cl);
+  // Pictures and PDFs: each one is its own Drive file, copied in once under the hub's own id
+  for (const [id, a] of Object.entries(file.assets && typeof file.assets === 'object' ? file.assets : {})) {
+    if (!/^[A-Za-z0-9_-]{8,120}$/.test(id) || !a || !/^[A-Za-z0-9_-]{10,}$/.test(String(a.drive || ''))) continue;
+    if (await assets().get(id, { type: 'arrayBuffer' })) continue;
+    const r = await fetch(`${DRIVE}/${a.drive}?alt=media`, { headers: { authorization: `Bearer ${await accessToken()}` } });
+    if (!r.ok) continue;
+    const buf = await r.arrayBuffer(); if (buf.byteLength > 20e6) continue;
+    await assets().set(id, buf, { metadata: { type: String(a.type || r.headers.get('content-type') || 'application/octet-stream') } }); n++;
+  }
   for (const [id, rows] of Object.entries(file.files && typeof file.files === 'object' ? file.files : {})) {
     if (/^[A-Za-z0-9_.-]{1,120}$/.test(id)) { await files().set('file/' + id, JSON.stringify(rows), { metadata: { at: file.at || '' } }); n++; }
   }
@@ -98,7 +107,7 @@ export async function syncStatus() {
   return { ...state, waiting: Object.keys(out).length };
 }
 
-export async function runSync() {
+export async function runSync({ canWrite = true } = {}) {
   const state = await getJ(STATE, {});
   const res = { at: new Date().toISOString(), fromHub: 0, hubFiles: 0, toHub: 0 };
   try {
@@ -116,7 +125,7 @@ export async function runSync() {
     // 2. what changed here, to the hub
     const out = await getJ(OUTBOX, {});
     const sent = Object.values(out);
-    if (sent.length) {
+    if (sent.length && canWrite) {
       const parent = await folderId(state);
       await upload(parent, `bbb-admin-to-hub-${res.at.replace(/[:.]/g, '-')}.json`, { kind: 'bbb-sync', from: 'admin', v: 1, at: res.at, changes: sent });
       const now = await getJ(OUTBOX, {});
@@ -124,7 +133,7 @@ export async function runSync() {
       await setJ(OUTBOX, now); res.toHub = sent.length;
     }
     // 3. tidy: this site's own files after 14 days, and change times after 30
-    if (state.folderId) {
+    if (state.folderId && canWrite) {
       const old = new Date(Date.now() - 14 * 864e5).toISOString();
       const mine = await g(`${DRIVE}?q=${q(`'${state.folderId}' in parents and trashed = false and createdTime < '${old}'`)}&pageSize=50&fields=files(id)`).catch(() => null);
       for (const f of (mine && mine.files) || []) await g(`${DRIVE}/${f.id}`, { method: 'DELETE' }).catch(() => {});
@@ -132,7 +141,7 @@ export async function runSync() {
     const loc = await getJ(LOCAL, {}); const cut = new Date(Date.now() - 30 * 864e5).toISOString();
     let pruned = false; for (const [k, v] of Object.entries(loc)) if (v < cut) { delete loc[k]; pruned = true; }
     if (pruned) await setJ(LOCAL, loc);
-    state.error = null;
+    state.error = canWrite ? null : 'Changes made here wait until you tap Connect Google again on Setup.';
   } catch (e) {
     state.error = /insufficient|scope|permission/i.test(e.message) ? 'Google needs one more permission: open Setup and tap Connect Google again.' : e.message;
   }
