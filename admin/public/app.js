@@ -182,9 +182,57 @@
       new MutationObserver(() => { if (hub.classList.contains('locked')) hub.classList.remove('locked'); }).observe(hub, { attributes: true, attributeFilter: ['class'] });
     }
     root.querySelectorAll('#lock, #lk-lock').forEach((el) => el.remove());
+    accLock();
     new MutationObserver(schedule).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
     addEventListener('resize', schedule);
     render();
+  }
+
+
+  // ---------- second lock on the Accounting tab ----------
+  // Checked by the server (/api/accpw). Only a salted, scrambled copy of the password is kept, in Netlify Blobs.
+  function accLock() {
+    const sec = root.querySelector('#accounting'); if (!sec) return;
+    const st = document.createElement('style');
+    st.textContent = '#accounting.acc-locked > :not(.sec-h):not(.sec-note):not(.acc-gate){display:none!important}#accounting .acc-gate{max-width:26rem;margin:16px auto;text-align:center;display:grid;gap:10px;background:#1d1338;border-radius:20px;border-bottom:4px solid #e9c490;padding:22px}#accounting:not(.acc-locked) .acc-gate{display:none}#accounting .acc-gate b{color:#fff;font-size:20px}#accounting .acc-gate p{margin:0;color:#ffd3ea;font-size:14px}#accounting .acc-gate p.bad{color:#ffb3c7;font-weight:600}#accounting .acc-gate input{font:inherit;font-size:1.2rem;letter-spacing:.12em;text-align:center;padding:10px;border-radius:12px;border:2px solid #e9c490;color:#1d1338}#accounting .acc-gate button{font:inherit;font-weight:600;background:#e9c490;color:#1d1338;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}#accounting .acc-relock{font:inherit;font-size:13px;font-weight:600;background:#fff;color:#46349a;border:1px solid #46349a;border-radius:999px;padding:5px 14px;cursor:pointer;justify-self:start}';
+    document.head.append(st);
+    const gate = document.createElement('div'); gate.className = 'acc-gate';
+    const title = document.createElement('b'); title.textContent = 'Accounting is locked';
+    const hint = document.createElement('p');
+    const inp = document.createElement('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Accounting password');
+    const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Open Accounting';
+    const msg = document.createElement('p'); msg.className = 'bad'; msg.setAttribute('role', 'status');
+    gate.append(title, hint, inp, go, msg);
+    const relock = document.createElement('button'); relock.type = 'button'; relock.className = 'acc-relock'; relock.textContent = 'Lock Accounting';
+    const head = sec.querySelector('.sec-note') || sec.querySelector('.sec-h');
+    (head || sec.firstChild).after(gate, relock);
+    let isSet = null, first = '';
+    const setHint = () => { hint.textContent = isSet == null ? 'Checking…' : isSet ? 'Type your Accounting password. Capitals count.' : first ? 'Type the same password again to confirm it.' : 'Choose an Accounting password of at least 4 characters. Capitals count.'; };
+    const lock = () => { sec.classList.add('acc-locked'); relock.hidden = true; inp.value = ''; msg.textContent = ''; first = ''; setHint(); };
+    const open = () => { sec.classList.remove('acc-locked'); relock.hidden = false; inp.value = ''; msg.textContent = ''; schedule(); };
+    const post = async (body) => { const r = await api('/api/accpw', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); return { ok: r.ok, error: j.error }; };
+    const tryOpen = async () => {
+      const v = inp.value; msg.textContent = '';
+      if (isSet == null) { msg.textContent = 'Checking… try again in a moment.'; return; }
+      go.disabled = true;
+      try {
+        if (isSet) { const r = await post({ action: 'check', password: v }); if (r.ok) open(); else { msg.textContent = r.error || "That didn't work."; inp.value = ''; } }
+        else if (v.length < 4) msg.textContent = 'Choose a password of at least 4 characters.';
+        else if (!first) { first = v; inp.value = ''; setHint(); }
+        else if (v !== first) { first = ''; inp.value = ''; setHint(); msg.textContent = "Those didn't match. Choose your password again."; }
+        else { const r = await post({ action: 'set', password: v }); first = ''; if (r.ok) { isSet = true; setHint(); open(); } else { inp.value = ''; setHint(); msg.textContent = r.error || "That wasn't saved. Please try again."; } }
+      } catch { msg.textContent = "That didn't work. Check you're online and try again."; }
+      go.disabled = false;
+    };
+    go.addEventListener('click', tryOpen);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tryOpen(); } });
+    relock.addEventListener('click', lock);
+    // lock again on leaving the Accounting tab, or after 10 minutes away
+    root.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.tabbtn'); if (b && b.dataset.tab !== 'accounting') lock(); }, true);
+    let away = 0;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 10 * 60e3) lock(); });
+    lock();
+    api('/api/accpw').then((r) => r.json()).then((j) => { isSet = !!j.set; setHint(); }).catch(() => { msg.textContent = "Couldn't check your Accounting password. Refresh to try again."; });
   }
 
   // ---------- top bar ----------
