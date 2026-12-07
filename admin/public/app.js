@@ -101,7 +101,8 @@
     for (const name of Object.keys(draws)) runDraw(name);
     rendering = false;
   }
-  function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
+  // redraw on the next frame, or after 300ms if the tab is in the background (frames pause there)
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); setTimeout(() => { if (queued) render(); }, 300); } }
 
   const dash = {
     data, loader: (id, def) => { loaders[id] = def; },
