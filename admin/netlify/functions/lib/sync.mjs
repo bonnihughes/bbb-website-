@@ -87,15 +87,16 @@ export async function applyHub(file, out, loc, notes = []) {
     }
   }
   for (const [list, cl] of byList) await writeCol(`data/bbb/${list}`, cl);
+  notes.push(`file ${file.at}: ${Object.keys(file.assets || {}).length} pictures listed`);
   // Pictures and PDFs: each one is its own Drive file, copied in once under the hub's own id
   for (const [id, a] of Object.entries(file.assets && typeof file.assets === 'object' ? file.assets : {})) {
     if (!/^[A-Za-z0-9_-]{8,120}$/.test(id) || !a || !/^[A-Za-z0-9_-]{10,}$/.test(String(a.drive || ''))) { notes.push(`asset ${id}: bad entry`); continue; }
-    const have = await assets().getMetadata(id).catch(() => null);
-    if (have) continue;
+    const have = await assets().getWithMetadata(id, { type: 'arrayBuffer' }).catch(() => null);
+    if (have && have.data && have.data.byteLength) { notes.push(`asset ${id}: already here`); continue; }
     const r = await fetch(`${DRIVE}/${a.drive}?alt=media`, { headers: { authorization: `Bearer ${await accessToken()}` } });
     if (!r.ok) { notes.push(`asset ${id}: Drive said ${r.status} ${(await r.text()).slice(0, 160)}`); continue; }
     const buf = await r.arrayBuffer(); if (buf.byteLength > 20e6) { notes.push(`asset ${id}: too big`); continue; }
-    await assets().set(id, buf, { metadata: { type: String(a.type || r.headers.get('content-type') || 'application/octet-stream') } }); n++;
+    await assets().set(id, buf, { metadata: { type: String(a.type || r.headers.get('content-type') || 'application/octet-stream') } }); n++; notes.push(`asset ${id}: copied ${buf.byteLength} bytes`);
   }
   for (const [id, rows] of Object.entries(file.files && typeof file.files === 'object' ? file.files : {})) {
     if (/^[A-Za-z0-9_.-]{1,120}$/.test(id)) { await files().set('file/' + id, JSON.stringify(rows), { metadata: { at: file.at || '' } }); n++; }
