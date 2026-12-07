@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 12 Deals of Christmas | Bibbidi Bobbidi Bonni</title>
+<meta name="description" content="One hand-picked holiday deal a day from Christmas Day to 5 January, to inspire your travel in 2027. From Bonni, your Family Travel Fairy Godmother.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bibbidibobbidibonni.co.uk/12-deals">
+<meta property="og:title" content="The 12 Deals of Christmas | Bibbidi Bobbidi Bonni">
+<meta property="og:description" content="One hand-picked holiday deal a day from Christmas Day to 5 January, to inspire your travel in 2027.">
+<meta property="og:image" content="https://bibbidibobbidibonni.co.uk/images/bbb-bonni-dlp-8863a6.jpg">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1d1338; --ink:#4a4266; --plum:#46349a; --pink:#ffd3ea; --lilac:#ccccff; --gold:#e9c490;
+    --ice:#f4fafc; --line:#e6e3ef;
+    --sc:"Playfair Display SC",Georgia,serif; --sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;color:var(--navy);font-weight:600;letter-spacing:-.022em}
+  p{margin:0}
+  button{font:inherit;color:inherit}
+  a{color:var(--navy)}
+  ::selection{background:var(--pink);color:var(--navy)}
+  .eyebrow{font-family:var(--sc);font-weight:700;font-size:14px;letter-spacing:.05em;color:var(--navy)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* intro */
+  .intro{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2c2152 0%,var(--navy) 60%)}
+  .intro .wrap{position:relative;z-index:2;padding-top:clamp(40px,7vw,84px);padding-bottom:0;display:flex;flex-direction:column;gap:16px}
+  .intro .eyebrow{color:var(--gold)}
+  .home{align-self:flex-start;color:#e9e5f7;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1.5px solid rgba(233,196,144,.6);margin-bottom:6px}
+  .home:hover{color:#fff;border-color:var(--gold)}
+  .intro h1{color:#fff}
+  .intro .lead{color:#e9e5f7}
+  h1{font-size:clamp(32px,5.2vw,58px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance;max-width:18ch}
+  .lead{font-size:clamp(16px,1.9vw,19px);line-height:1.65;max-width:56ch}
+  .status{align-self:flex-start;background:var(--pink);color:var(--navy);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14.5px}
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 3.2s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  .snow{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--dx),900px,0)}}
+  .scene{position:relative;z-index:1;margin-top:clamp(10px,2vw,24px);height:clamp(150px,24vw,300px)}
+  .scene svg.village{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:100%}
+  .twinkle{animation:tw 1.8s ease-in-out infinite}
+  .sleigh{position:absolute;z-index:4;top:clamp(14px,3vw,34px);left:-150px;width:140px;border:0;background:none;padding:6px;cursor:pointer;animation:fly 9s linear forwards}
+  @keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(calc(50vw + 70px),-18px)}100%{transform:translate(calc(100vw + 320px),8px)}}
+  .sleigh svg{display:block;width:100%}
+
+  /* progress */
+  .board .wrap{padding-top:clamp(28px,4vw,44px);padding-bottom:clamp(36px,5vw,60px)}
+  .progress{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .ptext{font-weight:600;color:var(--navy);font-size:15px}
+  .bar{flex:1 1 180px;max-width:320px;height:8px;border-radius:99px;background:var(--ice);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+  .badges{display:flex;gap:8px;margin-left:auto}
+  .badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px dashed #cbc5dc;color:#b7b0cc;transition:.4s}
+  .badge svg{width:18px;height:18px}
+  .badge.got{border:1.5px solid var(--gold);background:var(--gold);color:var(--navy)}
+
+  /* doors */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(6,1fr);gap:18px}}
+  .door{position:relative;aspect-ratio:3/4;perspective:700px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .door .frame,.door .leaf{position:absolute;inset:0;border-radius:50% 50% 14px 14px / 34% 34% 14px 14px}
+  .door .frame{background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+  .door .frame svg{width:32%;opacity:.85}
+  .door .leaf{transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backface-visibility:hidden}
+  .door .num{font-family:var(--sc);font-size:clamp(26px,6.5vw,40px);line-height:1}
+  .door .dec{font-family:var(--sc);font-weight:700;font-size:11px;letter-spacing:.08em;opacity:.8}
+  .door .knob{position:absolute;right:15%;top:58%;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .door .lockico{width:13px;height:13px;margin-top:4px;opacity:.7}
+  .t1{background:var(--navy);color:#fff}
+  .t2{background:var(--pink);color:var(--navy)}
+  .t3{background:var(--lilac);color:var(--navy)}
+  .t4{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+  .door.open .leaf{transform:rotateY(-105deg)}
+  .door.locked{cursor:default}
+  .door .frame{visibility:hidden}
+  .door.open .frame{visibility:visible}
+  .door.locked .leaf::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.42)}
+  .door.today::after{content:"";position:absolute;inset:-5px;border-radius:50% 50% 18px 18px / 34% 34% 18px 18px;border:2px solid var(--gold);animation:ring 2s ease-in-out infinite;pointer-events:none}
+  @keyframes ring{50%{opacity:.25}}
+  .door.shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .door:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 26px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .btn.solid{background:var(--navy);color:#fff;border:0}
+  .btn.solid:hover{background:var(--gold);color:var(--navy)}
+  .btn.line{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+  .btn.line:hover{background:var(--gold);border-color:var(--gold)}
+  .preview-flag{display:none;margin-top:12px;font-size:14px;color:var(--plum);font-weight:600}
+  .previewing .preview-flag{display:block}
+
+  footer{background:var(--ice);border-top:1px solid var(--line)}
+  footer .wrap{padding-top:28px;padding-bottom:32px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.65}
+  footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--gold)}
+
+  /* reveal */
+  .veil{position:fixed;inset:0;z-index:50;background:rgba(29,19,56,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .veil.show{opacity:1;pointer-events:auto}
+  @media(min-width:640px){.veil{align-items:center;padding:24px}}
+  .card{position:relative;width:100%;max-width:540px;max-height:92vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;transform:translateY(30px);transition:transform .4s cubic-bezier(.2,.9,.25,1.1)}
+  @media(min-width:640px){.card{border-radius:16px}}
+  .veil.show .card{transform:none}
+  .hero{position:relative;height:160px;overflow:hidden}
+  .hero svg{display:block;width:100%;height:100%}
+  .hero .tag{position:absolute;left:18px;bottom:14px;background:#fff;color:var(--navy);font-family:var(--sc);font-weight:700;font-size:13px;letter-spacing:.05em;padding:6px 14px;border-radius:999px}
+  .close{position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+  .close:hover{background:var(--gold);border-color:var(--gold)}
+  .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:16px}
+  .body h2{font-size:clamp(24px,5vw,30px);line-height:1.14}
+  .why{font-size:16.5px;line-height:1.7}
+  .panel{border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+  .panel.fact{background:var(--ice);border:1px solid var(--line);font-size:15.5px;line-height:1.65}
+  .panel.play{background:var(--pink)}
+  .panel .q{font-size:16px;font-weight:600;color:var(--navy);line-height:1.45}
+  .opts{display:grid;gap:8px;margin-top:4px}
+  .opt{text-align:left;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:500;cursor:pointer;transition:.2s}
+  .opt:hover{background:var(--gold);border-color:var(--gold)}
+  .opt.right{background:var(--gold);border-color:var(--gold)}
+  .opt.wrong{opacity:.45;text-decoration:line-through}
+  .opt.picked{background:var(--navy);color:#fff}
+  .result{font-size:15px;line-height:1.55;color:var(--navy)}
+  canvas.pad{display:block;width:100%;height:170px;background:#fff;border-radius:12px;border:1.5px solid var(--navy);touch-action:none;cursor:crosshair}
+  .padbar{display:flex;gap:8px;align-items:center}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+  .sw.on{box-shadow:0 0 0 2px var(--navy)}
+  .mini{margin-left:auto;border:0;background:none;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid var(--gold);padding:0}
+  .nudge{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px}
+  .nudge p{font-size:16px;line-height:1.65}
+  .nudge .btn{width:100%}
+  .sign{font-family:var(--sc);font-size:15px;color:var(--navy);text-align:center}
+  .reward{padding:34px 24px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .medal{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;animation:bob 1.8s ease-in-out infinite}
+  .medal svg{width:42px;height:42px}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  .reward p{font-size:16px;line-height:1.65;max-width:40ch}
+  .reward .btn{width:100%;max-width:360px;margin-top:6px}
+  .gform{width:100%;text-align:left;display:flex;flex-direction:column;gap:14px;margin-top:4px}
+  .gform fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .gform legend{padding:0;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;border:1.5px solid var(--navy);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:500;color:var(--navy);cursor:pointer;transition:.2s;background:#fff}
+  .chip input:checked+span{background:var(--navy);color:#fff}
+  .chip input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}
+  .lab{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px;color:var(--navy)}
+  .field{font:inherit;font-weight:400;font-size:16px;color:var(--navy);border:1.5px solid #cbc5dc;border-radius:12px;padding:12px 14px;background:#fff;width:100%}
+  .field:focus{outline:none;border-color:var(--navy)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+  .consent input{margin-top:3px;accent-color:#1d1338;width:18px;height:18px;flex:none}
+  .ferr{color:#a8336a;font-size:14px;font-weight:600;min-height:0}
+  .ferr:empty{display:none}
+  .gform .btn{max-width:none;width:100%}
+  .btn:disabled{opacity:.6;cursor:default}
+  .thanks{background:var(--pink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;width:100%}
+  .panel.deal{background:var(--navy);color:#fff;gap:10px;overflow:hidden}
+  .dealimg{display:block;width:calc(100% + 40px);margin:-18px -20px 6px;aspect-ratio:16/10;object-fit:cover}
+  .panel.deal .eyebrow{color:var(--gold)}
+  .dealtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .was{font-size:13px;color:#cfc8e6;text-decoration:line-through}
+  .panel.deal h3{color:#fff;font-size:20px;line-height:1.25}
+  .incl{font-size:15px;line-height:1.55;color:#e9e5f7}
+  .price{display:flex;align-items:baseline;gap:6px;background:var(--gold);color:var(--navy);border-radius:14px;padding:10px 16px;align-self:flex-start}
+  .price b{font-family:var(--sc);font-size:32px;line-height:1}
+  .price span{font-weight:600;font-size:14px}
+  .panel.deal dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:2px 0 0;font-size:14px}
+  .panel.deal dt{color:#bdb3d6}
+  .panel.deal dd{margin:0;color:#fff;font-weight:500}
+  .small{font-size:12.5px;line-height:1.5;color:#bdb3d6}
+  .panel.deal .btn.solid{background:var(--gold);color:var(--navy)}
+  .panel.deal .btn.solid:hover{background:#fff}
+  .panel.deal .gform{margin-top:6px}
+  .panel.deal .lab{color:#fff}
+  .panel.deal .consent{color:#e9e5f7}
+  .panel.deal .ferr{color:var(--pink)}
+  .panel.deal .thanks{background:var(--pink);color:var(--navy)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14.5px;opacity:0;transition:.3s;z-index:60;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .burst{position:fixed;z-index:70;pointer-events:none;left:0;top:0;font-size:18px;animation:pop 1s ease-out forwards}
+  @keyframes pop{0%{transform:translate(var(--x0),var(--y0)) scale(.4);opacity:1}100%{transform:translate(var(--x1),var(--y1)) scale(1.1) rotate(var(--r));opacity:0}}
+  .flurry i{position:fixed;top:-20px;z-index:65;pointer-events:none;font-style:normal;animation:drop linear forwards}
+  @keyframes drop{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cal">
+  <section class="intro">
+    <div class="stars" id="stars"></div>
+    <div class="snow" id="snow"></div>
+    <div class="wrap">
+      <a class="home" href="/">&larr; Back to Bibbidi Bobbidi Bonni</a>
+      <p class="eyebrow">Bibbidi Bobbidi Bonni · Christmas 2026</p>
+      <h1>The 12 Deals of Christmas</h1>
+      <p class="lead">One hand-picked deal a day from Christmas Day to 5 January, to inspire your travel in 2027. Every door hides a real holiday deal, and there's a Golden Ticket waiting for you every day.</p>
+      <p class="status" id="status"></p>
+
+    </div>
+      <div class="scene" id="scene">
+      <svg class="village" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 18 Q125 50 250 20 T500 20 T750 20 T1000 18" fill="none" stroke="#3a2f5c" stroke-width="2"/>
+        <g id="garland"></g>
+        <circle cx="840" cy="84" r="34" fill="#fbf3dd"/><circle cx="828" cy="76" r="30" fill="#1d1338" opacity=".0"/>
+        <path d="M0 200 Q170 160 340 192 T680 182 T1000 190 V280 H0Z" fill="#2c2350"/>
+        <g fill="#3a2f66"><path d="M60 200 l16 -46 l16 46z"/><path d="M100 202 l12 -34 l12 34z"/><path d="M640 188 l15 -46 l15 46z"/><path d="M940 196 l14 -40 l14 40z"/></g>
+        <!-- houses -->
+        <g>
+          <rect x="150" y="170" width="92" height="74" fill="#ffd3ea"/><path d="M140 174 L196 128 L252 174Z" fill="#fff"/><path d="M146 174 L196 134 L246 174Z" fill="#46349a"/>
+          <rect x="166" y="192" width="18" height="18" rx="2" fill="#e9c490"/><rect x="208" y="192" width="18" height="18" rx="2" fill="#e9c490"/><rect x="187" y="216" width="18" height="28" rx="9" fill="#1d1338"/>
+          <rect x="300" y="186" width="70" height="58" fill="#ccccff"/><path d="M292 190 L335 154 L378 190Z" fill="#fff"/><path d="M297 190 L335 159 L373 190Z" fill="#1d1338" opacity=".85"/>
+          <rect x="313" y="204" width="16" height="16" rx="2" fill="#e9c490"/><rect x="342" y="204" width="16" height="16" rx="2" fill="#e9c490"/>
+          <rect x="430" y="152" width="124" height="92" fill="#fff"/><path d="M420 156 L492 102 L564 156Z" fill="#fff"/><path d="M426 156 L492 108 L558 156Z" fill="#ffd3ea"/>
+          <circle cx="492" cy="138" r="9" fill="#e9c490"/>
+          <rect x="448" y="174" width="20" height="20" rx="2" fill="#e9c490"/><rect x="516" y="174" width="20" height="20" rx="2" fill="#e9c490"/><rect x="480" y="206" width="24" height="38" rx="12" fill="#1d1338"/>
+          <rect x="610" y="182" width="78" height="62" fill="#46349a"/><path d="M601 186 L649 148 L697 186Z" fill="#fff"/><path d="M606 186 L649 153 L692 186Z" fill="#ccccff"/>
+          <rect x="624" y="200" width="16" height="16" rx="2" fill="#e9c490"/><rect x="657" y="200" width="16" height="16" rx="2" fill="#e9c490"/>
+          <rect x="750" y="172" width="96" height="72" fill="#ffd3ea"/><path d="M740 176 L798 132 L856 176Z" fill="#fff"/><path d="M746 176 L798 138 L850 176Z" fill="#1d1338" opacity=".85"/>
+          <rect x="766" y="194" width="18" height="18" rx="2" fill="#e9c490"/><rect x="812" y="194" width="18" height="18" rx="2" fill="#e9c490"/><rect x="789" y="216" width="18" height="28" rx="9" fill="#46349a"/>
+        </g>
+        <g transform="translate(905 148)">
+          <path d="M0 0 L-32 52 H32Z M0 26 L-40 90 H40Z" fill="#3a2f66"/><rect x="-5" y="90" width="10" height="10" fill="#3a2f66"/>
+          <path d="M0 -12 l4 9 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1z" fill="#e9c490"/>
+          <circle class="twinkle" cx="-12" cy="40" r="3" fill="#ffd3ea"/><circle class="twinkle" cx="14" cy="48" r="3" fill="#e9c490" style="animation-delay:.6s"/><circle class="twinkle" cx="-18" cy="76" r="3" fill="#ccccff" style="animation-delay:1s"/><circle class="twinkle" cx="18" cy="80" r="3" fill="#e9c490" style="animation-delay:.3s"/>
+        </g>
+        <path d="M0 240 Q140 226 290 238 T580 236 T850 234 T1000 238 V280 H0Z" fill="#fff"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="wrap">
+      <div class="progress">
+        <span class="ptext" id="ptext"></span>
+        <span class="bar"><i id="pbar"></i></span>
+        <span class="badges" id="badges"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="tools">
+        <button class="btn line" id="previewBtn" hidden>Preview all 12 doors</button>
+        <button class="btn line" id="resetBtn" hidden>Close all doors</button>
+      </div>
+      <p class="preview-flag">Preview mode: every door is unlocked (only you can see this)</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="eyebrow">Your Family Travel Fairy Godmother</p>
+      <p>Free holiday planning, no booking fees. Trading under The Good Travel Agent, ABTA P8607, ATOL 12851.</p>
+      <p>Message me on <a href="https://wa.me/447404844794" target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:bonnihughes@thegood.co.uk">bonnihughes@thegood.co.uk</a></p>
+    </div>
+  </footer>
+</div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true">
+  <div class="card" id="card"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WHATSAPP = "447404844794";
+  var STORE = "bbb-12deals-2026-open";
+  var TICKET = "bbb-12deals-2026-ticket";
+
+  var DOORS = [
+    {n:1, k:"castle", s:["#140c2c","#3a2a86"], g:"#ffffff"},
+    {n:2, k:"ship", s:["#1f5fa8","#8cc7ef"], g:"#cfe8f7"},
+    {n:3, k:"globe", s:["#2a1d55","#6a52c9"], g:"#ece8fb"},
+    {n:4, k:"beach", s:["#f08a5d","#f7c66b"], g:"#f6e2b8"},
+    {n:5, k:"villa", s:["#2a7bb8","#8fd0f0"], g:"#e3f4fb"},
+    {n:6, k:"city", s:["#1d1338","#46349a"], g:"#e8e5f5"},
+    {n:7, k:"snow", s:["#0e1b3d","#2a4f8f"], g:"#ffffff"},
+    {n:8, k:"castle", s:["#d95f8f","#f6b8cf"], g:"#fff0f6"},
+    {n:9, k:"coaster", s:["#d46a2a","#f5b55a"], g:"#f8e9cf"},
+    {n:10, k:"ship", s:["#1d1338","#5a45b8"], g:"#dcd6f4"},
+    {n:11, k:"ice", s:["#3b6fb6","#a9d8f5"], g:"#eaf6ff"},
+    {n:12, k:"castle", s:["#4a1f7a","#b07ad6"], g:"#f3e9fb"}
+  ];
+
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var opened={};
+  try{ opened=JSON.parse(localStorage.getItem(STORE)||"{}")||{}; }catch(e){ opened={}; }
+  function save(){ try{ localStorage.setItem(STORE,JSON.stringify(opened)); }catch(e){} }
+  // Golden Ticket appears once a day for every visitor, from 7 December 2026
+  function dayKey(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function ticketLive(){ return dayKey()>="2026-12-07"; }
+  function hasTicket(){ try{ return localStorage.getItem(TICKET)===dayKey(); }catch(e){ return false; } }
+  function signedUp(){ try{ return localStorage.getItem(TICKET+"-signed")==="1"; }catch(e){ return false; } }
+
+  var previewTicket=false;
+  var canPreview=new URLSearchParams(location.search).has("preview"), preview=false;
+
+  // Door 1 opens on Christmas Day, door 12 on 5 January
+  function doorDate(n){ return n<=7 ? (24+n)+" Dec" : (n-7)+" Jan"; }
+  function doorDateLong(n){ return n<=7 ? (24+n)+" December" : (n-7)+" January"; }
+  function todayDoor(){
+    var d=new Date(), m=d.getMonth()+1, day=d.getDate();
+    if(m===12) return day>=25 ? day-24 : 0;
+    if(m===1) return day<=5 ? day+7 : 13;
+    if(m===2||m===3) return 13;
+    return 0;
+  }
+  function unlockedUpTo(){ if(preview) return 12; return Math.min(todayDoor(),12); }
+
+  // ---------- icons (line art, brand colours)
+  var ICON={
+    star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+    snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
+    bell:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1.5 1.5 0 011.5 1.5v.6A6 6 0 0118 11v4l2 2.5H4L6 15v-4a6 6 0 014.5-5.9v-.6A1.5 1.5 0 0112 3zm-2.5 16h5a2.5 2.5 0 01-5 0z"/></svg>',
+    castle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V11h2V8l1.5-3L8 8v3h2V7l2-4 2 4v4h2V8l1.5-3L19 8v3h2v10h-7v-4a2 2 0 00-4 0v4z"/></svg>',
+    ticket:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4zm11 0v2h1.5V7zm0 4v2h1.5v-2zm0 4v2h1.5v-2z"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0110 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V8a3 3 0 00-6 0z"/></svg>',
+    sleigh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h3l2 6h9a3 3 0 003-3V8M5 18h14a2 2 0 002-2M8 15v3M16 15v3"/></svg>'
+  };
+
+  // ---------- sky
+  (function(){
+    var h=""; for(var i=0;i<110;i++){var z=1+Math.random()*2.2; h+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*80)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.35+Math.random()*.6)+';animation-delay:'+(Math.random()*3)+'s;animation-duration:'+(2+Math.random()*3)+'s"></i>';}
+    h+='<i style="left:12%;top:14%;width:4px;height:4px;box-shadow:0 0 8px 2px #e9c490;background:#fff7e0"></i><i style="left:78%;top:24%;width:3px;height:3px;box-shadow:0 0 8px 2px #ffd3ea"></i><i style="left:46%;top:8%;width:3px;height:3px;box-shadow:0 0 8px 2px #ccccff"></i>';
+    $("stars").innerHTML=h; h="";
+    for(i=0;i<60;i++){var s=2+Math.random()*3.5;
+      h+='<i style="left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.4+Math.random()*.6)+';--dx:'+(Math.random()*50-25)+'px;animation-duration:'+(10+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s"></i>';}
+    $("snow").innerHTML=h;
+    var cols=["#e9c490","#ffd3ea","#ccccff","#fff"], b="";
+    for(i=0;i<25;i++){var x=20+i*40, y=19+Math.abs(Math.sin((x/250)*Math.PI))*14;
+      b+='<circle class="twinkle" cx="'+x+'" cy="'+(y+6)+'" r="4.5" fill="'+cols[i%4]+'" style="animation-delay:'+(i%4*.4)+'s"/>';}
+    $("garland").innerHTML=b;
+  })();
+
+  // ---------- doors (scrambled like a real calendar)
+  var order=[7,3,10,1,5,12,9,2,11,6,4,8];
+  var tones=["t1","t2","t3","t4","t2","t1","t4","t3"];
+
+  function render(){
+    var upto=unlockedUpTo(), today=todayDoor(), h="";
+    order.forEach(function(n,i){
+      var isOpen=!!opened[n] && n<=upto, locked=n>upto, d=DOORS[n-1];
+      h+='<button class="door'+(isOpen?" open":"")+(locked?" locked":"")+(n===today&&!preview?" today":"")+'" data-n="'+n+'" aria-label="Door '+n+(locked?", opens "+doorDateLong(n):", "+esc(DEALS[n]?DEALS[n].dest:"Day "+n))+'">'+
+         '<span class="frame">'+ICON.star+'</span>'+
+         '<span class="leaf '+tones[i%8]+'"><span class="num">'+n+'</span><span class="dec">'+doorDate(n)+'</span>'+(locked?'<span class="lockico">'+ICON.lock+'</span>':'')+'<span class="knob"></span></span>'+
+         '</button>';
+    });
+    $("grid").innerHTML=h;
+    updateProgress();
+    var td=todayDoor();
+    $("status").textContent = preview ? "Preview mode is on" :
+      (upto===0 ? "The first deal opens on Christmas Day" :
+      (td<=12 ? "Day "+td+" of 12: today's deal is behind Door "+td : "All 12 deals are open to explore"));
+  }
+
+  $("grid").addEventListener("click",function(e){
+    var btn=e.target.closest(".door"); if(!btn) return;
+    var n=+btn.dataset.n;
+    if(n>unlockedUpTo()){ btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); toast("No peeking! Door "+n+" opens on "+doorDateLong(n)); return; }
+    var first=!btn.classList.contains("open");
+    btn.classList.add("open");
+    var before=countOpen();
+    if(!preview){ opened[n]=1; save(); }
+    var after=preview?before:countOpen();
+    if(first){ var r=btn.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2); }
+    MILESTONES.forEach(function(m){ if(before<m.at && after>=m.at) pendingReward=m; });
+    // Golden Ticket: hidden behind a random door, found once per visitor (by their 3rd new door at the latest)
+    if(!pendingReward && (preview ? !previewTicket : (ticketLive() && !hasTicket()))){ pendingReward={ticket:true}; if(preview) previewTicket=true; }
+    updateProgress();
+    setTimeout(function(){ show(n); if(n===12) flurry(); }, first?650:120);
+  });
+
+  // ---------- scene art for each reveal
+  function scene(d){
+    var s=d.s, g=d.g, sky='<defs><linearGradient id="sk'+d.n+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s[0]+'"/><stop offset="1" stop-color="'+s[1]+'"/></linearGradient></defs><rect width="520" height="150" fill="url(#sk'+d.n+')"/>';
+    var art="", w="#ffffff";
+    switch(d.k){
+      case "castle": art='<g fill="'+w+'" opacity=".95"><rect x="200" y="70" width="120" height="60"/><rect x="190" y="50" width="22" height="80"/><rect x="308" y="50" width="22" height="80"/><rect x="244" y="36" width="32" height="94"/><path d="M186 52 L201 18 L216 52Z M304 52 L319 18 L334 52Z M240 38 L260 0 L280 38Z"/><rect x="226" y="58" width="16" height="72"/><rect x="278" y="58" width="16" height="72"/><path d="M224 60 L234 34 L244 60Z M276 60 L286 34 L296 60Z"/></g><rect x="250" y="100" width="20" height="30" rx="10" fill="'+s[0]+'"/>'; break;
+      case "globe": art='<circle cx="260" cy="78" r="46" fill="none" stroke="'+w+'" stroke-width="4"/><ellipse cx="260" cy="78" rx="20" ry="46" fill="none" stroke="'+w+'" stroke-width="3"/><path d="M214 78 H306 M220 56 H300 M220 100 H300" stroke="'+w+'" stroke-width="3"/><path d="M230 140 L260 124 L290 140Z" fill="'+w+'"/>'; break;
+      case "ship": art='<path d="M120 112 L400 112 L372 140 L148 140Z" fill="'+w+'"/><rect x="170" y="88" width="180" height="24" fill="'+w+'" opacity=".92"/><rect x="200" y="70" width="120" height="18" fill="'+w+'" opacity=".85"/><rect x="290" y="42" width="22" height="30" rx="4" fill="#c0394f"/><rect x="214" y="50" width="22" height="22" rx="4" fill="#c0394f"/><g fill="'+s[0]+'"><circle cx="190" cy="100" r="3"/><circle cx="210" cy="100" r="3"/><circle cx="230" cy="100" r="3"/><circle cx="250" cy="100" r="3"/><circle cx="270" cy="100" r="3"/><circle cx="290" cy="100" r="3"/><circle cx="310" cy="100" r="3"/><circle cx="330" cy="100" r="3"/></g>'; break;
+      case "snow": art='<g fill="#1f6b44"><path d="M90 140 L120 70 L150 140Z"/><path d="M380 140 L410 80 L440 140Z"/><path d="M150 140 L170 100 L190 140Z"/></g><path d="M0 128 Q130 110 260 126 T520 124 V150 H0Z" fill="#fff"/><path d="M270 120 q8 -20 20 -8 q2 -14 14 -8 M300 112 l14 10 l-30 0z" stroke="#fff" stroke-width="3" fill="none"/><path d="M60 40 Q200 10 340 50 T520 30" stroke="#8ff0c4" stroke-width="10" fill="none" opacity=".35"/><path d="M40 60 Q220 30 360 70" stroke="#c9a3ff" stroke-width="8" fill="none" opacity=".3"/>'; break;
+      case "beach": art='<circle cx="380" cy="96" r="34" fill="#fff6c9" opacity=".95"/><path d="M0 112 H520 V150 H0Z" fill="#2f9fb8" opacity=".75"/><path d="M0 128 Q140 118 260 130 T520 126 V150 H0Z" fill="'+g+'"/><path d="M130 130 Q126 90 140 62" stroke="#6b3f2a" stroke-width="6" fill="none"/><g fill="#1f6b44"><path d="M140 62 q-34 -6 -46 12 q24 -8 46 -12z"/><path d="M140 62 q30 -14 48 2 q-24 -4 -48 -2z"/><path d="M140 62 q-10 -26 8 -36 q-4 20 -8 36z"/></g>'; break;
+      case "ice": art='<path d="M60 140 L150 50 L210 110 L270 30 L360 120 L410 80 L480 140Z" fill="#fff" opacity=".92"/><path d="M270 30 L250 56 L270 50 L290 60Z M150 50 L136 68 L150 64 L164 72Z" fill="'+s[1]+'"/><rect x="238" y="92" width="16" height="48" fill="#d8eefc"/><rect x="268" y="80" width="18" height="60" fill="#d8eefc"/><path d="M236 94 L246 70 L256 94Z M266 82 L277 54 L288 82Z" fill="#a9d8f5"/>'; break;
+      case "rocket": art='<g transform="translate(260 18)"><path d="M0 0 C14 20 14 80 10 104 H-10 C-14 80 -14 20 0 0Z" fill="#fff"/><path d="M-10 80 L-26 112 L-10 104Z M10 80 L26 112 L10 104Z" fill="#c0394f"/><circle cx="0" cy="44" r="7" fill="'+s[1]+'"/><path d="M-8 106 Q0 136 8 106Z" fill="#f6d27a"/></g><g fill="#fff"><circle cx="80" cy="30" r="1.5"/><circle cx="420" cy="50" r="1.5"/><circle cx="150" cy="80" r="1.2"/><circle cx="460" cy="20" r="1.4"/></g>'; break;
+      case "city": art='<g fill="'+w+'" opacity=".9"><rect x="60" y="80" width="40" height="70"/><rect x="108" y="54" width="34" height="96"/><rect x="150" y="90" width="44" height="60"/><rect x="250" y="20" width="26" height="130"/><path d="M256 20 L263 0 L270 20Z"/><rect x="284" y="70" width="40" height="80"/><rect x="332" y="44" width="36" height="106"/><rect x="376" y="86" width="46" height="64"/><rect x="430" y="64" width="30" height="86"/></g><g fill="#f6d27a"><rect x="116" y="66" width="6" height="6"/><rect x="128" y="80" width="6" height="6"/><rect x="340" y="56" width="6" height="6"/><rect x="354" y="72" width="6" height="6"/><rect x="292" y="84" width="6" height="6"/></g>'; break;
+      case "bridge": art='<path d="M0 116 H520 V150 H0Z" fill="#0f8aa6" opacity=".6"/><rect x="0" y="96" width="520" height="8" fill="#fff"/><g fill="#fff">'+(function(){var r="";for(var x=20;x<520;x+=48) r+='<rect x="'+x+'" y="104" width="6" height="20"/>';return r})()+'</g><circle cx="420" cy="40" r="20" fill="#fff6c9"/>'; break;
+      case "pumpkin": art='<g transform="translate(260 92)"><ellipse rx="56" ry="42" fill="#f08a2a"/><ellipse rx="24" ry="42" fill="#e27a1c"/><rect x="-5" y="-54" width="10" height="16" rx="3" fill="#2f8a5b"/><path d="M-30 -8 L-16 -20 L-4 -8Z M30 -8 L16 -20 L4 -8Z" fill="#2a1145"/><path d="M-30 14 Q0 34 30 14 Q0 22 -30 14Z" fill="#2a1145"/></g><circle cx="420" cy="36" r="20" fill="#fff3c4"/>'; break;
+      case "fjord": art='<path d="M0 150 L0 50 L80 20 L150 90 L170 150Z" fill="#355f78"/><path d="M520 150 L520 40 L430 14 L360 96 L340 150Z" fill="#2c5268"/><path d="M80 20 L64 36 L96 36Z M430 14 L414 30 L446 30Z" fill="#fff"/><path d="M150 150 L170 120 L340 120 L360 150Z" fill="#5d93ad"/><path d="M120 60 L118 120" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M220 120 L300 120 L292 132 L228 132Z" fill="#fff"/>'; break;
+      case "coaster": art='<path d="M20 130 C80 20 140 20 180 100 S280 150 320 50 S420 30 500 120" stroke="#fff" stroke-width="5" fill="none"/>'+(function(){var r="";for(var x=40;x<500;x+=30) r+='<line x1="'+x+'" y1="150" x2="'+x+'" y2="'+(70+Math.abs(Math.sin(x/60))*50)+'" stroke="#fff" stroke-width="2" opacity=".6"/>';return r})()+'<rect x="300" y="44" width="34" height="14" rx="4" fill="#c0394f" transform="rotate(-20 317 51)"/>'; break;
+      case "desert": art='<circle cx="390" cy="50" r="26" fill="#fff4d4"/><path d="M0 120 Q130 96 260 118 T520 112 V150 H0Z" fill="'+g+'"/><path d="M0 134 H520 V150 H0Z" fill="#2f9fb8" opacity=".7"/><g fill="#fff" opacity=".9"><path d="M180 118 Q200 70 220 118Z"/><rect x="232" y="70" width="10" height="48"/><path d="M226 70 L237 50 L248 70Z"/><rect x="260" y="88" width="40" height="30"/></g>'; break;
+      case "villa": art='<rect x="150" y="66" width="220" height="64" fill="#fff"/><path d="M138 70 L260 26 L382 70Z" fill="#d46a2a"/><rect x="184" y="88" width="30" height="24" fill="'+s[1]+'"/><rect x="306" y="88" width="30" height="24" fill="'+s[1]+'"/><rect x="246" y="92" width="28" height="38" fill="#7a4fb8"/><path d="M110 134 H410 V150 H110Z" fill="#59c1e6"/><path d="M130 142 q12 -6 24 0 t24 0 t24 0" stroke="#fff" stroke-width="2" fill="none"/>'; break;
+    }
+    return '<svg viewBox="0 0 520 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+sky+art+'</svg>';
+  }
+
+
+  // ---------- DEALS behind matching doors (prices checked 7 Dec 2026, from the Deals Poster Maker)
+  var DEALS_CHECKED="";   // e.g. "24 December 2026"
+  // One deal per door. Door 1 opens 25 Dec, door 7 on 31 Dec, door 8 on 1 Jan, door 12 on 5 Jan.
+  // Fields: dest, hotel, blurb, dates, from, board, incl, price, basis, dep, was, img (/images/...), bookBy
+  var DEALS={
+  };
+  var DEAL_PHOTOS={};
+  function dealPanel(n){
+    var d=DEALS[n]; if(!d) return "";
+    var rows=[["Dates",d.dates],["Travel",d.from],["Board",d.board],["Price based on",d.basis],["Deposit",d.dep]].filter(function(r){return r[1]});
+    var pic=d.img||DEAL_PHOTOS[n]; return '<div class="panel deal">'+(pic?'<img class="dealimg" src="'+pic+'" alt="'+esc(d.hotel)+'" loading="lazy">':'')+'<div class="dealtop"><p class="eyebrow">Today\'s deal</p>'+(d.was?'<span class="was">was '+esc(d.was)+'</span>':'')+'</div>'+
+      '<h3>'+esc(d.hotel)+'</h3><p class="incl">'+esc(d.incl)+'</p>'+
+      '<div class="price"><span>from</span><b>'+esc(d.price)+'</b><span>pp</span></div>'+
+      '<dl>'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>'+
+      (d.bookBy?'<p class="small">Book by '+esc(d.bookBy)+'.</p>':'')+'<p class="small">'+(DEALS_CHECKED?'Price checked '+DEALS_CHECKED+'. ':'')+'Prices change daily and are subject to availability, so ask me for today\'s price.</p>'+
+      '<button class="btn solid" id="dealAsk">Ask me about this deal</button><div id="dealForm"></div></div>';
+  }
+  function dealForm(n){
+    var d=DEALS[n], box=$("dealForm"); $("dealAsk").hidden=true;
+    box.innerHTML='<form class="gform" id="dform" novalidate>'+
+      '<label class="lab">Your name<input class="field" name="name" autocomplete="name"></label>'+
+      '<label class="lab">Your email<input class="field" type="email" name="email" autocomplete="email"></label>'+
+      '<label class="lab">Anything I should know? <span style="font-weight:400">(optional)</span><textarea class="field" name="notes" rows="3" placeholder="e.g. different dates, airport or number of people"></textarea></label>'+
+      '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'+
+      '<label class="consent"><input type="checkbox" name="consent"><span>Yes, Bonni can email me about this deal.</span></label>'+
+      '<p class="ferr" id="derr" role="alert"></p><button class="btn solid" type="submit" id="dsend">Send to Bonni</button></form>';
+    var f=$("dform"); f.name.focus();
+    f.onsubmit=function(e){
+      e.preventDefault();
+      var name=f.name.value.trim(), email=f.email.value.trim(), err=$("derr");
+      if(!name) return err.textContent="Please add your name.";
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err.textContent="Please check your email address.";
+      if(!f.consent.checked) return err.textContent="Please tick the box so I can email you.";
+      err.textContent="";
+      var data={enquiry_type:"12 Deals of Christmas",destination:"12 Deals of Christmas",destination_detail:"12 Deals Day "+n+": "+d.hotel,
+        deal:d.hotel+" | "+d.dates+" | from "+d.price+"pp"+(d.basis?" ("+d.basis+")":"")+(DEALS_CHECKED?" | price checked "+DEALS_CHECKED:""),
+        name:name,email:email,notes:f.notes.value.trim(),consent:"Yes",heard:"12 Deals of Christmas, Day "+n,website:f.website.value};
+      var b=$("dsend"); b.disabled=true; b.textContent="Sending...";
+      fetch(FORM_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}).then(function(){
+        box.innerHTML='<div class="thanks"><p class="eyebrow">Sent!</p><p>Thank you, '+esc(name.split(" ")[0])+'. I\'ll check today\'s price on this one and email you back.</p></div>';
+        burst(window.innerWidth/2, window.innerHeight/2);
+      },function(){ b.disabled=false; b.textContent="Send to Bonni"; err.textContent="That didn't send. Please check your connection and try again."; });
+    };
+  }
+
+  // ---------- reveal card
+  var veil=$("veil"), card=$("card"), pendingReward=null;
+  function open(html){
+    card.innerHTML='<button class="close" id="x" aria-label="Close">×</button>'+html;
+    veil.classList.add("show"); document.body.style.overflow="hidden";
+    $("x").onclick=hide; setTimeout(function(){ $("x").focus(); },50);
+  }
+  function hide(){
+    veil.classList.remove("show"); document.body.style.overflow="";
+    if(pendingReward){ var m=pendingReward; pendingReward=null; setTimeout(function(){ m.ticket?showTicket():showReward(m); },380); }
+  }
+  veil.addEventListener("click",function(e){ if(e.target===veil) hide(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && veil.classList.contains("show")) hide(); });
+
+  function show(n){
+    var deal=DEALS[n], dd=DOORS[n-1];
+    var body = deal
+      ? '<p class="eyebrow">'+esc(deal.where||"")+'</p><h2>'+esc(deal.dest)+'</h2>'+(deal.blurb?'<p class="why">'+esc(deal.blurb)+'</p>':'')+dealPanel(n)
+      : '<p class="eyebrow">Day '+n+'</p><h2>This deal is still being wrapped</h2><p class="why">I'm putting the finishing touches to this one. Check back on '+doorDateLong(n)+' to see what\'s behind the door.</p>';
+    var hero = (deal && (deal.img||DEAL_PHOTOS[n])) ? '' : '<div class="hero">'+scene(dd)+'<span class="tag">Day '+n+' · '+doorDate(n)+'</span></div>';
+    open(hero+'<div class="body">'+(hero?'':'<p class="eyebrow" style="color:var(--plum)">Day '+n+' · '+doorDate(n)+'</p>')+body+
+      '<div class="nudge"><p>Not quite right for you? Tell me your dates, airport and who\'s travelling, and I\'ll find you something just as magical.</p>'+
+      '<a class="btn solid" href="/enquiry">Get my free quote</a>'+
+      '<p class="sign">Bonni, your Family Travel Fairy Godmother</p></div></div>');
+    if($("dealAsk")) $("dealAsk").onclick=function(){ dealForm(n); };
+  }
+
+
+  function setupPad(){
+    var c=$("pad"), ctx=c.getContext("2d"), r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1, col="#1d1338", down=false, lx, ly;
+    c.width=r.width*dpr; c.height=r.height*dpr; ctx.scale(dpr,dpr); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=4;
+    function pos(e){var b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+    c.addEventListener("pointerdown",function(e){down=true;c.setPointerCapture(e.pointerId);var q=pos(e);lx=q[0];ly=q[1];ctx.beginPath();ctx.fillStyle=col;ctx.arc(lx,ly,2,0,7);ctx.fill();});
+    c.addEventListener("pointermove",function(e){if(!down)return;var q=pos(e);ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(q[0],q[1]);ctx.stroke();lx=q[0];ly=q[1];});
+    c.addEventListener("pointerup",function(){down=false});
+    card.querySelectorAll(".sw").forEach(function(s){s.onclick=function(){card.querySelectorAll(".sw").forEach(function(x){x.classList.remove("on")});s.classList.add("on");col=s.dataset.c;}});
+    $("clr").onclick=function(){ctx.clearRect(0,0,c.width,c.height)};
+  }
+
+  // ---------- surprises
+  var MILESTONES=[
+    {at:3,  icon:"snow",   name:"Snowflake Spotter", text:"Three deals opened! You've officially caught the 2027 travel bug. Keep coming back, there are more treasures to find."},
+    {at:6,  icon:"star",   name:"Halfway Star", text:"Halfway there! Six deals down, six to go. Has one caught your eye yet? Tell me, I'd love to know."},
+    {at:9,  icon:"bell",   name:"Jingle Bell", text:"Nine deals! You're ringing in 2027 in style. The last three are some of my favourites."},
+    {at:12, icon:"castle", name:"Fairy Godmother's Favourite", text:"You opened all twelve deals! Thank you for dreaming along with me. Whichever one made your heart skip, that's the one we should talk about. Happy new year from me to you."}
+  ];
+  function countOpen(){ var c=0; for(var k in opened) if(opened[k]) c++; return c; }
+  function updateProgress(){
+    var c=preview?12:countOpen();
+    $("ptext").textContent=c+" of 12 deals opened";
+    $("pbar").style.width=(c/12*100)+"%";
+    $("badges").innerHTML=MILESTONES.map(function(m){return '<span class="badge'+(c>=m.at?' got':'')+'" title="'+(c>=m.at?m.name:'Unlocks at '+m.at+' doors')+'">'+ICON[m.icon]+'</span>'}).join("");
+  }
+  function rewardCard(icon,eyebrow,title,text,cta,msg,note){
+    open('<div class="reward"><div class="medal">'+ICON[icon]+'</div><p class="eyebrow">'+eyebrow+'</p><h2>'+title+'</h2><p>'+text+'</p>'+
+      (cta?'<a class="btn solid" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+cta+'</a>':'')+
+      (note?'<p class="sign" style="font-size:14px">'+note+'</p>':'')+'</div>');
+    burst(window.innerWidth/2, window.innerHeight/2);
+  }
+  function showReward(m){
+    rewardCard(m.icon,"Badge unlocked",esc(m.name),esc(m.text),"Tell Bonni you earned it","Hi Bonni! I just earned the "+m.name+" badge on your 12 Deals of Christmas ✨","Screenshot your badge and tag @bibbidibobbidibonni");
+    if(m.at===12) flurry();
+  }
+  // Golden Ticket form: posts to the same Google Apps Script as the website enquiry form (saved to the sheet + emailed to Bonni)
+  var FORM_URL="https://script.google.com/macros/s/AKfycbzxk20ZLNc5Lh917xKybLf5Fpfs3Pzspuq06SJgSARLaR4BpmheypUKJoEDUeRAVsbRTg/exec";
+  var INTERESTS=["Paris","Walt Disney World","Disney Asia","Summer Sun","Winter Sun","Something else"];
+  function showTicket(){
+    if(!preview){ try{ localStorage.setItem(TICKET,dayKey()); }catch(e){} }
+    open('<div class="reward"><div class="medal">'+ICON.ticket+'</div><p class="eyebrow">Today\'s surprise</p><h2>You found today\'s Golden Ticket</h2>'+
+      '<p>January Sales are coming, and you\'ll be the first in the know. Let me know what offers you\'d like me to keep an eye out for you.</p>'+
+      '<form class="gform" id="gform" novalidate>'+
+        '<fieldset><legend class="eyebrow">I\'d love offers for</legend><div class="chips">'+
+          INTERESTS.map(function(t,i){return '<label class="chip"><input type="checkbox" name="interests" value="'+t+'"'+(i===5?' id="elseBox"':'')+'><span>'+t+'</span></label>'}).join("")+
+        '</div><input class="field" id="elseText" name="other_where" placeholder="Where else would you love to go?" hidden></fieldset>'+
+        '<label class="lab">Your name<input class="field" name="name" autocomplete="name" required></label>'+
+        '<label class="lab">Your email<input class="field" type="email" name="email" autocomplete="email" required></label>'+
+        '<label class="lab">Your WhatsApp number <span style="font-weight:400">(optional)</span><input class="field" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 07123 456789"></label>'+
+        '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'+
+        '<label class="consent"><input type="checkbox" name="consent" required><span>Yes, Bonni can email or WhatsApp me about January offers. I can ask to be removed at any time.</span></label>'+
+        '<p class="ferr" id="ferr" role="alert"></p>'+
+        '<button class="btn solid" type="submit" id="gsend">Join my January list</button>'+
+      '</form><p class="sign" style="font-size:14px">'+(signedUp()?'You\'re already on the list! Add another holiday type, or pass this on to a friend.':'A new Golden Ticket appears every day, so come back tomorrow')+'</p></div>');
+    burst(window.innerWidth/2, window.innerHeight/2); flurry();
+    var f=$("gform");
+    $("elseBox").onchange=function(){ $("elseText").hidden=!this.checked; };
+    f.onsubmit=function(e){
+      e.preventDefault();
+      var picks=[].slice.call(f.querySelectorAll('[name=interests]:checked')).map(function(x){return x.value});
+      var name=f.name.value.trim(), email=f.email.value.trim(), err=$("ferr");
+      if(!picks.length) return err.textContent="Pick at least one type of holiday.";
+      if(!name) return err.textContent="Please add your name.";
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err.textContent="Please check your email address.";
+      var phone=f.phone.value.trim();
+      if(phone && phone.replace(/\D/g,"").length<10) return err.textContent="Please check your WhatsApp number.";
+      if(!f.consent.checked) return err.textContent="Please tick the box so I can contact you.";
+      err.textContent="";
+      var data={phone:phone,enquiry_type:"Golden Ticket",destination:"January Sales list",destination_detail:"Golden Ticket: January Sales list",
+        interests:picks.join(", "),name:name,email:email,consent:"Yes",heard:"12 Deals of Christmas Golden Ticket",website:f.website.value};
+      if($("elseText").value.trim()) data.other_where=$("elseText").value.trim();
+      var b=$("gsend"); b.disabled=true; b.textContent="Sending...";
+      fetch(FORM_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)}).then(function(){
+        try{ localStorage.setItem(TICKET+"-signed","1"); }catch(e){}
+        f.outerHTML='<div class="thanks"><p class="eyebrow">You\'re on the list!</p><p>Thank you, '+esc(name.split(" ")[0])+'. I\'ll be keeping an eye out for the offers you picked, and you\'ll hear from me first when January lands.</p></div>';
+        burst(window.innerWidth/2, window.innerHeight/2);
+      },function(){ b.disabled=false; b.textContent="Join my January list"; err.textContent="That didn't send. Please check your connection and try again."; });
+    };
+  }
+  function burst(x,y){
+    var cols=["#e9c490","#ffd3ea","#ccccff","#46349a"];
+    for(var i=0;i<16;i++){
+      var e=document.createElement("span"), a=Math.random()*Math.PI*2, d=50+Math.random()*80;
+      e.className="burst"; e.textContent=i%3?"✦":"•"; e.style.color=cols[i%4];
+      e.style.setProperty("--x0",x+"px"); e.style.setProperty("--y0",y+"px");
+      e.style.setProperty("--x1",(x+Math.cos(a)*d)+"px"); e.style.setProperty("--y1",(y+Math.sin(a)*d)+"px");
+      e.style.setProperty("--r",(Math.random()*360)+"deg");
+      document.body.appendChild(e); setTimeout(function(el){return function(){el.remove()}}(e),1050);
+    }
+  }
+  function flurry(){
+    var box=document.createElement("div"), h="", cols=["#e9c490","#ffd3ea","#ccccff","#46349a"];
+    box.className="flurry";
+    for(var i=0;i<70;i++) h+='<i style="left:'+(Math.random()*100)+'vw;color:'+cols[i%4]+';font-size:'+(10+Math.random()*16)+'px;--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(3+Math.random()*3)+'s;animation-delay:'+(Math.random()*2)+'s">✦</i>';
+    box.innerHTML=h; document.body.appendChild(box); setTimeout(function(){box.remove()},8000);
+  }
+
+  // the flying sleigh: tap it to catch a secret Fairy Godmother tip
+  var TIPS=[
+    "Always check your passport's expiry date before you book anything. It's the number one holiday headache I help families avoid.",
+    "Pack a portable phone charger for park days. Between photos and apps, phones run out of magic by lunchtime.",
+    "Arrive before the parks open. The first hour is when queues are shortest and the photos are emptiest.",
+    "Book your favourite dates early. The best rooms and dining times go first, especially in school holidays.",
+    "Pack a cheap poncho. A surprise shower is no match for a family in matching ponchos.",
+    "Travel insurance should be sorted the day you book, not the week before you fly.",
+    "Plan one slow day into every big trip. Little legs (and big ones) will thank you.",
+    "Character breakfasts are a brilliant way to meet favourites without queuing in the heat."
+  ];
+  function launchSleigh(){
+    if(document.hidden || veil.classList.contains("show")) return;
+    var b=document.createElement("button"); b.className="sleigh"; b.setAttribute("aria-label","Catch the flying sleigh");
+    b.innerHTML='<svg viewBox="0 0 150 50" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M6 26 h18 M10 32 h12 M14 20 h10" stroke="#e9c490" stroke-width="1.6" opacity=".7"/>'+
+      '<path d="M34 18 h10 l5 14 h26 a7 7 0 0 0 7 -7 v-8" stroke="#e9c490" stroke-width="3"/>'+
+      '<path d="M38 40 h40 a5 5 0 0 0 5 -5 M50 32 v8 M70 32 v8" stroke="#e9c490" stroke-width="2.2"/>'+
+      '<path d="M82 20 L108 22" stroke="#e9c490" stroke-width="1.2"/>'+
+      '<path d="M108 30 c2 -6 10 -8 16 -6 l6 -8 M124 24 l2 10 M112 30 l-1 8 M120 31 l1 7" stroke="#ffd3ea" stroke-width="2.4"/>'+
+      '<path d="M128 16 l-2 -6 M131 17 l3 -6" stroke="#ffd3ea" stroke-width="1.6"/></svg>';
+    b.onclick=function(){
+      var r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); b.remove();
+      rewardCard("sleigh","You caught the sleigh!","A secret Fairy Godmother tip",esc(TIPS[Math.floor(Math.random()*TIPS.length)]),null,null,"Keep watching the sky. The sleigh comes back with a different tip");
+    };
+    document.querySelector(".intro").appendChild(b); setTimeout(function(){ b.remove(); },9500);
+  }
+  setTimeout(launchSleigh,6000); setInterval(launchSleigh,30000);
+
+  var tt; function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("show")},2200);}
+
+  // ---------- preview mode: add ?preview to the end of the page address to see these buttons
+  if(canPreview){
+    $("previewBtn").hidden=false; $("resetBtn").hidden=false;
+    $("previewBtn").onclick=function(){
+      preview=!preview; $("cal").classList.toggle("previewing",preview);
+      this.textContent=preview?"Back to today's doors":"Preview all 12 doors"; render();
+    };
+    $("resetBtn").onclick=function(){ opened={}; save(); previewTicket=false; try{localStorage.removeItem(TICKET);localStorage.removeItem(TICKET+"-signed")}catch(e){} render(); toast("All doors closed again"); };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
