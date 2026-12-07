@@ -1,5 +1,6 @@
 [build]
   publish = "."
   command = ""
-  # Don't rebuild (and spend 15 credits) when only the admin site in /admin changed
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)admin'"
+  # Don't rebuild (and spend 15 credits) when only the admin site in /admin, the Cloudflare files
+  # or this settings file changed
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)admin' ':(exclude)netlify.toml' ':(exclude)cf-build.sh' ':(exclude)cf-worker.js' ':(exclude)wrangler.jsonc' ':(exclude).gitignore'"
