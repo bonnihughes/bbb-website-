@@ -13,7 +13,7 @@
       text: 'A new door every day until Christmas Eve, with a little game, real holiday deals and a Golden Ticket waiting for you every day.',
       cta: 'Open the calendar',
       href: '/christmas',
-      until: '2026-12-31'
+      until: '2026-12-24'
     },
     {
       kind: 'image',
