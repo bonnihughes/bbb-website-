@@ -1,6 +1,6 @@
 // Connect Google: /api/google/start sends her to Google, /api/google/callback keeps the refresh token in Netlify Blobs.
 import crypto from 'node:crypto';
-import { guard, fail, secrets, signedIn } from './lib/common.mjs';
+import { guard, fail, secrets } from './lib/common.mjs';
 import { SCOPES, redirectUri } from './lib/google.mjs';
 
 export default async (req) => {
@@ -15,7 +15,6 @@ export default async (req) => {
     return Response.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, 302);
   }
   if (step === 'callback') {
-    if (!(await signedIn(req))) return Response.redirect(new URL('/?google=signin', req.url), 302);
     const saved = await secrets().get('google-state', { type: 'json' });
     if (!saved || saved.state !== url.searchParams.get('state') || Date.now() - saved.at > 15 * 60e3) return Response.redirect(new URL('/?google=expired#setup', req.url), 302);
     await secrets().delete('google-state');

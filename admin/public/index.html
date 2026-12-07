@@ -27,7 +27,7 @@ body{background:#f4fafc;color:#1d1338;font-family:Poppins,system-ui,sans-serif}
 .topbar nav{display:flex;gap:6px;flex-wrap:wrap}
 .topbar button{font:inherit;font-size:13px;font-weight:600;background:transparent;color:#fff;border:1px solid rgba(233,196,144,.6);border-radius:99px;padding:5px 14px;cursor:pointer}
 .topbar button:hover{background:#e9c490;color:#1d1338}
-body[data-view=login] .topbar nav,body[data-view=boot] .topbar nav{display:none}
+body[data-view=boot] .topbar nav{display:none}
 #dash-root{max-width:1280px;margin:0 auto;padding:18px clamp(10px,2.5vw,28px) 48px}
 .hub > .lock{display:none!important}
 .dash-select{font:inherit;font-size:var(--cds-font-size-caption);color:#1d1338;background:#fff;border:1px solid #d6d1e4;border-radius:8px;padding:5px 8px}
@@ -37,7 +37,6 @@ body[data-view=login] .topbar nav,body[data-view=boot] .topbar nav{display:none}
 .box{background:#fff;border:1px solid #e6e3ef;border-top:4px solid #e9c490;border-radius:14px;padding:24px;display:grid;gap:12px;box-shadow:0 4px 18px rgba(29,19,56,.08)}
 .box h1,.box h2{font-family:'Playfair Display SC',Georgia,serif;font-weight:400;margin:0;color:#1d1338}
 .box p{margin:0;color:#4a4266;font-size:14px;line-height:1.55}
-.box input[type=password]{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #e9c490;border-radius:10px;width:100%}
 .box .go{font:inherit;font-weight:600;background:#1d1338;color:#e9c490;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;justify-self:start}
 .box .go:hover{background:#46349a;color:#fff}
 .msg{min-height:1.2em;color:#b91c1c;font-size:14px;font-weight:600}
@@ -49,20 +48,9 @@ body[data-view=login] .topbar nav,body[data-view=boot] .topbar nav{display:none}
 </style>
 </head>
 <body data-view="boot">
-<header class="topbar"><b>BBB Admin</b><nav><button type="button" data-go="hub">Hub</button><button type="button" data-go="setup">Setup</button><button type="button" data-go="out">Sign out</button></nav></header>
+<header class="topbar"><b>BBB Admin</b><nav><button type="button" data-go="hub">Hub</button><button type="button" data-go="setup">Setup</button></nav></header>
 
 <section id="boot" class="panel"><div class="box"><p id="boot-msg">Loading…</p></div></section>
-
-<section id="login" class="panel" hidden>
-  <form class="box" id="login-form" autocomplete="on">
-    <h1>Bibbidi Bobbidi Bonni</h1>
-    <p>Your private admin. Type your password to open your hub.</p>
-    <input type="text" name="username" value="bonni" autocomplete="username" hidden>
-    <input id="login-pw" type="password" autocomplete="current-password" aria-label="Password" required>
-    <button class="go" type="submit">Open my hub</button>
-    <p class="msg" id="login-msg" role="status"></p>
-  </form>
-</section>
 
 <section id="setup" class="panel" hidden>
   <div class="box">

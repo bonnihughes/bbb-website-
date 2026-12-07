@@ -3,15 +3,16 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const show = (id) => { for (const v of ['login', 'setup', 'app', 'boot']) { const el = document.getElementById(v); if (el) el.hidden = v !== id; } document.body.dataset.view = id; };
+  const show = (id) => { for (const v of ['setup', 'app', 'boot']) { const el = document.getElementById(v); if (el) el.hidden = v !== id; } document.body.dataset.view = id; };
   const api = async (path, opts = {}) => {
     const r = await fetch(path, { credentials: 'same-origin', ...opts });
-    if (r.status === 401 && !path.startsWith('/api/auth')) { location.reload(); throw new Error('signed out'); }
+    if (r.status === 401) { location.reload(); throw new Error('signed out'); }
     return r;
   };
 
   // ---------- where each of the hub's data sources lives now ----------
-  const STORES = { card_looks: 'card_looks', cc_notes: 'cc_notes', cc_ok: 'cc_ok', cc_posted: 'cc_posted', cc_statements: 'statements', comm_flags: 'comm_flags', comm_paid: 'comm_paid', delu_score: 'delu_score', enquiries: 'enquiries', eq_settings: 'eq_settings', forecast: 'forecast', income: 'income', jobs_done: 'done', manual_reviews: 'reviews', page_deletes: 'page_deletes', pin: 'pin', post_images: 'post_images', quote_posts: 'quote_posts', quotes: 'quotes', saved_bookings: 'bookings' };
+  // The hub's PIN and Accounting password are not here: Netlify's site password protects everything.
+  const STORES = { audits: 'audits', card_looks: 'card_looks', cc_notes: 'cc_notes', cc_ok: 'cc_ok', cc_posted: 'cc_posted', cc_statements: 'statements', comm_flags: 'comm_flags', comm_paid: 'comm_paid', delu_score: 'delu_score', enquiries: 'enquiries', eq_settings: 'eq_settings', expenses: 'expenses', forecast: 'forecast', goals: 'goals', income: 'income', jobs_done: 'done', manual_reviews: 'reviews', page_deletes: 'page_deletes', post_images: 'post_images', promos: 'promos', quote_posts: 'quote_posts', quotes: 'quotes', replied: 'replied', saved_bookings: 'bookings' };
   const FILES = ['all_links', 'automations', 'birthdays', 'content_feed', 'delusion', 'fb_reviews', 'findings', 'vcrm'];
   const LIVE = ['bookings', 'next90', 'touch_pre', 'touch_post', 'bday_cal', 'week_meet', 'week_todo', 'week_tgta', 'inbox', 'mm_today', 'content_today', 'quote_open_emails', 'web_enquiries', 'quote_opens', 'reviews', 'fb_page', 'ig_daily', 'ig_profile'];
   const kindOf = (id) => (STORES[id] ? 'store' : FILES.includes(id) ? 'file' : LIVE.includes(id) ? 'live' : null);
@@ -151,6 +152,13 @@
     const page = await r.text();
     root = document.getElementById('dash-root');
     const tpl = document.createElement('template'); tpl.innerHTML = page;
+    // the hub's own stylesheets (look.css) come from the import too
+    for (const l of [...tpl.content.querySelectorAll('link[rel="stylesheet"]')]) {
+      const href = l.getAttribute('href') || '';
+      if (/^[A-Za-z0-9_.-]+\.css$/.test(href)) { const c = await api('/api/code/' + href); const st = document.createElement('style'); st.textContent = c.ok ? await c.text() : ''; l.replaceWith(st); }
+    }
+    // Netlify's site password already guards this page, so the hub's own locks stay open here
+    window.BBB_ADMIN = true;
     const scripts = [...tpl.content.querySelectorAll('script')];
     const list = scripts.map((s) => ({ src: s.getAttribute('src'), text: s.textContent }));
     scripts.forEach((s) => s.remove());
@@ -167,29 +175,20 @@
       const el = document.createElement('script'); el.textContent = wrap(code, name);
       document.body.append(el);
     }
-    // the site's own sign-in replaces the hub's PIN lock
+    // Netlify's site password replaces the hub's PIN lock
     const hub = root.querySelector('.hub');
     if (hub) {
       hub.classList.remove('locked');
       new MutationObserver(() => { if (hub.classList.contains('locked')) hub.classList.remove('locked'); }).observe(hub, { attributes: true, attributeFilter: ['class'] });
     }
-    root.querySelectorAll('#lk-lock').forEach((b) => { b.textContent = 'Sign out'; b.addEventListener('click', signOut, true); });
+    root.querySelectorAll('#lock, #lk-lock').forEach((el) => el.remove());
     new MutationObserver(schedule).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
     addEventListener('resize', schedule);
     render();
   }
 
-  // ---------- sign in / out ----------
-  async function signOut() { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/'; }
-  $('#login-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const msg = $('#login-msg'); msg.textContent = 'Checking…';
-    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('#login-pw').value }) });
-    const j = await r.json().catch(() => ({}));
-    $('#login-pw').value = '';
-    if (r.ok) { msg.textContent = ''; boot(); } else msg.textContent = j.error || "That didn't work.";
-  });
-  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'setup') openSetup(); else if (g === 'hub') location.href = '/'; else if (g === 'out') signOut(); }));
+  // ---------- top bar ----------
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { const g = b.dataset.go; if (g === 'setup') openSetup(); else if (g === 'hub') location.href = '/'; }));
 
   // ---------- setup and import ----------
   let me = {};
@@ -215,8 +214,13 @@
       const ex = JSON.parse(await f.text());
       if (ex.kind !== 'bbb-hub-export') throw new Error("That isn't a hub export file.");
       const put = async (url, body, type) => { const r = await api(url, { method: 'PUT', headers: { 'content-type': type }, body }); if (!r.ok) throw new Error(`Couldn't save ${url}`); };
-      let n = 0;
-      for (const [name, text] of Object.entries(ex.code || {})) { say(`Code: ${name}`); await put('/api/code/' + encodeURIComponent(name), text, 'text/plain'); n++; }
+      let n = 0; const held = [];
+      // No passwords in code: any code file holding something that looks like a password, key or password hash is left out
+      const SECRET = [/\b[0-9a-f]{64}\b/i, /\b(password|passcode|passwd|pin|api[_-]?key|secret|token)\s*[:=]\s*['"`][^'"`\s]{4,}['"`]/i, /\b(sk|pk|rk)_(live|test)_[A-Za-z0-9]{8,}/, /AIza[0-9A-Za-z_-]{30,}/];
+      for (const [name, text] of Object.entries(ex.code || {})) {
+        if (SECRET.some((re) => re.test(String(text)))) { held.push(name); continue; }
+        say(`Code: ${name}`); await put('/api/code/' + encodeURIComponent(name), text, 'text/plain'); n++;
+      }
       for (const [id, rows] of Object.entries(ex.files || {})) { say(`File: ${id}`); await put('/api/file/' + encodeURIComponent(id), JSON.stringify(rows), 'application/json'); n++; }
       for (const [path, rows] of Object.entries(ex.stores || {})) {
         say(`List: ${path}`);
@@ -224,15 +228,14 @@
         await put('/api/store/data/bbb/' + encodeURIComponent(path), JSON.stringify(obj), 'application/json'); n++;
       }
       for (const [id, a] of Object.entries(ex.assets || {})) { say(`Picture or PDF ${id}`); const r = await api('/api/blob/' + encodeURIComponent(id), { method: 'POST', headers: { 'content-type': a.type || 'application/octet-stream' }, body: b64ToBytes(a.b64) }); if (!r.ok) throw new Error(`Couldn't save ${id}`); n++; }
-      say(`Done: ${n} things imported from the export of ${String(ex.at || '').slice(0, 10)}.${ex.code && ex.code['index.html'] ? '' : ' The hub page itself was not in this file, so ask Claude to add it.'}`);
+      say(`Done: ${n} things imported from the export of ${String(ex.at || '').slice(0, 10)}.${ex.code && ex.code['index.html'] ? '' : ' The hub page itself was not in this file, so ask Claude to add it.'}${held.length ? ` Left out because they look like they hold a password or key: ${held.join(', ')}. Ask Claude to take it out of the hub's code, then export again.` : ''}`);
       openSetup();
     } catch (err) { say(err.message === 'signed out' ? '' : `That didn't work: ${err.message}`); }
     e.target.value = '';
   });
 
   async function boot() {
-    me = await (await fetch('/api/auth/me')).json().catch(() => ({}));
-    if (!me.signedIn) { show('login'); $('#login-msg').textContent = me.passwordSet ? '' : 'Add ADMIN_PASSWORD in Netlify to switch sign-in on.'; setTimeout(() => $('#login-pw').focus(), 30); return; }
+    me = await (await fetch('/api/status')).json().catch(() => ({}));
     if (location.hash === '#setup' || new URLSearchParams(location.search).get('google')) { openSetup(); return; }
     startHub().catch((e) => { console.error(e); openSetup("The hub didn't open: " + e.message); });
   }
