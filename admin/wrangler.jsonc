@@ -1,0 +1,15 @@
+// Cloudflare settings for the admin site (admin.bibbidibobbidibonni.co.uk). Root directory: admin.
+// No public workers.dev address: it is only reachable through its own domain, behind Cloudflare Access.
+{
+  "name": "bbb-admin",
+  "main": "cf-worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "alias": { "@netlify/blobs": "./cf/blobs.js" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/_blob/*", "/calendar", "/calendar/*"] },
+  "kv_namespaces": [{ "binding": "BBB" }],
+  "vars": { "ALLOWED_EMAIL": "bonnihughes@thegood.co.uk" },
+  "triggers": { "crons": ["17 * * * *"] }
+}

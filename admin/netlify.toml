@@ -3,7 +3,8 @@
   publish = "public"
   command = ""
   # only rebuild when something in this folder changed
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+  # (and not for the Cloudflare files or this settings file)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)cf-worker.js' ':(exclude)cf' ':(exclude)wrangler.jsonc' ':(exclude)netlify.toml' ':(exclude).wrangler'"
 
 [functions]
   directory = "netlify/functions"

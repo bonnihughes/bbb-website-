@@ -1,2 +1,4 @@
 .netlify
 dist/
+.wrangler/
+node_modules/
