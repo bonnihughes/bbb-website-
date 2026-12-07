@@ -20,7 +20,7 @@
   // ---------- the dashboard engine ----------
   const S = {}; // id -> {status, data, columns, message, truncated}
   const loaders = {}, calcs = {}, calcCache = {}, draws = {}, made = new Map(), onDataFns = [];
-  let params = {}, paramsVer = 0, root = null, queued = false, rendering = false;
+  let params = {}, paramsVer = 0, root = null, queued = false, rendering = false, watcher = null;
   const rowsOf = (a) => (Array.isArray(a) ? a : a && Array.isArray(a.rows) ? a.rows : a && Array.isArray(a.data) ? a.data : a && Array.isArray(a.results) ? a.results : a);
 
   const liveFetch = async (id) => {
@@ -99,6 +99,8 @@
     queued = false; if (!root) return; rendering = true;
     for (const fn of onDataFns) { try { fn(); } catch (e) { console.error('[admin] onData:', e); } }
     for (const name of Object.keys(draws)) runDraw(name);
+    // changes the drawing itself made are not a reason to draw again (that looped non-stop)
+    if (watcher) watcher.takeRecords();
     rendering = false;
   }
   // redraw on the next frame, or after 300ms if the tab is in the background (frames pause there)
@@ -190,7 +192,8 @@
       const v = root.querySelector('.side [data-tab="vouchers"]');
       if (v) { const a = document.createElement('a'); a.className = 'sidelink cal-link'; a.href = '/calendar/'; a.textContent = 'Content calendar'; if (!getComputedStyle(v).borderRadius || getComputedStyle(v).borderRadius === '0px') a.style.cssText = 'display:block;padding:10px 16px;color:#1D1338;text-decoration:none;font:500 15px Poppins,sans-serif'; v.after(a); }
     }
-    new MutationObserver(schedule).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
+    watcher = new MutationObserver(() => { if (!rendering) schedule(); });
+    watcher.observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
     addEventListener('resize', schedule);
     render();
   }
