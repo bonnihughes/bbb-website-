@@ -7,5 +7,6 @@ set -euo pipefail
 rm -rf dist && mkdir dist
 tar --exclude=./dist --exclude=./admin --exclude=./.git --exclude=./cf-worker.js --exclude=./wrangler.jsonc --exclude=./cf-lib --exclude=./node_modules --exclude=./.wrangler \
     --exclude=./netlify.toml --exclude=./cf-build.sh --exclude=./README.md -cf - . | tar -C dist -xf -
-grep -vE '^\s*(https?://|/admin|/quote/\*|/q/\*)' _redirects > dist/_redirects
+# Cloudflare refuses a path listed twice, so only the first rule for each path is kept
+grep -vE '^\s*(https?://|/admin|/quote/\*|/q/\*)' _redirects | awk 'NF==0 || $1 ~ /^#/ {print; next} !seen[$1]++' > dist/_redirects
 echo "Built: $(find dist -type f | wc -l) files"
