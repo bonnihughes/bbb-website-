@@ -628,7 +628,7 @@
   var INTERESTS=["Paris","Walt Disney World","Disney Asia","Summer Sun","Winter Sun","Something else"];
   function showTicket(){
     if(!preview){ try{ localStorage.setItem(TICKET,dayKey()); }catch(e){} }
-    open('<div class="reward"><div class="medal">'+ICON.ticket+'</div><p class="eyebrow">Congratulations!</p><h2>You found a Golden Ticket</h2>'+
+    open('<div class="reward"><div class="medal">'+ICON.ticket+'</div><p class="eyebrow">Today\'s surprise</p><h2>You found today\'s Golden Ticket</h2>'+
       '<p>January Sales are coming, and you\'ll be the first in the know. Let me know what offers you\'d like me to keep an eye out for you.</p>'+
       '<form class="gform" id="gform" novalidate>'+
         '<fieldset><legend class="eyebrow">I\'d love offers for</legend><div class="chips">'+
@@ -636,11 +636,11 @@
         '</div><input class="field" id="elseText" name="other_where" placeholder="Where else would you love to go?" hidden></fieldset>'+
         '<label class="lab">Your name<input class="field" name="name" autocomplete="name" required></label>'+
         '<label class="lab">Your email<input class="field" type="email" name="email" autocomplete="email" required></label>'+
-        '<label class="lab">Your WhatsApp number<input class="field" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 07123 456789"></label>'+
+        '<label class="lab">Your WhatsApp number <span style="font-weight:400">(optional)</span><input class="field" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 07123 456789"></label>'+
         '<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'+
         '<label class="consent"><input type="checkbox" name="consent" required><span>Yes, Bonni can email or WhatsApp me about January offers. I can ask to be removed at any time.</span></label>'+
         '<p class="ferr" id="ferr" role="alert"></p>'+
-        '<button class="btn solid" type="submit" id="gsend">Add me to the list</button>'+
+        '<button class="btn solid" type="submit" id="gsend">Join my January list</button>'+
       '</form><p class="sign" style="font-size:14px">'+(signedUp()?'You\'re already on the list! Add another holiday type, or pass this on to a friend.':'A new Golden Ticket appears every day, so come back tomorrow')+'</p></div>');
     burst(window.innerWidth/2, window.innerHeight/2); flurry();
     var f=$("gform");
@@ -653,7 +653,7 @@
       if(!name) return err.textContent="Please add your name.";
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err.textContent="Please check your email address.";
       var phone=f.phone.value.trim();
-      if(phone.replace(/\D/g,"").length<10) return err.textContent="Please check your WhatsApp number.";
+      if(phone && phone.replace(/\D/g,"").length<10) return err.textContent="Please check your WhatsApp number.";
       if(!f.consent.checked) return err.textContent="Please tick the box so I can contact you.";
       err.textContent="";
       var data={phone:phone,enquiry_type:"Golden Ticket",destination:"January Sales list",destination_detail:"Golden Ticket: January Sales list",
@@ -664,7 +664,7 @@
         try{ localStorage.setItem(TICKET+"-signed","1"); }catch(e){}
         f.outerHTML='<div class="thanks"><p class="eyebrow">You\'re on the list!</p><p>Thank you, '+esc(name.split(" ")[0])+'. I\'ll be keeping an eye out for the offers you picked, and you\'ll hear from me first when January lands.</p></div>';
         burst(window.innerWidth/2, window.innerHeight/2);
-      },function(){ b.disabled=false; b.textContent="Add me to the list"; err.textContent="That didn't send. Please check your connection and try again."; });
+      },function(){ b.disabled=false; b.textContent="Join my January list"; err.textContent="That didn't send. Please check your connection and try again."; });
     };
   }
   function burst(x,y){
