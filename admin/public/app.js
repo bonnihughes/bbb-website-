@@ -184,6 +184,12 @@
     }
     root.querySelectorAll('#lock, #lk-lock').forEach((el) => el.remove());
     accLock();
+    // content calendar: open this site's own /calendar/ page, and show it in the side menu even before the next re-import
+    root.querySelectorAll('a[href^="https://bonnicalendar.netlify.app"]').forEach((a) => { a.href = '/calendar/' + (a.hash || ''); a.removeAttribute('target'); });
+    if (!root.querySelector('.side .cal-link')) {
+      const v = root.querySelector('.side [data-tab="vouchers"]');
+      if (v) { const a = document.createElement('a'); a.className = 'sidelink cal-link'; a.href = '/calendar/'; a.textContent = 'Content calendar'; if (!getComputedStyle(v).borderRadius || getComputedStyle(v).borderRadius === '0px') a.style.cssText = 'display:block;padding:10px 16px;color:#1D1338;text-decoration:none;font:500 15px Poppins,sans-serif'; v.after(a); }
+    }
     new MutationObserver(schedule).observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'open', 'class'] });
     addEventListener('resize', schedule);
     render();
