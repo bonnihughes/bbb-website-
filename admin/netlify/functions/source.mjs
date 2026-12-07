@@ -8,7 +8,7 @@ const CAL = {
   bookings: 'c_a69910fbd09a4e4772a16bad66b18fc472776f8121fb74104a982cd9408c8d6b@group.calendar.google.com',
   pre: 'c_0ab35a9de23c63891975bb06ecd604ad420f47cf62079d4e4b7cb9760b989d65@group.calendar.google.com',
   post: 'c_efaf0e0c8f48b50273e500d285440ed8ec0b581f60b5431699ee964ef2ebbca8@group.calendar.google.com',
-  bday: 'c_8400c1fa91554ff54fef23bdc41415ef67db423566bf9dae19ab946a45204bb1@group.calendar.google.com',
+  bday: 'c_89a615f789b1e458f81ad6369a44aa610cb7f98acf362eb405beb73137e35204@group.calendar.google.com',
   meet: 'c_fff7520750e509efafd47222cac1023231382211e75427b4e38a2531f3c3d139@group.calendar.google.com',
   todo: 'c_fd6ca4dc1c81ff85b6f5fdb648fa18b9b398a68fe5a2e2f4c3afab7cf73a7e20@group.calendar.google.com',
   tgta: 'bonnihughes@thegood.co.uk',
