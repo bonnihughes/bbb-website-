@@ -10,10 +10,11 @@
   node_bundler = "esbuild"
 
 # Content calendar: shows the live calendar (bonnicalendar.netlify.app) here, behind this site's login
+# (Netlify treats /calendar and /calendar/ as the same address, so both go straight to the calendar)
 [[redirects]]
   from = "/calendar"
-  to = "/calendar/"
-  status = 301
+  to = "https://bonnicalendar.netlify.app/"
+  status = 200
   force = true
 
 [[redirects]]
