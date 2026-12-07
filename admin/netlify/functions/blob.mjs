@@ -4,7 +4,8 @@ import { guard, json, fail, assets, files, newId } from './lib/common.mjs';
 const okName = (s) => /^[A-Za-z0-9_.-]{1,120}$/.test(s);
 export default async (req) => {
   const bad = await guard(req); if (bad) return bad;
-  const [kind, name] = new URL(req.url).pathname.replace(/^\/api\//, '').split('/').map(decodeURIComponent);
+  // /_blob/<id> (the hub's own picture addresses) and /api/blob/<id> are the same thing
+  const [kind, name] = new URL(req.url).pathname.replace(/^\/_blob\//, '/api/blob/').replace(/^\/api\//, '').split('/').map(decodeURIComponent);
   if (kind === 'blob') {
     if (req.method === 'GET') {
       if (!okName(name || '')) return fail('Bad id');
@@ -34,4 +35,4 @@ export default async (req) => {
   }
   return fail('Not found', 404);
 };
-export const config = { path: ['/api/blob/*', '/api/code/*', '/api/file/*'] };
+export const config = { path: ['/_blob/*', '/api/blob/*', '/api/code/*', '/api/file/*'] };

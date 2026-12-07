@@ -23,11 +23,6 @@
   status = 200
   force = true
 
-[[redirects]]
-  from = "/_blob/*"
-  to = "/api/blob/:splat"
-  status = 200
-
 [[headers]]
   for = "/*"
   [headers.values]
