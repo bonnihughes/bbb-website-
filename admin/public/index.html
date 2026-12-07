@@ -30,6 +30,8 @@ body{background:#f4fafc;color:#1d1338;font-family:Poppins,system-ui,sans-serif}
 body[data-view=boot] .topbar nav{display:none}
 #dash-root{max-width:1280px;margin:0 auto;padding:18px clamp(10px,2.5vw,28px) 48px}
 .hub > .lock{display:none!important}
+/* anything the hub hides stays hidden, even where it has its own display style (e.g. the Accounting lock box) */
+.hub [hidden]{display:none!important}
 .dash-select{font:inherit;font-size:var(--cds-font-size-caption);color:#1d1338;background:#fff;border:1px solid #d6d1e4;border-radius:8px;padding:5px 8px}
 .dash-skeleton{color:transparent;background:linear-gradient(90deg,#eee9f7,#f7f4fc,#eee9f7);background-size:200% 100%;animation:sk 1.2s infinite linear;border-radius:6px;min-height:1.2em}
 @keyframes sk{to{background-position:-200% 0}}
