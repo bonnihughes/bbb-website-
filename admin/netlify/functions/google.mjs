@@ -27,6 +27,7 @@ export default async (req) => {
     const j = await r.json();
     if (!r.ok || !j.refresh_token) return Response.redirect(new URL('/?google=failed#setup', req.url), 302);
     await secrets().set('google-refresh', j.refresh_token);
+    await secrets().set('google-scope', String(j.scope || ''));
     return Response.redirect(new URL('/?google=connected#setup', req.url), 302);
   }
   return fail('Not found', 404);

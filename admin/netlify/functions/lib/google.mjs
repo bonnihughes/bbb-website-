@@ -1,10 +1,13 @@
-// Google sign-in for Calendar, Gmail (read only) and Drive (read only), with Bonni's own account.
+// Google sign-in for Calendar, Gmail (read only) and Drive (read only, plus files this site makes itself
+// for the hub sync), with Bonni's own account.
 import { secrets } from './common.mjs';
 
 export const SCOPES = [
   'https://www.googleapis.com/auth/calendar.readonly',
   'https://www.googleapis.com/auth/gmail.readonly',
   'https://www.googleapis.com/auth/drive.readonly',
+  // only the sync files this site creates itself (it can't change any other file)
+  'https://www.googleapis.com/auth/drive.file',
 ];
 export const redirectUri = (req) => new URL('/api/google/callback', req.url).toString();
 

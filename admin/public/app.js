@@ -260,10 +260,28 @@
     $('#google-go').textContent = me.google ? 'Connect Google again' : 'Connect Google';
     const r = await api('/api/code/index.html');
     tick($('#st-hub'), r.ok, 'Imported', 'Not imported yet');
+    syncShow();
     const g = new URLSearchParams(location.search).get('google');
     if (g) $('#setup-note').textContent = { connected: 'Google is connected.', failed: "Google didn't connect. Try again.", cancelled: 'Google wasn\'t connected.', expired: 'That took too long. Try Connect Google again.' }[g] || '';
   }
   $('#google-go').addEventListener('click', () => { location.href = '/api/google/start'; });
+  // ---------- hub sync (see netlify/functions/lib/sync.mjs) ----------
+  const when = (iso) => { if (!iso) return 'not yet'; const d = new Date(iso); return d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  async function syncShow(s) {
+    const el = $('#st-sync'), info = $('#sync-info'), go = $('#sync-go');
+    try { if (!s) { const r = await api('/api/sync'); s = await r.json(); } } catch { el.textContent = 'Couldn\'t check'; el.className = 'st todo'; return; }
+    go.hidden = !s.canWrite;
+    if (!s.canWrite) { el.textContent = 'Needs Connect Google again'; el.className = 'st todo'; info.textContent = 'Tap Connect Google again above once, so this site can make its own sync files in your Drive.'; return; }
+    el.textContent = s.error ? 'Problem' : 'On'; el.className = 'st ' + (s.error ? 'todo' : 'ok');
+    const last = s.last || {};
+    info.textContent = s.error ? s.error : `Last checked ${when(s.lastRun)}${last.fromHub ? `, ${last.fromHub} changes from the hub` : ''}${last.toHub ? `, ${last.toHub} sent to the hub` : ''}. ${s.waiting ? `${s.waiting} change${s.waiting === 1 ? '' : 's'} made here waiting to go.` : 'Nothing waiting to go.'} The hub picks changes up at about 6:30am and 5:30pm.`;
+  }
+  $('#sync-go').addEventListener('click', async () => {
+    const go = $('#sync-go'); go.disabled = true; go.textContent = 'Syncing…';
+    try { const r = await api('/api/sync', { method: 'POST' }); const s = await r.json(); if (s.error && !s.lastRun) $('#sync-info').textContent = s.error; else await syncShow(); if (!s.error && s.fromHub) setTimeout(() => location.reload(), 800); }
+    catch { $('#sync-info').textContent = 'That didn\'t work. Try again in a minute.'; }
+    go.disabled = false; go.textContent = 'Sync now';
+  });
   const b64ToBytes = (b64) => { const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; };
   $('#import-file').addEventListener('change', async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
