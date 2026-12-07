@@ -114,7 +114,9 @@ export async function runSync({ canWrite = true } = {}) {
   const res = { at: new Date().toISOString(), fromHub: 0, hubFiles: 0, toHub: 0 };
   try {
     // 1. the hub's files, oldest first
-    const since = state.lastHubFile || '1970-01-01T00:00:00Z';
+    // A brand-new copy of the site (e.g. after moving host) starts from now, so old hub files can't overwrite a fresh import
+    if (!state.lastHubFile) state.lastHubFile = res.at;
+    const since = state.lastHubFile;
     const list = await g(`${DRIVE}?q=${q(`name contains 'bbb-hub-to-admin' and trashed = false and createdTime > '${since}'`)}&orderBy=createdTime&pageSize=20&fields=files(id,name,createdTime)`);
     for (const f of (list && list.files) || []) {
       const out = await getJ(OUTBOX, {}); const loc = await getJ(LOCAL, {});
