@@ -58,7 +58,7 @@ async function upload(parent, name, obj) {
 }
 
 // Apply one file from the hub. Returns how many things changed here.
-export async function applyHub(file, out, loc) {
+export async function applyHub(file, out, loc, notes = []) {
   if (!file || file.kind !== 'bbb-sync' || file.from !== 'hub') return 0;
   let n = 0;
   const byList = new Map();
@@ -89,11 +89,12 @@ export async function applyHub(file, out, loc) {
   for (const [list, cl] of byList) await writeCol(`data/bbb/${list}`, cl);
   // Pictures and PDFs: each one is its own Drive file, copied in once under the hub's own id
   for (const [id, a] of Object.entries(file.assets && typeof file.assets === 'object' ? file.assets : {})) {
-    if (!/^[A-Za-z0-9_-]{8,120}$/.test(id) || !a || !/^[A-Za-z0-9_-]{10,}$/.test(String(a.drive || ''))) continue;
-    if (await assets().get(id, { type: 'arrayBuffer' })) continue;
+    if (!/^[A-Za-z0-9_-]{8,120}$/.test(id) || !a || !/^[A-Za-z0-9_-]{10,}$/.test(String(a.drive || ''))) { notes.push(`asset ${id}: bad entry`); continue; }
+    const have = await assets().getMetadata(id).catch(() => null);
+    if (have) continue;
     const r = await fetch(`${DRIVE}/${a.drive}?alt=media`, { headers: { authorization: `Bearer ${await accessToken()}` } });
-    if (!r.ok) continue;
-    const buf = await r.arrayBuffer(); if (buf.byteLength > 20e6) continue;
+    if (!r.ok) { notes.push(`asset ${id}: Drive said ${r.status} ${(await r.text()).slice(0, 160)}`); continue; }
+    const buf = await r.arrayBuffer(); if (buf.byteLength > 20e6) { notes.push(`asset ${id}: too big`); continue; }
     await assets().set(id, buf, { metadata: { type: String(a.type || r.headers.get('content-type') || 'application/octet-stream') } }); n++;
   }
   for (const [id, rows] of Object.entries(file.files && typeof file.files === 'object' ? file.files : {})) {
@@ -118,7 +119,7 @@ export async function runSync({ canWrite = true } = {}) {
       const out = await getJ(OUTBOX, {}); const loc = await getJ(LOCAL, {});
       const body = await g(`${DRIVE}/${f.id}?alt=media`);
       const data = typeof body === 'string' ? JSON.parse(body) : body;
-      res.fromHub += await applyHub(data, out, loc);
+      res.notes = res.notes || []; res.fromHub += await applyHub(data, out, loc, res.notes);
       await setJ(OUTBOX, out);
       state.lastHubFile = f.createdTime; res.hubFiles++;
     }
