@@ -4,7 +4,7 @@
   command = ""
   # only rebuild when something in this folder changed
   # (and not for the Cloudflare files or this settings file)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)cf-worker.js' ':(exclude)cf' ':(exclude)wrangler.jsonc' ':(exclude)netlify.toml' ':(exclude).wrangler'"
+  ignore = "exit 0"
 
 [functions]
   directory = "netlify/functions"
