@@ -156,10 +156,13 @@
     root = document.getElementById('dash-root');
     const tpl = document.createElement('template'); tpl.innerHTML = page;
     // the hub's own stylesheets (look.css) come from the import too
-    for (const l of [...tpl.content.querySelectorAll('link[rel="stylesheet"]')]) {
-      const href = l.getAttribute('href') || '';
-      if (/^[A-Za-z0-9_.-]+\.css$/.test(href)) { const c = await api('/api/code/' + href); const st = document.createElement('style'); st.textContent = c.ok ? await c.text() : ''; l.replaceWith(st); }
-    }
+    // fetch every stylesheet and script at once (they used to load one after another), then run them in order
+    const getCode = (n) => api('/api/code/' + n).then(async (c) => (c.ok ? c.text() : null)).catch(() => null);
+    const pre = {};
+    for (const s of tpl.content.querySelectorAll('script[src]')) { const n = (s.getAttribute('src') || '').replace(/[^A-Za-z0-9_.-]/g, ''); if (n && !pre[n]) pre[n] = getCode(n); }
+    const links = [...tpl.content.querySelectorAll('link[rel="stylesheet"]')].filter((l) => /^[A-Za-z0-9_.-]+\.css$/.test(l.getAttribute('href') || ''));
+    const css = await Promise.all(links.map((l) => getCode(l.getAttribute('href'))));
+    links.forEach((l, i) => { const st = document.createElement('style'); st.textContent = css[i] || ''; l.replaceWith(st); });
     // Netlify's site password already guards this page, so the hub's own locks stay open here
     window.BBB_ADMIN = true;
     const scripts = [...tpl.content.querySelectorAll('script')];
@@ -171,9 +174,8 @@
       let code = s.text, name = 'inline';
       if (s.src) {
         name = s.src.replace(/[^A-Za-z0-9_.-]/g, '');
-        const c = await api('/api/code/' + name);
-        if (!c.ok) { console.warn('[admin] missing code file', name); continue; }
-        code = await c.text();
+        code = await (pre[name] || getCode(name));
+        if (code == null) { console.warn('[admin] missing code file', name); continue; }
       }
       const el = document.createElement('script'); el.textContent = wrap(code, name);
       document.body.append(el);
