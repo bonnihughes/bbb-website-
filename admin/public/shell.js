@@ -72,7 +72,7 @@ body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
 
     // menu: logo, friendlier group names, Setup at the bottom
     const logo = document.createElement('img'); logo.className = 'fgq-side-logo'; logo.alt = 'Bibbidi Bobbidi Bonni';
-    const old = root.querySelector('#topbar img'); logo.src = old ? old.src : 'hq-sticker.png';
+    const old = root.querySelector('#topbar img'); logo.src = old ? old.src : '/hq-sticker.png';
     side.prepend(logo);
     side.querySelectorAll('.grpl').forEach((p) => { const t = p.textContent.trim(); if (LABELS[t]) p.textContent = LABELS[t]; });
     const setup = document.createElement('button'); setup.type = 'button'; setup.className = 'fgq-setup'; setup.textContent = 'Setup';
@@ -98,7 +98,7 @@ body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
     if (first) {
       const banner = root.querySelector('.hub .banner');
       const hero = document.createElement('div'); hero.className = 'fgq-hero'; hero.dataset.pane = 'home';
-      hero.innerHTML = '<img src="hq-sticker.png" alt="Bibbidi Bobbidi Bonni HQ"><h1></h1><p></p>'
+      hero.innerHTML = '<img src="/hq-sticker.png" alt="Bibbidi Bobbidi Bonni HQ"><h1></h1><p></p>'
         + '<div class="fgq-tiles">'
         + '<button type="button" class="fgq-tile" data-to="quotes">Enquiries<span>Enquiries &amp; quotes</span></button>'
         + '<button type="button" class="fgq-tile lilac" data-to="bookings">Bookings<span>Every trip</span></button>'
