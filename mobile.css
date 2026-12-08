@@ -1,7 +1,7 @@
 /* Phone and small-tablet fixes shared by every page */
 .bbb-menu-btn{display:none}
 @media (max-width:760px){
-  /* header: logo, Free Quote and a Menu button on one row; links drop down */
+  /* header: logo, Start Planning and a Menu button on one row; links drop down */
   header > div{flex-wrap:wrap!important;gap:10px 12px!important;padding:10px 16px!important}
   header > div > a:first-child img{width:140px!important}
   header > div > a[href="/enquiry"]{padding:10px 16px!important;font-size:14px!important}
