@@ -4,6 +4,8 @@ import { secrets } from './common.mjs';
 
 export const SCOPES = [
   'https://www.googleapis.com/auth/calendar.readonly',
+  // delete a client reminder when Bonni ticks it off in Magic Morning Catch-up
+  'https://www.googleapis.com/auth/calendar.events',
   'https://www.googleapis.com/auth/gmail.readonly',
   'https://www.googleapis.com/auth/drive.readonly',
   // only the sync files this site creates itself (it can't change any other file)

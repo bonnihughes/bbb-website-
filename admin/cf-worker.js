@@ -6,13 +6,14 @@
 import accpw, { config as accpwC } from './netlify/functions/accpw.mjs';
 import blob, { config as blobC } from './netlify/functions/blob.mjs';
 import google, { config as googleC } from './netlify/functions/google.mjs';
+import mm, { config as mmC } from './netlify/functions/mm.mjs';
 import source, { config as sourceC } from './netlify/functions/source.mjs';
 import status, { config as statusC } from './netlify/functions/status.mjs';
 import store, { config as storeC } from './netlify/functions/store.mjs';
 import sync, { config as syncC } from './netlify/functions/sync.mjs';
 import syncHourly from './netlify/functions/sync-hourly.mjs';
 
-const routes = [[accpw, accpwC], [blob, blobC], [google, googleC], [source, sourceC], [status, statusC], [store, storeC], [sync, syncC]]
+const routes = [[accpw, accpwC], [blob, blobC], [google, googleC], [mm, mmC], [source, sourceC], [status, statusC], [store, storeC], [sync, syncC]]
   .flatMap(([fn, c]) => [].concat(c.path).map((p) => [p.endsWith('/*') ? { prefix: p.slice(0, -1) } : { exact: p }, fn]));
 const match = (path) => { for (const [m, fn] of routes) if (m.exact ? path === m.exact : path.startsWith(m.prefix)) return fn; return null; };
 const CALENDAR = 'https://bonnicalendar.netlify.app';
