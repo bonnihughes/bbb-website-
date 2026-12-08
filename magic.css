@@ -124,3 +124,9 @@ footer{background:linear-gradient(180deg,#1d1338 0%,#24184a 100%)!important;bord
 footer a:hover{color:#ffd3ea!important}
 div[style*="255, 211, 234"]{background:linear-gradient(120deg,#ffd3ea,#f3dcff)!important}
 
+
+/* Enquiry buttons: gold outline and lifted gold edge, to match Fairy Godmother HQ (Dec 2026) */
+a.scp1[href*="enquir"]{border:2px solid #E9C490!important;box-shadow:0 5px 0 #B8945A!important;transition:transform .12s ease,box-shadow .12s ease}
+a.scp1[href*="enquir"]:hover{transform:translateY(-2px);box-shadow:0 7px 0 #B8945A!important}
+a.scp1[href*="enquir"]:active{transform:translateY(3px);box-shadow:0 2px 0 #B8945A!important}
+@media (prefers-reduced-motion:reduce){a.scp1[href*="enquir"]{transition:none}a.scp1[href*="enquir"]:hover,a.scp1[href*="enquir"]:active{transform:none}}
