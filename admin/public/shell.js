@@ -24,7 +24,7 @@ body.fgq > header.topbar,.fgq .hub #topbar,.fgq .hub .banner{display:none!import
 .fgq .hub .card{border:2px solid #1D1338!important;border-radius:18px!important;box-shadow:0 4px 0 #E9C490!important}
 .fgq .hub .kpis .card:nth-child(3n+2){box-shadow:0 4px 0 #C9B8F0!important}
 .fgq .hub .kpis .card:nth-child(3n+3){box-shadow:0 4px 0 #FFD3EA!important}
-.fgq-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:4px 0 18px;font-family:Poppins,sans-serif;color:#1D1338}
+.fgq-hero{order:-1!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:4px 0 18px;font-family:Poppins,sans-serif;color:#1D1338}
 .fgq-hero img{width:300px;max-width:70%;display:block;margin-bottom:6px}
 .fgq-hero h1{margin:0;font:700 38px/1.1 'Playfair Display SC',Georgia,serif;color:#1D1338}
 .fgq-hero p{margin:0;font-size:15px;color:#5E5680;max-width:44rem}
