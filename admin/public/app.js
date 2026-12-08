@@ -204,24 +204,33 @@
   // ---------- second lock on the Accounting tab ----------
   // Checked by the server (/api/accpw). Only a salted, scrambled copy of the password is kept, in Netlify Blobs.
   function accLock() {
-    const sec = root.querySelector('#accounting'); if (!sec) return;
+    // One password guards every page in the Money group: Income, Recon, Accounting, Stats & reports
+    const MONEY = ['income', 'recon', 'accounting', 'reports'];
+    const main = root.querySelector('.hub-main') || root.querySelector('.hub'); if (!main) return;
     const st = document.createElement('style');
-    st.textContent = '#accounting.acc-locked > :not(.sec-h):not(.sec-note):not(.acc-gate){display:none!important}#accounting .acc-gate{max-width:26rem;margin:16px auto;text-align:center;display:grid;gap:10px;background:#1d1338;border-radius:20px;border-bottom:4px solid #e9c490;padding:22px}#accounting:not(.acc-locked) .acc-gate{display:none}#accounting .acc-gate b{color:#fff;font-size:20px}#accounting .acc-gate p{margin:0;color:#ffd3ea;font-size:14px}#accounting .acc-gate p.bad{color:#ffb3c7;font-weight:600}#accounting .acc-gate input{font:inherit;font-size:1.2rem;letter-spacing:.12em;text-align:center;padding:10px;border-radius:12px;border:2px solid #e9c490;color:#1d1338}#accounting .acc-gate button{font:inherit;font-weight:600;background:#e9c490;color:#1d1338;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}#accounting .acc-relock{font:inherit;font-size:13px;font-weight:600;background:#fff;color:#46349a;border:1px solid #46349a;border-radius:999px;padding:5px 14px;cursor:pointer;justify-self:start}';
+    st.textContent = MONEY.map((t) => `body.money-locked [data-pane="${t}"]`).join(',') + '{display:none!important}'
+      + '.acc-gate{order:-2;max-width:26rem;margin:16px auto;text-align:center;display:none;gap:10px;background:#1d1338;border-radius:20px;border:2px solid #e9c490;box-shadow:0 5px 0 #b8945a;padding:22px;font-family:Poppins,sans-serif}'
+      + 'body.money-locked.on-money .acc-gate{display:grid}.acc-gate b{color:#fff;font-size:20px}.acc-gate p{margin:0;color:#ffd3ea;font-size:14px}.acc-gate p.bad{color:#ffb3c7;font-weight:600}'
+      + '.acc-gate input{font:inherit;font-size:1.2rem;letter-spacing:.12em;text-align:center;padding:10px;border-radius:12px;border:2px solid #e9c490;color:#1d1338}'
+      + '.acc-gate button{font:inherit;font-weight:600;background:#e9c490;color:#1d1338;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}'
+      + '.acc-relock{order:-2;display:none;font:600 13px Poppins,sans-serif;background:#fff;color:#1d1338;border:2px solid #1d1338;border-radius:999px;padding:6px 16px;cursor:pointer;justify-self:start;align-self:flex-start;min-height:40px;margin:4px 0 8px}'
+      + 'body.on-money:not(.money-locked) .acc-relock{display:inline-block}';
     document.head.append(st);
     const gate = document.createElement('div'); gate.className = 'acc-gate';
-    const title = document.createElement('b'); title.textContent = 'Accounting is locked';
+    const title = document.createElement('b'); title.textContent = 'Money pages are locked';
     const hint = document.createElement('p');
-    const inp = document.createElement('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Accounting password');
-    const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Open Accounting';
+    const inp = document.createElement('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Money password');
+    const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Unlock';
     const msg = document.createElement('p'); msg.className = 'bad'; msg.setAttribute('role', 'status');
     gate.append(title, hint, inp, go, msg);
-    const relock = document.createElement('button'); relock.type = 'button'; relock.className = 'acc-relock'; relock.textContent = 'Lock Accounting';
-    const head = sec.querySelector('.sec-note') || sec.querySelector('.sec-h');
-    (head || sec.firstChild).after(gate, relock);
+    const relock = document.createElement('button'); relock.type = 'button'; relock.className = 'acc-relock'; relock.textContent = 'Lock money pages';
+    main.prepend(gate, relock);
+    const current = () => { const b = root.querySelector('nav.side .tabbtn.on, .tabbtn[aria-selected="true"]'); return b ? b.dataset.tab : (location.hash || '#home').slice(1); };
+    const mark = () => { const on = MONEY.includes(current()); document.body.classList.toggle('on-money', on); return on; };
     let isSet = null, first = '';
-    const setHint = () => { hint.textContent = isSet == null ? 'Checking…' : isSet ? 'Type your Accounting password. Capitals count.' : first ? 'Type the same password again to confirm it.' : 'Choose an Accounting password of at least 4 characters. Capitals count.'; };
-    const lock = () => { sec.classList.add('acc-locked'); relock.hidden = true; inp.value = ''; msg.textContent = ''; first = ''; setHint(); };
-    const open = () => { sec.classList.remove('acc-locked'); relock.hidden = false; inp.value = ''; msg.textContent = ''; schedule(); };
+    const setHint = () => { hint.textContent = isSet == null ? 'Checking…' : isSet ? 'Type your password to see Income, Recon, Accounting and Stats. Capitals count.' : first ? 'Type the same password again to confirm it.' : 'Choose a password of at least 4 characters for your money pages. Capitals count.'; };
+    const lock = () => { document.body.classList.add('money-locked'); inp.value = ''; msg.textContent = ''; first = ''; setHint(); };
+    const open = () => { document.body.classList.remove('money-locked'); inp.value = ''; msg.textContent = ''; schedule(); };
     const post = async (body) => { const r = await api('/api/accpw', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); return { ok: r.ok, error: j.error }; };
     const tryOpen = async () => {
       const v = inp.value; msg.textContent = '';
@@ -239,12 +248,14 @@
     go.addEventListener('click', tryOpen);
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tryOpen(); } });
     relock.addEventListener('click', lock);
-    // lock again on leaving the Accounting tab, or after 10 minutes away
-    root.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.tabbtn'); if (b && b.dataset.tab !== 'accounting') lock(); }, true);
+    // lock again on leaving the money pages, or after 10 minutes away
+    const after = () => setTimeout(() => { if (!mark()) lock(); else if (document.body.classList.contains('money-locked')) setTimeout(() => inp.focus(), 50); }, 0);
+    root.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.tabbtn, .fgq-tile')) after(); }, true);
+    addEventListener('hashchange', after);
     let away = 0;
     document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 10 * 60e3) lock(); });
-    lock();
-    api('/api/accpw').then((r) => r.json()).then((j) => { isSet = !!j.set; setHint(); }).catch(() => { msg.textContent = "Couldn't check your Accounting password. Refresh to try again."; });
+    lock(); mark();
+    api('/api/accpw').then((r) => r.json()).then((j) => { isSet = !!j.set; setHint(); }).catch(() => { msg.textContent = "Couldn't check your password. Refresh to try again."; });
   }
 
   // ---------- top bar ----------
