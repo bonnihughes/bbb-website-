@@ -283,32 +283,51 @@
     go.disabled = false; go.textContent = 'Sync now';
   });
   const b64ToBytes = (b64) => { const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; };
+  // Saves a hub export (from a file, or handed over by the old admin site) into this site
+  async function importExport(ex, say) {
+    if (!ex || ex.kind !== 'bbb-hub-export') throw new Error("That isn't a hub export file.");
+    const put = async (url, body, type) => { const r = await api(url, { method: 'PUT', headers: { 'content-type': type }, body }); if (!r.ok) throw new Error(`Couldn't save ${url}`); };
+    let n = 0; const held = [];
+    // No passwords in code: any code file holding something that looks like a password, key or password hash is left out
+    const SECRET = [/\b[0-9a-f]{64}\b/i, /\b(password|passcode|passwd|pin|api[_-]?key|secret|token)\s*[:=]\s*['"`][^'"`\s]{4,}['"`]/i, /\b(sk|pk|rk)_(live|test)_[A-Za-z0-9]{8,}/, /AIza[0-9A-Za-z_-]{30,}/];
+    for (const [name, text] of Object.entries(ex.code || {})) {
+      if (SECRET.some((re) => re.test(String(text)))) { held.push(name); continue; }
+      say(`Code: ${name}`); await put('/api/code/' + encodeURIComponent(name), text, 'text/plain'); n++;
+    }
+    for (const [id, rows] of Object.entries(ex.files || {})) { say(`File: ${id}`); await put('/api/file/' + encodeURIComponent(id), JSON.stringify(rows), 'application/json'); n++; }
+    for (const [path, rows] of Object.entries(ex.stores || {})) {
+      say(`List: ${path}`);
+      const obj = {}; for (const r of rows || []) if (r && r.id != null) obj[String(r.id)] = r;
+      await put('/api/store/data/bbb/' + encodeURIComponent(path), JSON.stringify(obj), 'application/json'); n++;
+    }
+    for (const [id, a] of Object.entries(ex.assets || {})) { say(`Picture or PDF ${id}`); const r = await api('/api/blob/' + encodeURIComponent(id), { method: 'POST', headers: { 'content-type': a.type || 'application/octet-stream' }, body: a.bytes || b64ToBytes(a.b64) }); if (!r.ok) throw new Error(`Couldn't save ${id}`); n++; }
+    return { n, held };
+  }
   $('#import-file').addEventListener('change', async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const log = $('#import-log'); const say = (t) => { log.textContent = t; };
     try {
       const ex = JSON.parse(await f.text());
-      if (ex.kind !== 'bbb-hub-export') throw new Error("That isn't a hub export file.");
-      const put = async (url, body, type) => { const r = await api(url, { method: 'PUT', headers: { 'content-type': type }, body }); if (!r.ok) throw new Error(`Couldn't save ${url}`); };
-      let n = 0; const held = [];
-      // No passwords in code: any code file holding something that looks like a password, key or password hash is left out
-      const SECRET = [/\b[0-9a-f]{64}\b/i, /\b(password|passcode|passwd|pin|api[_-]?key|secret|token)\s*[:=]\s*['"`][^'"`\s]{4,}['"`]/i, /\b(sk|pk|rk)_(live|test)_[A-Za-z0-9]{8,}/, /AIza[0-9A-Za-z_-]{30,}/];
-      for (const [name, text] of Object.entries(ex.code || {})) {
-        if (SECRET.some((re) => re.test(String(text)))) { held.push(name); continue; }
-        say(`Code: ${name}`); await put('/api/code/' + encodeURIComponent(name), text, 'text/plain'); n++;
-      }
-      for (const [id, rows] of Object.entries(ex.files || {})) { say(`File: ${id}`); await put('/api/file/' + encodeURIComponent(id), JSON.stringify(rows), 'application/json'); n++; }
-      for (const [path, rows] of Object.entries(ex.stores || {})) {
-        say(`List: ${path}`);
-        const obj = {}; for (const r of rows || []) if (r && r.id != null) obj[String(r.id)] = r;
-        await put('/api/store/data/bbb/' + encodeURIComponent(path), JSON.stringify(obj), 'application/json'); n++;
-      }
-      for (const [id, a] of Object.entries(ex.assets || {})) { say(`Picture or PDF ${id}`); const r = await api('/api/blob/' + encodeURIComponent(id), { method: 'POST', headers: { 'content-type': a.type || 'application/octet-stream' }, body: b64ToBytes(a.b64) }); if (!r.ok) throw new Error(`Couldn't save ${id}`); n++; }
+      const { n, held } = await importExport(ex, say);
       say(`Done: ${n} things imported from the export of ${String(ex.at || '').slice(0, 10)}.${ex.code && ex.code['index.html'] ? '' : ' The hub page itself was not in this file, so ask Claude to add it.'}${held.length ? ` Left out because they look like they hold a password or key: ${held.join(', ')}. Ask Claude to take it out of the hub's code, then export again.` : ''}`);
       openSetup();
     } catch (err) { say(err.message === 'signed out' ? '' : `That didn't work: ${err.message}`); }
     e.target.value = '';
   });
+
+  // One-off move from the old Netlify admin: that page opens this one with ?receive and hands its data over
+  const OLD_ADMIN = 'https://bbb-admin-3ujr.netlify.app';
+  if (new URLSearchParams(location.search).has('receive') && window.opener) {
+    let busy = false;
+    const tell = (t) => { try { window.opener.postMessage({ bbbMove: 'log', text: t }, OLD_ADMIN); } catch {} document.title = t.slice(0, 60); };
+    window.addEventListener('message', async (ev) => {
+      if (ev.origin !== OLD_ADMIN || !ev.data || ev.data.bbbMove !== 'data' || busy) return;
+      busy = true;
+      try { const { n, held } = await importExport(ev.data.ex, tell); window.opener.postMessage({ bbbMove: 'done', n, held }, OLD_ADMIN); document.title = `Moved ${n} things`; }
+      catch (err) { window.opener.postMessage({ bbbMove: 'error', text: err.message }, OLD_ADMIN); document.title = 'Move failed'; }
+    });
+    window.opener.postMessage({ bbbMove: 'ready' }, OLD_ADMIN);
+  }
 
   async function boot() {
     me = await (await fetch('/api/status')).json().catch(() => ({}));
