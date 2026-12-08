@@ -8,11 +8,18 @@ body.fgq > header.topbar,.fgq .hub #topbar,.fgq .hub .banner{display:none!import
 .fgq .hub-body{align-items:flex-start}
 .fgq nav.side{background:#1D1338!important;border-right:3px solid #E9C490;padding:18px 12px 24px!important;box-sizing:border-box;display:flex!important;flex-direction:column!important;gap:2px!important;flex:0 0 250px!important;width:250px!important;min-height:100vh;overflow:visible!important;flex-wrap:nowrap!important}
 .fgq nav.side .fgq-side-logo{width:160px;align-self:center;margin:0 0 10px;display:block}
-.fgq nav.side .grpl{color:#E9C490!important;font:700 11px Poppins,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;margin:14px 12px 4px!important;padding:0!important;background:none!important}
+.fgq nav.side .grpl{display:block!important;color:#E9C490!important;font:700 11px Poppins,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;margin:14px 12px 4px!important;padding:0!important;background:none!important}
 .fgq nav.side .tabbtn,.fgq nav.side .sidelink,.fgq nav.side .fgq-setup{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:42px;box-sizing:border-box;text-align:left;padding:8px 12px!important;border-radius:12px!important;border:2px solid transparent!important;background:transparent!important;color:#fff!important;font:500 15px Poppins,sans-serif!important;text-decoration:none!important;cursor:pointer;white-space:nowrap}
 .fgq nav.side .tabbtn:hover,.fgq nav.side .sidelink:hover,.fgq nav.side .fgq-setup:hover{border-color:rgba(233,196,144,.5)!important}
 .fgq nav.side .tabbtn.on,.fgq nav.side .tabbtn[aria-selected=true]{background:#E9C490!important;color:#1D1338!important;font-weight:700!important;border-color:#E9C490!important}
-.fgq nav.side .fgq-setup{margin-top:14px;color:#C9B8F0!important}
+.fgq nav.side .fgq-setup{margin-top:4px;color:#C9B8F0!important}
+.fgq nav.side .fgq-side-sw{margin:16px 12px 0;color:#E9C490;font-size:13px}
+.fgq nav.side .fgq-side-sw .fgq-track{border-color:#E9C490;background:#2C2152}
+.fgq nav.side .fgq-side-sw .fgq-track i{border-color:#E9C490}
+.fgq .fgq-bar .fgq-switch{min-height:44px;padding:0;background:none;border:0}
+.fgq .fgq-bar .fgq-track{border-color:#E9C490;background:#2C2152}
+.fgq .fgq-bar .fgq-track i{border-color:#E9C490}
+.fgq .fgq-switch[aria-checked=true] .fgq-track{background:#E9C490}
 .fgq .fgq-bar{display:none}
 .fgq .hub .card{border:2px solid #1D1338!important;border-radius:18px!important;box-shadow:0 4px 0 #E9C490!important}
 .fgq .hub .kpis .card:nth-child(3n+2){box-shadow:0 4px 0 #C9B8F0!important}
@@ -72,16 +79,17 @@ body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
 
     // menu: logo, friendlier group names, Setup at the bottom
     const logo = document.createElement('img'); logo.className = 'fgq-side-logo'; logo.alt = 'Bibbidi Bobbidi Bonni';
-    const old = root.querySelector('#topbar img'); logo.src = old ? old.src : '/hq-sticker.png';
+    logo.src = '/bbb-sticker.png';
     side.prepend(logo);
     side.querySelectorAll('.grpl').forEach((p) => { const t = p.textContent.trim(); if (LABELS[t]) p.textContent = LABELS[t]; });
     const setup = document.createElement('button'); setup.type = 'button'; setup.className = 'fgq-setup'; setup.textContent = 'Setup';
     setup.addEventListener('click', () => { const b = document.querySelector('header.topbar [data-go="setup"]'); if (b) b.click(); });
-    side.append(setup);
+    const sideSw = document.createElement('button'); sideSw.type = 'button'; sideSw.className = 'fgq-switch fgq-side-sw'; sideSw.setAttribute('role', 'switch'); sideSw.innerHTML = '<span class="lab"></span><span class="fgq-track"><i></i></span>';
+    side.append(sideSw, setup);
 
     // phone top bar + slide-out
     const bar = document.createElement('div'); bar.className = 'fgq-bar';
-    bar.innerHTML = '<button type="button" class="menu" aria-expanded="false" aria-controls="fgq-side"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1338" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><button type="button" class="setup">Setup</button>';
+    bar.innerHTML = '<button type="button" class="menu" aria-expanded="false" aria-controls="fgq-side"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1338" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><span style="display:flex;gap:8px;align-items:center"><button type="button" class="fgq-switch fgq-bar-sw" role="switch" aria-label="Show money figures"><span class="fgq-track"><i></i></span></button><button type="button" class="setup">Setup</button></span>';
     hub.prepend(bar);
     side.id = side.id || 'fgq-side';
     const back = document.createElement('div'); back.className = 'fgq-backdrop'; document.body.append(back);
@@ -109,11 +117,13 @@ body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
       const copy = () => { if (!banner) return; const h = banner.querySelector('h1'); const l = banner.querySelector('.lede'); hero.querySelector('h1').textContent = h ? h.textContent : 'Hello, Bonni'; hero.querySelector('p').textContent = l ? l.textContent : ''; };
       copy(); if (banner) new MutationObserver(copy).observe(banner, { childList: true, subtree: true, characterData: true });
       hero.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => { const t = side.querySelector(`[data-tab="${b.dataset.to}"]`); if (t) { t.click(); scrollTo(0, 0); } }));
-      const sw = hero.querySelector('.fgq-switch');
-      const paint = () => { sw.setAttribute('aria-checked', String(shown)); sw.querySelector('.lab').textContent = shown ? 'Hide figures' : 'Slide to show figures'; document.body.classList.toggle('fgq-hide-money', !shown); };
-      sw.addEventListener('click', () => { shown = !shown; sessionStorage.setItem('fgq-money', shown ? 'shown' : 'hidden'); paint(); });
-      paint();
     }
+    const paint = () => {
+      document.body.classList.toggle('fgq-hide-money', !shown);
+      document.querySelectorAll('.fgq-switch').forEach((sw) => { sw.setAttribute('aria-checked', String(shown)); const l = sw.querySelector('.lab'); if (l) l.textContent = shown ? 'Hide figures' : 'Slide to show figures'; });
+    };
+    document.querySelectorAll('.fgq-switch').forEach((sw) => sw.addEventListener('click', (e) => { e.stopPropagation(); shown = !shown; sessionStorage.setItem('fgq-money', shown ? 'shown' : 'hidden'); paint(); }));
+    paint();
     tagMoney(root);
     let t = null; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => tagMoney(root), 250); }).observe(root, { childList: true, subtree: true, characterData: true });
   }
