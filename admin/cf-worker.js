@@ -2,7 +2,7 @@
 // unchanged: '@netlify/blobs' is swapped for cf/blobs.js (Cloudflare KV), and process.env holds the
 // Cloudflare secrets GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and WINDSOR_API_KEY (never in code).
 // Who can get in is decided by Cloudflare Access (Google sign-in) on admin.bibbidibobbidibonni.co.uk;
-// as a second check, data routes also need Access's signed-in email to be ALLOWED_EMAIL.
+// as a second check, data routes also need Access's signed-in email to be in ALLOWED_EMAIL (comma list).
 import accpw, { config as accpwC } from './netlify/functions/accpw.mjs';
 import blob, { config as blobC } from './netlify/functions/blob.mjs';
 import google, { config as googleC } from './netlify/functions/google.mjs';
@@ -28,9 +28,9 @@ export default {
     }
     const fn = match(url.pathname);
     if (!fn) return env.ASSETS.fetch(request);
-    const allowed = String(env.ALLOWED_EMAIL || '').toLowerCase();
+    const allowed = String(env.ALLOWED_EMAIL || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
     const who = String(request.headers.get('cf-access-authenticated-user-email') || '').toLowerCase();
-    if (!env.LOCAL_TEST && (!allowed || who !== allowed)) return new Response(JSON.stringify({ error: 'Not signed in' }), { status: 403, headers: { 'content-type': 'application/json' } });
+    if (!env.LOCAL_TEST && (!who || !allowed.includes(who))) return new Response(JSON.stringify({ error: 'Not signed in' }), { status: 403, headers: { 'content-type': 'application/json' } });
     try { return await fn(request, { env, ctx }); }
     catch (e) { return new Response(JSON.stringify({ error: e.message || 'Something went wrong' }), { status: 500, headers: { 'content-type': 'application/json' } }); }
   },
