@@ -94,7 +94,7 @@ body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
     // Home header: HQ sticker, greeting, tiles, money switch
-    const first = root.querySelector('[data-pane="home"]');
+    const first = root.querySelector('#today') || root.querySelector('[data-pane="home"]');
     if (first) {
       const banner = root.querySelector('.hub .banner');
       const hero = document.createElement('div'); hero.className = 'fgq-hero'; hero.dataset.pane = 'home';
