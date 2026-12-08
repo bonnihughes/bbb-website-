@@ -186,6 +186,8 @@
     }
     root.querySelectorAll('#lock, #lk-lock').forEach((el) => el.remove());
     accLock();
+    // Fairy Godmother HQ look (shell.js)
+    try { if (window.FGQ) window.FGQ.start(root); } catch (e) { console.warn('[admin] look', e); }
     // content calendar: open this site's own /calendar/ page, and show it in the side menu even before the next re-import
     root.querySelectorAll('a[href^="https://bonnicalendar.netlify.app"]').forEach((a) => { a.href = '/calendar/' + (a.hash || ''); a.removeAttribute('target'); });
     if (!root.querySelector('.side .cal-link')) {
