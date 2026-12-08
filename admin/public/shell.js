@@ -26,7 +26,7 @@ body.fgq > header.topbar,.fgq .hub #topbar,.fgq .hub .banner{display:none!import
 .fgq .hub .kpis .card:nth-child(3n+3){box-shadow:0 4px 0 #FFD3EA!important}
 .fgq-hero{order:-1!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:4px 0 18px;font-family:Poppins,sans-serif;color:#1D1338}
 .fgq-hero img{width:300px;max-width:70%;display:block;margin-bottom:6px}
-.fgq-hero h1{margin:0;font:700 38px/1.1 'Playfair Display SC',Georgia,serif;color:#1D1338}
+.fgq-hero h1{margin:0;font:700 38px/1.1 'Playfair Display',Georgia,serif;color:#1D1338}
 .fgq-hero p{margin:0;font-size:15px;color:#5E5680;max-width:44rem}
 .fgq-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;margin-top:16px}
 .fgq-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:20px 12px;border-radius:22px;background:#1D1338;color:#fff;border:2px solid #E9C490;box-shadow:0 5px 0 #B8945A;font:700 18px Poppins,sans-serif;cursor:pointer;text-decoration:none;min-height:76px;box-sizing:border-box}
@@ -55,6 +55,8 @@ body.fgq > header.topbar,.fgq .hub #topbar,.fgq .hub .banner{display:none!import
 .fgq .hub .links{gap:16px!important}
 .fgq #promo-card .links > a{padding:22px 20px!important;margin:8px 0 18px!important}
 .fgq #promo-card .links > a b{font-size:22px!important}
+.fgq .hub .serif,.fgq .hub h1,.fgq .hub h2,.fgq .hub h3,.fgq-hero h1{font-family:'Playfair Display',Georgia,serif!important}
+.fgq .hub .sec-h{font-weight:700!important}
 body.fgq-hide-money .fgq-money{filter:blur(9px);user-select:none}
 .fgq-backdrop{display:none}
 @media (max-width:899px){
