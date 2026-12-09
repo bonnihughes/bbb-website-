@@ -34,6 +34,28 @@
   ::selection { background: #e9c490; color: #1d1338; }
 </style>
 
+<style id="bbb-enquiry-brand">
+  /* Enquiry form in the website's card style: navy outline, gold shadow, rounded fields */
+  main section:has(form) { background: #f4fafc !important; }
+  main form fieldset { background: #fff !important; border: 2px solid #1d1338 !important; border-radius: 18px !important; box-shadow: 0 5px 0 #e9c490; padding: 26px clamp(18px, 3vw, 32px) 30px !important; margin: 0 0 30px !important; }
+  main form legend { float: left; width: 100% !important; padding: 0 0 14px !important; margin: 0 0 6px; border-bottom: 1px solid rgba(233, 196, 144, .9) !important; }
+  main form legend::before { content: "\2726"; color: #c99a45; font-style: normal; font-size: .62em; margin-right: 10px; vertical-align: .22em; }
+  main form legend + * { clear: both; }
+  main form input:not([type=checkbox]):not([type=radio]):not([type=hidden]), main form select, main form textarea {
+    border: 1.5px solid #d6cfe9 !important; border-radius: 12px !important; background-color: #fbfaff !important; padding: 12px 14px !important; transition: border-color .15s, box-shadow .15s; }
+  main form select { appearance: none; -webkit-appearance: none; padding-right: 40px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1338' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important; background-position: right 16px center !important; }
+  main form input:not([type=checkbox]):not([type=radio]):focus, main form select:focus, main form textarea:focus { outline: none; border-color: #1d1338 !important; box-shadow: 0 0 0 3px rgba(233, 196, 144, .6); background-color: #fff !important; }
+  main form label:has(> input[type=checkbox]) { border-radius: 12px; }
+  main form input[type=checkbox] { accent-color: #1d1338; }
+  main form [role=tablist] { background: #fff; box-shadow: 0 4px 0 #e9c490; border-width: 2px !important; }
+  main form button[type=submit] { box-shadow: 0 5px 0 #e9c490; padding: 18px 38px !important; }
+  main form button[type=submit]:hover { box-shadow: 0 5px 0 #1d1338; }
+  main form > div:last-child, main form div:has(> button[type=submit]) { border-top: 0 !important; }
+  main aside > div { background: #fff; border: 2px solid #1d1338 !important; border-radius: 18px; box-shadow: 0 5px 0 #e9c490; padding: 22px 24px !important; margin-bottom: 22px; }
+  @media (max-width: 600px) { main form fieldset { border-radius: 14px !important; padding: 20px 16px 24px !important; } }
+</style>
 <style>x-dc{display:none}</style>
 <script src="/support.js"></script>
 <link rel="stylesheet" href="/mobile.css"><script src="/mobile.js" defer></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap"><link rel="stylesheet" href="/magic.css?v=20261209"><script src="/magic.js?v=20261209" defer></script><link rel="stylesheet" href="/adhd.css"><script src="/adhd.js" defer></script></head>
