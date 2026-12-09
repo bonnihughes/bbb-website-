@@ -101,6 +101,7 @@
           <div role="tablist" aria-label="Type of enquiry" style="display: flex; flexWrap: wrap; marginBottom: 36px; border: 1px solid #1d1338; alignSelf: flex-start; borderRadius: 999px; overflow: hidden">
             <button type="button" role="tab" aria-selected="{{ isPlan }}" onClick="{{ setPlan }}" style="background: {{ planBg }}; color: {{ planFg }}; border: 0; padding: 14px 22px; fontSize: 15px; cursor: pointer; borderRadius: 999px" style-hover="background: #e9c490; color: #1d1338">Plan a new holiday</button>
             <button type="button" role="tab" aria-selected="{{ isQuote }}" onClick="{{ setQuote }}" style="background: {{ quoteBg }}; color: {{ quoteFg }}; border: 0; borderLeft: 1px solid #1d1338; padding: 14px 22px; fontSize: 15px; cursor: pointer; borderRadius: 999px" style-hover="background: #e9c490; color: #1d1338">I already have a quote</button>
+            <button type="button" role="tab" aria-selected="{{ isContact }}" onClick="{{ setContact }}" style="background: {{ contactBg }}; color: {{ contactFg }}; border: 0; borderLeft: 1px solid #1d1338; padding: 14px 22px; fontSize: 15px; cursor: pointer; borderRadius: 999px" style-hover="background: #e9c490; color: #1d1338">Just a question</button>
           </div>
           <input type="hidden" name="enquiry_type" value="{{ enquiryType }}" />
 
@@ -384,6 +385,21 @@
 
             </sc-if>
 
+            <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+              <fieldset style="border: 0; margin: 0; padding: 0 0 40px; display: flex; flexDirection: column; gap: 22px">
+                <legend style="padding: 0 0 18px; width: 100%; borderBottom: 1px solid #1d1338; fontFamily: Newsreader, Georgia, serif; fontStyle: italic; fontSize: clamp(24px, 2.6vw, 32px); color: #1d1338">ask me anything</legend>
+                <p style="fontSize: 16.5px; lineHeight: 1.8; maxWidth: 62ch; textWrap: pretty">Not ready for a quote yet? No problem. Ask me anything about Disney, cruising or holidays in general, and I'll get back to you personally.</p>
+                <label style="display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338; maxWidth: 420px">What's it about?
+                  <select name="contact_topic" style="fontSize: 16px; padding: 12px 14px; border: 1px solid #cfc7b9; background: #fff; color: #1d1338; borderRadius: 0">
+                    <option>A general question</option><option>A booking I already have with you</option><option>Working together or press</option><option>Something else</option>
+                  </select>
+                </label>
+                <label style="display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338">Your message *
+                  <textarea name="message" rows="6" required="true" style="fontSize: 16px; padding: 12px 14px; border: 1px solid #cfc7b9; background: #fff; color: #1d1338; resize: vertical"></textarea>
+                </label>
+              </fieldset>
+            </sc-if>
+
             <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
               <fieldset style="border: 0; margin: 0; padding: 0 0 40px; display: flex; flexDirection: column; gap: 22px">
                 <legend style="padding: 0 0 18px; width: 100%; borderBottom: 1px solid #1d1338; fontFamily: Newsreader, Georgia, serif; fontStyle: italic; fontSize: clamp(24px, 2.6vw, 32px); color: #1d1338">already have a quote?</legend>
@@ -424,8 +440,8 @@
                 <label style="flex: 1 1 220px; display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338">Email *
                   <input type="email" name="email" required="true" autoComplete="email" style="fontSize: 16px; padding: 12px 14px; border: 1px solid #cfc7b9; background: #fff; color: #1d1338" />
                 </label>
-                <label style="flex: 1 1 220px; display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338">Contact number *
-                  <input type="tel" name="phone" required="true" autoComplete="tel" style="fontSize: 16px; padding: 12px 14px; border: 1px solid #cfc7b9; background: #fff; color: #1d1338" />
+                <label style="flex: 1 1 220px; display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338">{{ phoneLabel }}
+                  <input type="tel" name="phone" required="{{ phoneReq }}" autoComplete="tel" style="fontSize: 16px; padding: 12px 14px; border: 1px solid #cfc7b9; background: #fff; color: #1d1338" />
                 </label>
               </div>
               <label style="display: flex; flexDirection: column; gap: 8px; fontSize: 14px; color: #1d1338; maxWidth: 420px">How did you hear about me?
@@ -480,6 +496,7 @@ class Component extends DCLogic {
       var q = new URLSearchParams(location.search).get("quiz");
       var m = { dlp: [["Disney"], ["Disney: Disneyland Paris"]], wdw: [["Disney"], ["Disney: Walt Disney World, Orlando"]], uni: [["Universal"], ["Universal: Universal Orlando"]], dcl: [["Disney Cruise"], []] };
       if (m[q]) { st.cats = m[q][0]; st.subs = m[q][1]; }
+      if (new URLSearchParams(location.search).get("type") === "contact") st.mode = "contact";
     } catch (e) {}
     return st;
   })();
@@ -560,8 +577,17 @@ class Component extends DCLogic {
       hasDest: s.cats.length > 0,
       isPlan: s.mode === "plan",
       isQuote: s.mode === "quote",
-      showRest: s.mode === "quote" || s.cats.length > 0,
-      enquiryType: s.mode === "quote" ? "Quote check" : "New holiday",
+      isContact: s.mode === "contact",
+      showRest: s.mode !== "plan" || s.cats.length > 0,
+      enquiryType: s.mode === "quote" ? "Quote check" : (s.mode === "contact" ? "General question" : "New holiday"),
+      phoneLabel: s.mode === "contact" ? "Contact number" : "Contact number *",
+      phoneReq: s.mode !== "contact",
+      contactBg: s.mode === "contact" ? "#1d1338" : "#fff",
+      contactFg: s.mode === "contact" ? "#fff" : "#1d1338",
+      setContact: () => {
+        this.setState({ mode: "contact", sent: false });
+        if (this.top) window.scrollTo({ top: this.top.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+      },
       planBg: s.mode === "plan" ? "#1d1338" : "#fff",
       planFg: s.mode === "plan" ? "#fff" : "#1d1338",
       quoteBg: s.mode === "quote" ? "#1d1338" : "#fff",
@@ -610,7 +636,7 @@ class Component extends DCLogic {
       topRef: (el) => { this.top = el; },
       sending: s.sending,
       error: s.error,
-      submitLabel: s.sending ? "Sending…" : "Send my enquiry",
+      submitLabel: s.sending ? "Sending…" : (s.mode === "contact" ? "Send my message" : "Send my enquiry"),
       onSubmit: (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
