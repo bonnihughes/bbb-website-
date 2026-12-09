@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:20:00Z",
+ "updated": "2026-12-09T19:24:43Z",
  "plan_url": "https://claude.ai/artifact/6WTSANvb5ttrsmkjLgMXbA",
  "posts": [
   {
@@ -93,6 +93,70 @@
   {
    "date": "2027-01-08",
    "title": "The New EU Border Checks at St Pancras: What Families Need to Know for Disneyland Paris",
+   "type": "Guide",
+   "destination": "Disneyland Paris",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-11",
+   "title": "Disney Wish from Southampton, Summer 2027: Every Sailing Explained",
+   "type": "Guide",
+   "destination": "Disney Cruise Line",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-13",
+   "title": "Disney Cruise Line for UK Families: Which Ship and Itinerary Suits You?",
+   "type": "Guide",
+   "destination": "Disney Cruise Line",
+   "status": "Drafted",
+   "live": null
+  },
+  {
+   "date": "2027-01-15",
+   "title": "How Many Days Do You Need at Disneyland Paris?",
+   "type": "Guide",
+   "destination": "Disneyland Paris",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-18",
+   "title": "Disneyland Paris Premier Access: Is It Worth It for Your Family?",
+   "type": "Guide",
+   "destination": "Disneyland Paris",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-20",
+   "title": "Lightning Lane at Walt Disney World Explained for UK Families",
+   "type": "Guide",
+   "destination": "Walt Disney World",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-22",
+   "title": "What's New at Walt Disney World in 2027",
+   "type": "Blog",
+   "destination": "Walt Disney World",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-25",
+   "title": "Disneyland Paris on a Budget: 15 Ways to Save Without Missing the Magic",
+   "type": "Guide",
+   "destination": "Disneyland Paris",
+   "status": "To write",
+   "live": null
+  },
+  {
+   "date": "2027-01-27",
+   "title": "How Much Spending Money Do You Need for Disneyland Paris?",
    "type": "Guide",
    "destination": "Disneyland Paris",
    "status": "To write",
