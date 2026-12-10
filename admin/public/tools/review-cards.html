@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<script src="/tools/shim.js" data-prefix="rc-"></script>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBB Review Card Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400;1,500;1,600&family=Playfair+Display+SC:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1D1338; --purple:#46349A; --gold:#E9C490; --pink:#FFD3EA;
+    --soft:#4A4266; --pale:#F4FAFC; --lilac:#E3DFF2; --line:#E6E3EF; --line2:#D6D1E4; --muted:#BDB3D6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--navy);background:var(--pale);}
+  header.top{background:var(--navy);color:var(--pale);padding:22px 24px 20px;text-align:center}
+  header.top h1{font-family:"Playfair Display SC",serif;font-weight:700;font-size:28px;margin:0;letter-spacing:.5px}
+  header.top h1 span{border-bottom:3px solid var(--gold);padding-bottom:2px}
+  header.top p{margin:10px 0 0;color:var(--muted);font-size:14px}
+  main{max-width:1100px;margin:0 auto;padding:24px 18px 60px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+  @media (max-width:860px){main{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  .hint{font-size:12.5px;color:var(--soft);margin:5px 0 0}
+  .field{margin-bottom:18px}
+  textarea,input[type=text],select{width:100%;font:inherit;font-size:15px;color:var(--navy);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;background:#fff}
+  textarea{min-height:170px;resize:vertical;line-height:1.5}
+  textarea:focus,input:focus,select:focus{outline:2px solid var(--purple);outline-offset:1px;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.row2{grid-template-columns:1fr}}
+  .stars{display:flex;gap:6px}
+  .stars button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:#fff;cursor:pointer;padding:0;display:grid;place-items:center}
+  .stars button svg{width:26px;height:26px}
+  .stars button.on{background:var(--navy);border-color:var(--navy)}
+  .photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:600;font-size:15px;border-radius:999px;padding:12px 20px;border:0;cursor:pointer}
+  .btn.primary{background:var(--navy);color:var(--pale)}
+  .btn.primary:hover{background:var(--purple)}
+  .btn.primary:disabled{background:var(--line2);color:#fff;cursor:not-allowed}
+  .btn.ghost{background:var(--lilac);color:var(--navy)}
+  .btn.ghost:hover{background:var(--pink)}
+  .btn.small{font-size:13px;padding:8px 14px}
+  .real{background:var(--pink);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+  .real input{width:20px;height:20px;margin-top:2px;accent-color:var(--purple);flex:0 0 auto}
+  .real span{font-size:14px;line-height:1.45}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .status{font-size:13.5px;color:var(--soft);margin-top:12px;min-height:20px}
+  .preview{position:sticky;top:16px;text-align:center}
+  .preview canvas{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;box-shadow:0 12px 40px rgba(29,19,56,.25);background:var(--navy)}
+  .preview .cap{font-size:12.5px;color:var(--soft);margin-top:10px}
+  .linkbox{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-size:13.5px}
+  .linkbox code{display:block;background:var(--pale);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px;word-break:break-all;font-family:Poppins,sans-serif}
+  .fallback{display:none;margin-top:16px;background:#fff;border:1px dashed var(--line2);border-radius:14px;padding:14px;font-size:13.5px}
+  .fallback img{width:100%;max-width:280px;border-radius:12px;margin-top:10px}
+  .styles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .styles button{font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .styles button .sw{display:block;width:100%;height:46px;border-radius:9px;border:1px solid var(--line2)}
+  .styles button.on{border-color:var(--purple);background:var(--lilac)}
+  .count{float:right;font-weight:400;color:var(--soft);font-size:12.5px}
+  .stars{flex-wrap:wrap}
+  .stars button.rec{width:auto;padding:0 12px;font:inherit;font-size:13px;font-weight:600;color:var(--navy)}
+  .stars button.rec.on{color:var(--gold)}
+  .colours{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media (max-width:520px){.colours{grid-template-columns:repeat(3,1fr)}}
+  .colours label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--soft);text-align:center}
+  .colours label.off{opacity:.4}
+  .colours input[type=color]{width:100%;height:44px;border:1px solid var(--line2);border-radius:12px;padding:3px;background:#fff;cursor:pointer}
+  .editing{font-size:13px;color:var(--purple);font-weight:500;margin:0 0 14px}
+  .lib{max-width:1100px;margin:0 auto;padding:0 18px 70px}
+  .lib .panel h2{font-family:"Playfair Display SC",serif;font-size:24px;margin:0}
+  .libctl{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+  .libctl select{width:auto;min-width:160px}
+  .libctl input{flex:1 1 220px;width:auto}
+  .libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-top:14px}
+  .libcard{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:16px;border:2px solid transparent}
+  .libcard.on{border-color:var(--purple);background:var(--lilac)}
+  .libcard canvas{width:100%;max-width:200px;aspect-ratio:9/16;border-radius:12px;box-shadow:0 6px 20px rgba(29,19,56,.2);background:var(--navy)}
+  .libcard figcaption{text-align:center;font-size:13px;color:var(--soft)}
+  .libcard figcaption b{display:block;color:var(--navy);font-size:14px}
+  .libcard img{width:100%;max-width:200px;border-radius:12px}
+  .libacts{display:flex;gap:6px}
+  /* Quote Studio style choices */
+  .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  @media (max-width:520px){.opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .opt{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:var(--pale);border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;font:600 13px/1.25 Poppins,sans-serif;color:var(--navy);cursor:pointer;min-height:44px}
+  .opt[aria-pressed=true]{border-color:var(--purple);background:var(--lilac)}
+  .opt small{font-weight:400;font-size:11.5px;color:var(--soft)}
+  .dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(29,19,56,.12)}
+  .cols{display:flex;flex-wrap:wrap;gap:8px}
+  .col{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px;font:600 12px Poppins,sans-serif;color:var(--navy);cursor:pointer;min-width:56px;border-radius:12px}
+  .col span{width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid var(--line);display:block}
+  .col[aria-pressed=true]{background:var(--lilac)}
+  .col[aria-pressed=true] span{outline:3px solid var(--purple);outline-offset:2px}
+  .viewer{position:fixed;inset:0;background:rgba(18,11,36,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:20}
+  .viewer.show{display:flex}
+  .viewer img{max-width:min(92vw,420px);max-height:78vh;border-radius:12px}
+  .viewer p{color:#F4FAFC;margin:0;text-align:center}
+</style>
+</head>
+<body>
+<div class="bbb-bar"><img class="bbb-logo" src="data:image/webp;base64,UklGRkAjAABXRUJQVlA4IDQjAAAQnwCdASpYAtUAPj0ejESiIaESiaTIIAPEs7dwu1iBsK7Gz4/y/Of5H70PpGUfqp60/6HnNcr/7n7e/mx/oPVJ/YfUE/qv9z8779o/c7+5/qF/pX+G/bj3VP8z/2/9P7rv7P6gH85/2/pceyT+5PsV/tH///Xi/bz4Xf7J/1/3Y9sX/7azL5v/0fpS8Xv1v5ZehvlZ9Ze0X9y9uXHn2N6kfy/7/fqfzW+KX8n/vfDP4+f2nqKfmH9N/z/5P/l97r+3CuB6BHtD9d/4/+H/In1P/8T0u+03sB/zH+4f7/198M2gV/Sf8z6tn+Z/8P9h6fvq3/1e4d/OP73/2uBuIIzMzMzMzMzMzMzMzMzMzMzMzMzMy/94EcV/rMzKqqqqqqqqqqqqqqqqqqqqqWXHVv+sWcETfTH0TArgwYYxfkREREREREREREREREREQu5OW76ZxcTaukyhI2OXCQs4+ipW+IiK5iM1sO7UFPZ8mU+HVcaycSQepUMjLMMjVVVVVVVVVVVVTv1zSYA6vXG0wzi/bAlOGGs6VNCiKlQDW0J3fNh8COWS0rAtrKE5DHFeHB9bUY7UiC1VAhaiwtgiNyB9wGPOd9cbUkVEnNVVVVVVVVVVVVVU9HHLLINQkcZqlaUjHeFVERLyluBS2yY0lJVXqrV4bodc8GQ7Ckp95u70T+kV47UMcTYw8q6dyQQBqIonU9VrC2FD+zftGZmZmZmZmZmZlwvPjzzZ6gQn8Qh2WBxB2YLB3oVCKZCWIE4z7CNbdoJoFJax43CyMOx33CxBzkH03SkbmjrDfpIsW1UAmIZmZmZmZmZmZmZcWKYOao7SKQ7S2ouSdNIoQt5f10GmteGOmHB7WTPgOsfSBQQLL8/cJumsXrCGEArnf5WDD8QG0Y1bnK/IzhgI+c/CiVPr54kp/dQYhHTeLKDW5gEmnUehnCMg1mdqCYHkJOT7KPvVCJNY86HcQeSCVmcL7GutWcg08hl7GeH9sl9aY2aMW5rRP5KGS+ByZ2Geca7p53sleEymcLKhiWTHiHyi1u5Os+D3vDtt0sEZktQJEjQ6He02pEOv57zSmCH8dQzk7jUdd0KSLzTeu6FIKaPUdQ9icwVRaG+g9e9zCfi8lWOq6mc4vxeHGut05erDr5bvyC69/zTtwB/I3VBaaCBv57t82bhnajHjLlz3SDazkFQXrAAEhmFW+uxQ9SLxPm8mwENjz3IP/jX3mNdw62pc1M7tNIwdDgt/7WLYRQDr63ags9/OBMNgmy8dp2+51FOg/rwXTG1wRSs8OotohxK1gNuwNbNjZzYPEy4mGuAx/rSsxaJRrPsaB0vxbuDErue3DA7H4SSqa44GQ1CLZ4goc7eskCn9DvSFzrNWYkXaSyfRCErIoA952ofSgTrIfeRcdrFMjIkCuyRoBk5ZD9XI9HlrVDNh5M2jA9tZVvdU4EclHyHwFyhmnuCN8s3DSDFQrcvaxfsCYGKeSMr0XsIkqSX7MzORgtbMYJ1dJ9pDLBzkx7IdGrUnQnqqvXasVWJ7SjGeDL7/gTlXfCXIFyQNVOaF1VTrycU26eJWnJZpzkU7r472HgN9Rnn3Bz+2V5MbzJqxD9bYUvPJTD8phWAoW4dTHxYQbuoCZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmJAAA/v/vAgAAAg5K1kCWi5ZHLdjqxzfp2lTh9KAOjv6nd1wfizYUedQQ/ZSGqdwl4UcJxsv4B2n224yZlrH+EAAAWhNgZJEfJattYXZPNaL7G0QxkmpcFz2fr/QCCGuYlF1LGPGrUdVPX5zhYeQgCZutJGnWExUesisQgWRh9hnKPFbJrWhvn+LrAKA22ku8tmodxfxIx26GF9oqCAuqu7jRt2xwAZFv58fIVPPGyQJEZHxzEJotNBfTw9pEhd2Nh7EwABbMJztLUPpmewe6O0GKW9H9btQ/Bsv5ut18idD/F3v8nBd/RxmytNXW7/pQv5hz6oVqrzexhRqsPh6q78PKFGjVKybqV+3eJXS6yyuftuL1UQqg5d2oH7tXhC/5tuB5gc+ggIf1o/U83bJZTMh3PWozA/RS5Nqoej8gRwvzimq0CX4s0ZdfpRsWo8XjgkLHpomBf9iic/wmjpUA+BheLcyik0eb2bhTe6lwVH9BH5W4oSIF1tZT7mciETFvdxhlo9LHE1Od3QeFHC4ANv/gpzlRl8fvvDdKzw8MCuCr7DnlbVrTvBFJIqcTsmYb41VtEZFsKdSva/0Y2sUMYZTKWtrrFRUHS93+4DXuMimT+bIyMNNfOioCh3QB/wGiXEM7O7fmHuLR7nfA3Gy8tAKBy0msbz2E4JQABHH/b8Tty7OiRLQvAdcYn5M5ezT6ttc01eMwGgF2B1kYmhEFgw6E/jEdLI6s0pt5vPzSqlnb2MjUcJAhgFjweh4TvvKCowplWdc93+C0pM/pKVjdZQ1g5m3t5+qFgf6chPRcqwqVdbkl0scNnW0dvBdqJxvtgRn5uYGjK6PkfVNV9Ilf/aCXB3V2sgyYDE7elWUyoHZgsNuiR+1CqR1/vMmrd6SPKB5g1Mp8IenlP2TEFfVc2SUxYFaqaFSkHFzD3p6c/5WOVdaQ7fWZDIQ6bezxJGiFFzW7IbuQsnZ0UV0zD+jhLwSp1Wo03VeFYsp5nHoeQA56sdK5NoPNhCC35zWequPkZ4O/yPQgiCztXk1iS/zl2VDtp/bjkbajueZZsoSaGT56ypbi/NpIQDlSJkHyYe2D/WXmvNLCloZIA+cj3O1lAap53Ea4d3uff07aO5EoZnqRbRT1J711MZe4w5Unvst2xhxUfaMJJOBtkwCrIHmzaMGLS3cw2i4hDRq1bINs5iiTM3e/gME09q+Ru1iDYm/r5MqqvORJlYYYexpP7jPoqcMOpg4/9E+IFT2tMtcHrWj29HR8snRV982g/N1F9YJKaaYiHAcYxgkLWBcyzbONG+NvY8W7BOaQOIiqYEUYh2qzgIZsNsSSv2LgPVk4oHyXzK0K5f3jpmjeNCR3T/IVRQJCr9/sbH0hG88ml/0dVmGP08hWpIrwY4COMABok2YL/RU2VYOOW8seAo9/k6SBTH/5+t66gbMv+8cZgpgQo2PslX9FiL35pFiheCSmJAumX0lmT8KB4QchJwLkzPSXynZN3G5bhd1YSIM/RXtQoeL7pNv1574YSgODYE05vMkUKPk6mIL+KCLTWUI78jaA0hm824wDBy5WTHqmZhwFIc1YmZrCv/7iUhHMulgS86pUILUHJ7pHJFuI2KYLAZB60bib2Tx8TvJWfr+vShO1MEp4bAkYUHxv1nxphQTiO1B0I4AaWarten9ICFHyHP54+1EIs77GIpLGYKVVq71wCs+f3qLXKua8voyM3xcGwj5IDm0fA8BeCgpxpnRRVXJtQDnErLO94WSBSHNDNXZ5x5f0hFCsuoi9tQSvUgLPvVufpkP6nIo9PQMRcdvkOkRWzhjU59lVzYnw6eSS11xvEx/Ed/FpJPI5MQkN1Ku90NlWzEXrHvy8DRKZVAAoi1m2VITUAWmVsE7wqRaCIipUCpsQmJD80SIdLNqDTXH4RF29S4v656vZ+3cVF8Ty0OMxSpiMBgHSJDC76wZ+NQ/mB3lc2sYaA8VEnl28UHWoZ050MA6Kfq9kRvIw46du2VQpOlTU9+sNVNaSxY3qhaQWj/Aff02VHcS2tWNgOsRwx8waJ5sKcZIRgl48CAEDSaJB5CAs35AIoENps9TpCJ30CumjoJoUaQjMyqSmzBvxMeeEcdcPig785/wI/fmgyS1xnVMm+BUMPLwiwwUpxi9ljqctXZjD1lclgZJUgldGKU+m91h9zMdr/x+xKz2uXtq9EMCm1WcQe8rpVaQUEHbbM6rxLqF7IQsLaNshqO1QBO49ZdkaCRT25DZuKKvuJVVXc3gIEWP8dDRWnMk7aCqHukLXq/yyFe7xsM6xRJGTYUZwzB/kgC88A8WOlr12X2EiMMyzjPs24h8LGGteXYXZuq7ctNBsTAyJ1+kmEaBUEgo//qsNtYOV4GLbj0PgeVaYYw74fVF6ZpNZ32bZ0K9xJDc5gaW1xxSWIiglz4HAptmmgiSvsP9wUWKtyDu4+XRU6E2qONWqP1osDHuhYGA6zAiug//wnltnMZ6qPmg8IPRo6M9+6TcQXhkTL4g1xzXAcMuXs+x9ensZxlupxXl1vlr+wQx7VJVtttT+OJiCE5aTqxMaUmXfX6E57llILK8v6XBVAePjcF8SMzrz1E7oSpw02LlvhVxUTSp+YnewfAAE9Z9cCgiMNnrMtRfnfasdDV+W4LrJ+VD4nnY+wAoguq+RW4d8b8luLfx4Xo7kcbiczUF2iCZ5cD1YpszmOyUNUsKmOyvuGbuB64sutXoLowc33iHuUyzUpzh9xkAZZskec1IaIKiYGdjUJG6qQ83cChRm9nU/l/3N5b9rinH0cJNtc/+h1H5Hv3f3yECMEYrt+kZotibLQHE5LdCUnPmBpeHD8Y7Xeahrm0H3nmyv/xh8p4OJHaTwohvMyb3Dllpoo+Wh1Tz8HB23AMok3Gaa3vR9eoPye1CQGanElTNCyAqYFvC/RJtslA9Ty3ve0/Vk7/bKDdiCFo8VcknjRGAO+PbL+tioICTKnVjvHBO3+WEBtViVqjTPJIgcfsDT2NEneDkjpNlAaDCHXgO3bQnYfk+nyDt3s2hFmFySM128R0NcDGp2n6AIZYOilekbJTb1sqjmoGaaqbDn3qQtx52UchmJ1FToHb/n5q0pW+YeqWqwmQYJj/Y2cEUKfZ/Z81NxZzH0IzcRpbllE45C0AYaQlPJgnlXQqIrTd6HSBWbpXIKN8z7s2IrQPSMzZeDJ6YM9NqF/NiZ27K05X5JP4EnND/1y7kCMR4Xv9kiDLqzoOPcsIxwMf5Ei7I5q+JeeXVXysM5pKHuya8XQLr7Wu7ZhOXmUIlK9JYEh4UQ9YvASrTFST5AmHGIwgMTq6SilRo59h+jQlvVGA2WdESyj+fVK0c5ToJhdNoYjX7Q8IZq9mx2mkHO5CLreU/FVkbJ3N6v7A5U4CMuIf0EP3Ux/MQaZam5x6p2vRjRdWwvmdxiPz5svnsBjME67uBbrzAOprVSuPvGyFQRx5tZV/7sPgBiOcwPqx39lLRLodBTEiwsNOjCaJt8SE6vHrOeiEEZ9RlL0jDJIDIRa2yPGBzzf5pnL2gpG0NWfGECsfXN46HbCUmDF2O+g20zB1jjnOJHBfxhXWNaAruI3pTlZ7Y9Ess3ZMCTgDWb6RTYIO1MXb2ffO+8Hwh98+DBsc7pvCsMEvgn9370rN+sWQbNLC2URsmaYD64YCzM9jtWiRTiLACppITROzUQEvViFQgxozbX2QILMum7M3an5PngEoDA+RLhe7T1vRbD0eDCQv1yxpKqGxgctRHlLDaNlA5x0NJUAsIKGHGAl12+k5yGuSzbHEtCk7JjqGjV0FMuIdQkKubYClDDlUdmwXfgsPhcTPB9Bmsb1j0fX5jFY2zfHhdOBtXTDyZ3d0NR4VPAoQDd8qiS+RswjNEaZng4gEqhkEudchDALcnyMvwfhSkdMADrTiLozhynBVa29+zMn3wZjcysfFkKE5h7ERCWNeCvlGpeVjvToj4y0YrleA4F33I7nxswLbCcsLpILpEf0NT7qkyY2FSNMbCfWtF+IuaMYY3yZY1CIKPB6pTHL1Uj8qlolcJ3b5BAXmV6xA1u7CEuzN356Gc9TXnD/5bR/7QBqliP2ampAGhjslPi9EsQgfAmpdmmGyAcTDVayljWRfoQvDrhUxn8lE5/odhMFRMoNDsjZSG5/a788EF6nBGRzk/Oq0NnM50Zj0PjUJk9tR1SOp8HYfqSHb4JCK0E5NzYKsUapTyN182JBK800Pcb+nUblcX6NwsrWi0Sk+xlVX7QEA9MGpPd8xpO//yi8N/OASeMia6qe8pAUjWi/K2T7J3Y6pquypcJ93zB4pX4TjoZM3f50WnmFt3b+UMIsZlAYPLt1biRWjIfO/3viWUvYzXmxvv3TV/QVdh4AmD+bwgqORMPwDOZljNL65QrqyBc4DeLWgLi+spKCv0Qzy2S2GaHnErvDioyhRfgGOHr99iour9ekkzX+QjPaUdOgutDSuxmBPPo1VLfeHdRI6j98/E/6Faz7KmA1ia/JkPAPjvf3FjfZa3LAJyLl0xUiXWjcf2senRGarGt+5KtJ0ZCQDVV7EgxccGbaWsSZ3MpUHpWiOXPivfS9n83JnSQVJyY7gl8I0yoeuJl1mUZr6BHUxpiOqQ3YUk2nNvYdIZyPC+/oc//sxFUurCCeX11qHAw1DgsWP8nfpKutZeod37cF3v81ifwDWykXWZ0c+GfAbtHG0eTTNVRiJJLbDda0yh75uflLO2BeP4sQxeksx+1DvyKSxm61cNjCW7pj+VRh6Ym+HjlADBPFVMhfVFtAZ+QIkK6Ww2m9DatHVTDWX7mThW+VvsS1Dt3OaTqkqFAGMrPbRKs1NOUiww6uPxFYs1b0Dv/ZbcDxVwUqWFJ6tGu6wZM+lYOuHv2zVl1YmhZsvl0HqtxsN47jYX7l8V3afmHhUw5t7sFTjEMGCS0lsCxDoLZBcCkZBm3rsMXJPBTycBP8uc0ZH+sW5HP+SFL3p1ecqzkwT7nCCMVuZtpTGc6qjaVVg91fZ67p84dYjYKsTvYRJFTFBPrxRkCv2v5zBPtgKzTIsAjqGL4ebRczzrG0qYnQumdMiUAohH2EUlyJ/fNuByVdzblfFPwok+it6Ce/E7FooqWYZ9xoeoHHAUjiKrUiC5nt7mRqJJQIP6q6KeP6H44tp+mIrW01xZnzL+f3FQz5ssOQittP4KdvOPde7zht8i/Ib21DtddGFAxeLZ4j4Izl+cTKdEFYwFFomJnrzNsiN05EuDg2/3QdX4AgwGU14v8HclQwqEantMzO+DL/To9SitmseCYbl21xW9w5m+x0fLcMj7BxAACkDX6AR5LrRT2UTgl6mvx1I1vE1ANe+lWmizK1srSV/Da4kjRMMuJGwHVSRMnJTyGPg6PnxZ9WMUYlhOTBoDw3fElRcbh8ODf+GSOIzmIbBF/MIgJmMYKE1tl48rpGt8LDbOiZnHu12p0Ix8Oo+lP/TtXtx535KcVRvjO9CUuYlEKE4VRffbYuyD0lUasBeltJwBxmwN9cwaMRFUXv0zbYS8q0qZGW/YapbYU38j/9S48PFAjUeTrHhGj1rR/hq2ptajtCbxxFaCQ/Gi8lGDUsDBGYwnG/XwtiCv6vsc/y8EG9bU5AIbVfkhSLlzbSTTZ1XBsyNPlCwcIdI0DZKXEiAB5bvaMJmxy55HkYb/77USlsjo72qi4/8+ARtfZ5+jidpPCl18D7/Qvr3RfKlmz8H61Yx1JZwa4Q8XPRC6EavD0I429b2WuO4VUiFOvL9TheSV4KGktWYvaBNjfYvi/1JAQxjl9jLeJoatz5dCfjinJ4XkOHVhg5b+1uYomnjotFnC7Z256cS7HrTFd1tUx5n1zfigPHBHAAbAsA1Bwyzpgk4YmKp5pP0kPMZ5tvdLBcp1Shcz0OHoawou4FeDtG2ig7aJUxvMDgYuFREHbjw8WIaIot5b8oxnGfNXfh6LgORb+jPHMFH0FQ+PkjI9PvOUUMTCFixSivNX2cnELaUGWl9iw3MNtaMBlnlxlcSGuOA4FMXJPESKI4+UutfU5q8UIP4leuOPrBPxkxOoSr9wWJ87k9DQWl1aVmZYWlcoqPthP7sLoy7BvPPQ1SJ7PjiLj2NN0w3Kwgs9IV/h+Kx6lRFmyG1lQvll+CwKd5npXGI12D8wCWT7ghXwcyqUvHwxvzmiZlCox2Vx43BGl5IA20JPcyo5q2c48/AvQ4mKi0YcFl2chZSdmc3F3TM6SZQwmwr9CNP1caQ/m1XfET6Wd0Su0ngXAV1nvQY+aL3rp3ywhSH+pFLai/IKL96lhkze4oyIdnzgCnnLo/E2Mfe3gU33qkRJ7uvcG/InLRMoTKh/ejsOlGMmTtNWsDrehD5iZ34Hf45S5t2psouuAcdwaihFg//nRsgMKuLDBlb2nz29q7uev2iRWjwMPMZx7kB6bKtCcHgG+urJRM3esPBMEYfr9ximjlyIOUVCmQHzw18uLDuVFSA/moqOpXkDhQ5rGGbj9sQL5F+mEPseIrk7mFtOo92X5pMGWEst7kq/V1FrrQzta52e/0RpK7g8tgWUAI9e/kmcDNAJe8XPAjA6Xk15r+Yrp+RB2ovvuLafs4xktL2dUlIJJh0ln+GWR7A6y90D26+WBGS8P/m8tM92ev/YLc67ghcH5gGE6UKdgFjWJmROJ4mX6G4mUu3YZf22NEuNkZdUs6lAvFnecP5iMIOxy0E2ES/dAv0eTeLmdqW6h5EP8I/oT/O/WHaKmL/X5054z2cUvq+QJVxyJOcJp03m1cYmqKMYLZBwOV+99D+CHyDnh5+forheszMU7Aapxt9ty8JrWR0VsDVu/jNqa105xZDIXPoycvmPnZ1T2zEOXpeZjPVfwO/Txi1TYu0TGQtkaB5gaGGZs03Apxrbd/Kw9Yss/GWabpo1KIjPN24LyVS9KgjKsV2yAcBzIU0lMsASq9xccszBMkMJ4BOPdzh4PJwyzaFSaTy+JbyXAoCaVxE4BHpk/ub/ruqKmzU159mfJ/6B0NTVSnNsAaily44a9qHTtWhnOxgUMoXC2uFWg1Ey2RooXoODJtKBoGLl7KVeoD+H0hFPLkT2bjbQ87ZQXIMKjCntMbLudZW+KrlGVzz/gOWzY6gq/xJ0YKEtiDmWl2zA5sumzxxQRS+HzspTYRxWMzwmy4MfBvLC3FOgpds2ZMxZMbp4g9uEkTRoKXw8I3VaxOk0gz/azvf4MGjCDPmGilb+/sv3gA6VCRQLWSOtF0TTHeL4dnC+d7mM2P6mfZSQd+ywOhz1JbxVIaw3Aarj6hk4y+hYzRkQOzU86yHjJuRuFMukzLWywoTHgKg9Oizuu1mhHzf+eyhRhXgTomtq63vUsH7OiRQWM/xTynY7gw9dfH8nrGFT2zQkYp9qCJXN6Ky2ytypsJrH4MlU6QeTPIPtUhEjVnGVi9GXW3tAlGq5jquE7z0OqjItZgVMvQGqZklgobGSE3D9gSU+Y1cyPiEGB1SeQhUea8ZPqtexVa8TSwH9E7LzVOJ0fBqzsAmDVuw3t4cdiOWNSlohsjaACXONFf1zsEjCu78lzbNndZm0bD+lB+aCDWCk32GpgrqSKZohwTGTmeyiZfazHhjuspuJY+tonb4yIdxoONmLaQFxwbOYDX1BkF8AGHpoSTZXEAXd4TLM5Z+WQ9RN4Yem3OWGlUkxJM6d9VoJ6XrCqAFyl9adXLy+RWqBnKr6BzcZuvIDjuJbcieZardWhMSzQZlTSNCczKmYLTbuUDbgbQ+7UeAd6VA7I4GXnawDksGeOZ6hiKsbLvR1CYGnAO9j3lzqFtU4H9SyZoHNtZtnzoZclNA3c3aB8+xEl39QrWQPj2nTYll7SiBGChuNvtuXhNx26Sb6NM/CKGlihUelNGogxir+ShaokmO90CCzhz5DfaPDnT/LEsOYXY4+YqmDo++hcJtlSqNZosu6zE2982P5aLA8CMkbXtRSu+5X8YjLuHbcZUsROV+tkFf1KyKxF8SueAZbWB8jUIcPVJtuJbKcqKtE4g08Xb6k4yizxtRWQWdK9HOSoT6msc9nYv632l6aMDmXoqRvSdKmaFEIgBuK43/TkvLVzd0t0CIi4mb1DYx+GCfXdwAGzeYlciO5zTVvuOw5HreWUJSIT7OAcKqenfgHQ93rc6XpE0nkC6RPYAlBKWGCWwp2aa0zXaZ4YkRWN2ia2IVJKnEjKIWjEbH7zIRXPMLHm2fr7KJc2gZIFu3/lzS/YRHhoGc7m34//Bgg95dQ2WJ8a+9BUREw1FjW9UD1gKG0Zk8dnph3i6OVaUqpXHK0PjAXlvwhr4cU5psDHng2sJcvJMoaphZzHDu3WhcukckMQ4V7/aaAxB/ovPzbIHLAzmuaUay2hgWq76Iie2314W9mvFB3fOHYuVD/0U7M/RW8cP0o5QG2ExI8ngn31W7INnjPcPlCeQNzqzM7qJPbHGnUMKSHLxL+7yWzBqnu2W2SFwkUVxxPftAp2qfVMIivz/vy18/Nb5Fe2OnVLuXNSUvJh0UFqIg/LqMlO81vZlQw8dbDx4X7RnNVHw9XzUVZkHoYDxmxjwcSngJ59Ev3PeyrEMm95cMaTzMsZBo8JXv1y7b5wJlk7H6PPT+r6N7EQiLCeu/0Oie6qmyszNIUbbxtvNhFL1llvgd7/jm07eWE4VkExE3ZRpZhaTGLw+D1WfBijgnMus66gdxHekLkS7ur0ZcO2QUj82buxYgOh2Fu7HbsDAtWgTh1RwjYuEdESqvD+LvoNzZjQ1HCAgH6qOzGSepKz5/HqOSjao2VYA+It5v9A+9aamkWUW+XA9JXXcOJJGthH70grd8Y0Y1YR4cbX1uur3W7Rbb5EBiMUl7uoHY6goWjiOlDDRMSzlamP4QtavW/PSXRE2EmnaEMvN6bs9YpZh73XmzFDkUO2hHvsxAmWzc9J2Is0YQ4pSUFIPaDkwCchrlXw6QNzlJSQyaGyea4CQeJ9qeydMp4dNlkuImzWc56Imn5y5cy367v3gyP+N7NVtr3E7saMYf9Xd0BaZrdj0s35pK2tiG0uvsXCL1Y+JLinYFd0NJoSllIK0xSLuId0id3yVw71vrGhe+HyAAZgSG+ywLTNeNQZZapWg9AlLYTt0UB0yTf4tmFjhDnDGsai1lvFnH3krVXYNNftPXKQ/wwgKg7GPJ/VGMG/B2rsNcHPhLlRRC+f0t/Hji6QQly4ueZHqhtuI1pet1uGHeM+4k8hVnGCo2WxMIVV0nTsHOEq99YyRT6zkNLYnmw4a6NirsoDk6daTSY40fALEKAUFUsBWni8zS6FK+cy671B7TYYe3pkkL5/6izUKsaYqb8QyyhVPX9IPdfByw4cdlxvdIHH6Y5k/wSdNuv+0dEzm05X6t4bkaNmTLHK2S6mTGwIcT0cZb6AoE7gOQlbAB+TvLbJSw60N0i5CYZxbaXQJ03ZTlS8YEMXoX2kra/0B01igITEIVpFB5qtttIkGursNBqSBl4z6scEOuFh+D21sbG86A4bj9sI6TyJG50CrvdGKHhKHqm1FU5o9004C5BMnl8GdP5frjMZAqtAit8zkH6PyoJ9rrsr6AJSXKNyHlUYeZFTNwLkzxQ7HcHvjpKB6UVYAi8XTugafcPxQy+VqLh99j642mllvRrz3w8lldwDUKTzVRGHUiF393jUICOOQMXmUbIPQa2t1NiLw9KMCUxUqnRY7AiasrsqpDQk9ayq7VDUbZtQ89CofthzRXUQuBiMSozMrRuF+cZJCkpo9GUg1/lV4LcCp/v4EDIKlST1UrWsHJsiD/nM8ku9YGT9DRmKy05bymnE5JTM1JgW2ePjd3uur4BmJNV8T/H7tVxP9SCTxToEfv9YmUx0csCNuPtfXZ6vI0D0pXejRzsmo9PogaCxn1z+e3kQNhu4othSN1qGpzOF17ut6+bSCqwt6xQtAdXL7NWfvwEonHPLHpwKOwyGBgZHTWsdyoz7sWqiV3dycsNTKPEyfSW7TcZOwr1EIDmQiDzxrdTaARGq+DzvUmXfNaGV4NnoNkJBWNZAzMmCqKGgQgYww70z7uEjBCiDrfoLs+NKZHsX3XNOuzjhBBaRjtt2IQR3TRkhtuLZDy4lDHzzV+ucSbxyc/qYxL29xRvLDWPCWey1UwDeYJHoorHR+NIanHwPP+ocdEpQda4S8eW4pq40tqiDLBa/TrNSv7Rc3YUz2oZ4HYcJrOHgqcmMFf8KowLKd2itP576k/7Np+R+UlFAy2/KfcqtSFfqS0pz+fLz0BwuipaQE9Yy5zWxDrcD5uRcFjMAAAAAAAAAAAAAAAAAAAA=" alt="Bibbidi Bobbidi Bonni, Family Travel Fairy Godmother"><span class="bbb-name">Marketing</span><a class="bbb-hub" href="/">Back to HQ</a></div>
+
+<header class="top">
+  <h1><span>Review Card Maker</span></h1>
+  <p>All your Google and Facebook reviews are ready as cards below. Pick one, change its style and colours, and download a branded 1080 x 1920 story for Instagram and TikTok</p>
+</header>
+
+<main>
+  <section class="panel">
+    <p class="editing" id="editing" aria-live="polite"></p>
+    <div class="field">
+      <label class="f">Style</label>
+      <div class="styles" id="styles">
+        <button type="button" data-style="midnight"><span class="sw" style="background:linear-gradient(135deg,#1D1338 0 55%,#FFFFFF 55% 75%,#E9C490 75%)"></span>Midnight</button>
+        <button type="button" data-style="blush"><span class="sw" style="background:linear-gradient(135deg,#F4FAFC 0 45%,#FFD3EA 45% 72%,#46349A 72%)"></span>Blush</button>
+        <button type="button" data-style="gilded"><span class="sw" style="background:linear-gradient(135deg,#1D1338 0 62%,#E9C490 62% 80%,#1D1338 80%)"></span>Gilded</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f">Background colour</label>
+      <div class="cols" id="presetCols">
+        <button class="col" type="button" data-col="navy" style="--c:#1D1338"><span></span>Navy</button>
+        <button class="col" type="button" data-col="lilac" style="--c:#C9BCEA"><span></span>Lilac</button>
+        <button class="col" type="button" data-col="pink" style="--c:#E26FB4"><span></span>Pink</button>
+        <button class="col" type="button" data-col="blush" style="--c:#FFD3EA"><span></span>Blush</button>
+        <button class="col" type="button" data-col="gold" style="--c:#E9C490"><span></span>Gold</button>
+        <button class="col" type="button" data-col="cloud" style="--c:#F4FAFC"><span></span>Cloud</button>
+      </div>
+      <p class="hint">Each colour sets its own highlight colour, like your Quote Studio. You can still change the highlight below.</p>
+    </div>
+
+    <div class="field">
+      <label class="f">Highlight colour</label>
+      <p class="hint" style="margin:0 0 8px">Used for the stars, sparkles, brand name, quote mark and frame.</p>
+      <div class="opts five" id="hls">
+        <button class="opt" type="button" data-hl="auto">Match<small>the background</small></button>
+        <button class="opt" type="button" data-hl="gold"><span class="dot" style="background:#E9C490"></span>Gold</button>
+        <button class="opt" type="button" data-hl="lilac"><span class="dot" style="background:#A98BDB"></span>Lilac</button>
+        <button class="opt" type="button" data-hl="pink"><span class="dot" style="background:#CD76B1"></span>Pink</button>
+        <button class="opt" type="button" data-hl="purple"><span class="dot" style="background:#46349A"></span>Purple</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f">Text weight</label>
+      <div class="opts" id="wts">
+        <button class="opt" type="button" data-wt="600" style="font-weight:700">Bold</button>
+        <button class="opt" type="button" data-wt="500" style="font-weight:500">Medium</button>
+        <button class="opt" type="button" data-wt="400" style="font-weight:400">Not bold</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f">Fine-tune any colour</label>
+      <div class="colours">
+        <label>Background<input type="color" id="cBg"></label>
+        <label>Accent<input type="color" id="cAccent"></label>
+        <label>Card<input type="color" id="cCard"></label>
+        <label>Review text<input type="color" id="cText"></label>
+        <label>Name<input type="color" id="cName"></label>
+      </div>
+      <p class="hint" id="cardNote" hidden>The Gilded style has no card behind the words, so there's no card colour to change.</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn ghost small" id="resetColours" type="button">Back to the style's colours</button>
+        <button class="btn ghost small" id="applyAll" type="button">Use this look on every card</button>
+      </div>
+      <p class="hint">Accent colours the stars, sparkles, brand name and quote mark. Each card remembers its own style and colours in this browser.</p>
+    </div>
+
+    <div class="field">
+      <label class="f" for="review">Client review <span class="count" id="count">0 characters</span></label>
+      <textarea id="review" placeholder="Paste the client's review here, word for word"></textarea>
+      <p class="hint">Reviews from your pages come in word for word. The text shrinks to fit, so long reviews are fine.</p>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="f" for="name">Client's first name</label>
+        <input type="text" id="name" placeholder="First name" maxlength="40" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="f">Star rating</label>
+        <div class="stars" id="stars"></div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="f" for="trip">Trip (optional)</label>
+        <input type="text" id="trip" placeholder="Disneyland Paris, October 2026" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="f" for="source">Where they left it (optional)</label>
+        <select id="source">
+          <option value="">Don't show</option>
+          <option value="Google review">Google</option>
+          <option value="Facebook review">Facebook</option>
+          <option value="Trustpilot review">Trustpilot</option>
+          <option value="Sent to Bonni">Message to me</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f">Photo (optional)</label>
+      <div class="photo">
+        <label class="btn ghost small" for="photo" style="cursor:pointer">Choose photo</label>
+        <input type="file" id="photo" accept="image/*" hidden>
+        <button class="btn ghost small" id="removePhoto" type="button" hidden>Remove photo</button>
+        <span class="hint" id="photoName" style="margin:0">No photo chosen</span>
+      </div>
+      <p class="hint">Only use a photo your client is happy for you to share. It's cropped to a circle from the centre.</p>
+    </div>
+
+    <label class="real">
+      <input type="checkbox" id="realCheck">
+      <span><strong>This is a real review from a real client</strong>, pasted word for word, and they're happy for me to share it.</span>
+    </label>
+
+    <div class="actions">
+      <button class="btn primary" id="download" type="button" disabled>Download story image</button>
+      <button class="btn ghost" id="phone" type="button" disabled>Save on phone</button>
+      <button class="btn ghost" id="clear" type="button">Start a new card</button>
+    </div>
+    <div class="status" id="status">Add the review, first name and tick the box to download.</div>
+
+    <div class="fallback" id="fallback">
+      <strong>Saving isn't available in this view.</strong> Press and hold the image (or right-click on a computer) and choose Save image.
+      <img id="fallbackImg" alt="Your review story image">
+    </div>
+  </section>
+
+  <aside class="preview">
+    <canvas id="card" width="1080" height="1920"></canvas>
+    <div class="cap">Live preview. Important bits sit inside the story safe zone, clear of the app buttons.</div>
+    <div class="linkbox">
+      <strong>Make the review link tappable</strong>
+      <p class="hint" style="margin-top:4px">When you post the story, add a Link sticker with your Google review link:</p>
+      <code id="reviewLink">https://g.page/r/CeVHKQZVmGvDEBM/review</code>
+      <button class="btn ghost small" id="copyLink" type="button">Copy link</button>
+    </div>
+  </aside>
+</main>
+
+<section class="lib">
+  <div class="panel">
+    <h2>Your reviews</h2>
+    <p class="hint" id="libTotal"></p>
+    <p class="hint">Read from your Google Business Profile and Facebook page on 23 Nov 2026. Tap Edit to change a card's colours, or Download to save it as it is. For a newer review, paste it in at the top.</p>
+    <div class="libctl">
+      <select id="libFilter" aria-label="Which reviews"><option value="">All reviews</option><option value="Google">Google</option><option value="Facebook">Facebook</option></select>
+      <input type="text" id="libSearch" placeholder="Search by name or words" aria-label="Search reviews" autocomplete="off">
+      <span class="hint" id="libCount" style="align-self:center;margin:0"></span>
+    </div>
+    <div class="libgrid" id="libGrid"></div>
+    <div style="text-align:center;margin-top:18px"><button class="btn ghost" id="libMore" type="button">Show more cards</button></div>
+  </div>
+</section>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="Save on phone">
+  <p>Press and hold the image, then choose Save.</p>
+  <img id="vimg" alt="Your review story image">
+  <button class="btn primary" id="vclose" type="button">Done</button>
+</div>
+
+<script>
+const REVIEWS = [{"id": "g6", "p": "Google", "d": "2026-11-22", "n": "Tegan Vorley", "s": 5, "t": "⭐⭐⭐⭐⭐ Bonnie is absolutely amazing!\n\nI honestly couldn’t recommend Bonnie enough! She booked us the most amazing holiday to Stella Blue in Greece, and the whole experience was fantastic from start to finish. 🌴☀️\n\nBonnie went above and beyond throughout the whole process. She checked in with me along the way, answered every question I had (and there were plenty! 😂) and always made sure I felt looked after. Her communication, care and attention to detail were brilliant, and nothing ever felt like too much trouble.\n\nIt’s so refreshing to have someone who genuinely cares about your holiday and wants you to have the best possible experience, rather than simply booking it and leaving you to it. Bonnie made the whole experience so easy and stress-free, and that really does make all the difference.\n\nThank you so much, Bonnie, for everything! ❤️ We had an amazing time in Greece, and I wouldn’t hesitate to book with you again. If you’re looking for a travel agent who genuinely goes above and beyond, Bonnie is your girl! ✈️🌊☀️"}, {"id": "g4", "p": "Google", "d": "2026-11-16", "n": "Layla Shackcloth", "s": 5, "t": "Bonni was amazing for when we booked a trip to Disneyland nothing was ever too much bother and helped us every step of the way. Would highly recommend"}, {"id": "g5", "p": "Google", "d": "2026-11-16", "n": "Freya", "s": 5, "t": "I honestly cannot recommend Bibbidi Bobbidi Bonni enough! From start to finish, she was absolutely fantastic and went above and beyond to make sure everything was taken care of for us when booking our Disney cruise.\n\nShe is incredibly knowledgeable, helpful and approachable, and nothing was ever too much trouble. She took the time to answer all our questions, offer advice and make sure we felt comfortable and confident with everything.\n\nWhat really makes Bonni stand out is how lovely she is to deal with. Talking to her genuinely feels like talking to a friend rather than someone helping you book a holiday. She makes you feel so welcome, supported and looked after throughout the whole process.\n\nShe really did go above and beyond for our family, and we are so grateful for all the help and support she gave us. It’s clear how passionate she is about what she does, and that really shines through in the service she provides.\n\nI would recommend Bibbidi Bobbidi Bonni to absolutely anyone and wouldn’t hesitate to book through her again. If you’re looking for someone who genuinely cares, is incredibly knowledgeable and treats you like a friend rather than just another customer, Bonni is your person!\n\nThank you so much for everything, Bonni. You’re an absolute star! ❤️"}, {"id": "ffb-2026-11-16-abbielouise", "p": "Facebook", "d": "2026-11-16", "n": "Abbie Louise", "s": 0, "t": "Bonni was amazing for when we booked a trip to Disneyland nothing was ever too much bother and helped us every step of the way. Would highly recommend"}, {"id": "ffb-2026-11-16-freyaelizabethmurray", "p": "Facebook", "d": "2026-11-16", "n": "Freya Elizabeth Murray", "s": 0, "t": "I honestly cannot recommend Bibbidi Bobbidi Bonni enough! From start to finish, she was absolutely fantastic and went above and beyond to make sure everything was taken care of for us when booking our Disney cruise.\nShe is incredibly knowledgeable, helpful and approachable, and nothing was ever too much trouble. She took the time to answer all our questions, offer advice and make sure we felt comfortable and confident with everything.\nWhat really makes Bonni stand out is how lovely she is to deal with. Talking to her genuinely feels like talking to a friend rather than someone helping you book a holiday. She makes you feel so welcome, supported and looked after throughout the whole process.\nShe really did go above and beyond for our family, and we are so grateful for all the help and support she gave us. It’s clear how passionate she is about what she does, and that really shines through in the service she provides.\nI would recommend Bibbidi Bobbidi Bonni to absolutely anyone and wouldn’t hesitate to book through her again. If you’re looking for someone who genuinely cares, is incredibly knowledgeable and treats you like a friend rather than just another customer, Bonni is your person!\nThank you so much for everything, Bonni. You’re an absolute star!"}, {"id": "g3", "p": "Google", "d": "2026-11-15", "n": "Samantha Hackett", "s": 5, "t": "Bonni is truly the fairy godmother of Disney!! She takes care of absolutely everything!! Her magic pack containing all the hints and tips took our holiday from good to absolutely incredible. 2/2 for virtual queues and the most perfect view of Tales of Magic for our 6 year old by following Bonni’s recommendations! She even went the extra mile to contact the Premier Inn we booked for the night before our flight to ensure that they kept Buzz Lightyear safe after we accidentally left him behind!! I honestly can’t thank you enough, your attention to detail and excitement for us really made such a difference! ❤️❤️\nWe have since booked two additional (non Disney) holidays with Bonni, she has found the best price beating the online screen price and taking care of everything. Would absolutely recommend thank you xx"}, {"id": "g2", "p": "Google", "d": "2026-11-11", "n": "Lucy Thompson", "s": 5, "t": "Cannot recommend Bonni enough!\n\nWhen we first started looking at booking Disneyland Paris ourselves, I found it so overwhelming. There was so much to look at and so many things I didn’t even know I needed to think about.\n\nBonni was amazing from the very beginning. She knows all the little details and things that you just wouldn’t know if you’ve never been to Disney before, and she really took the time to understand what we wanted from our trip. Everything was booked around us, our children and what we wanted to get out of the holiday, and all of her recommendations were spot on.\n\nWithout Bonni’s help, I don’t think we would have had the trip we did. She took away all of the stress of researching everything ourselves and worrying whether we were making the right choices.\n\nThe biggest thing for me was how available she is. As a busy mum of two, being able to just send a quick WhatsApp when I thought of something was brilliant. She was always there to answer questions or help with anything, which made the whole process so easy.\n\nShe also makes everything feel so exciting! Even before we went, she made the whole experience feel magical and built up the excitement for us. It genuinely felt like part of the Disney experience started from the moment we booked.\n\nWe had the most amazing trip and everything was just perfect for us. We’re already planning our next trip with Bonni, thanks again!"}, {"id": "ffb-2026-11-11-lucythompson", "p": "Facebook", "d": "2026-11-11", "n": "Lucy Thompson", "s": 0, "t": "Cannot recommend Bonni enough!\nWhen we first started looking at booking Disneyland Paris ourselves, I found it so overwhelming. There was so much to look at and so many things I didn’t even know I needed to think about.\nBonni was amazing from the very beginning. She knows all the little details and things that you just wouldn’t know if you’ve never been to Disney before, and she really took the time to understand what we wanted from our trip. Everything was booked around us, our children and what we wanted to get out of the holiday, and all of her recommendations were spot on.\nWithout Bonni’s help, I don’t think we would have had the trip we did. She took away all of the stress of researching everything ourselves and worrying whether we were making the right choices.\nThe biggest thing for me was how available she is. As a busy mum of two, being able to just send a quick WhatsApp when I thought of something was brilliant. She was always there to answer questions or help with anything, which made the whole process so easy.\nShe also makes everything feel so exciting! Even before we went, she made the whole experience feel magical and built up the excitement for us. It genuinely felt like part of the Disney experience started from the moment we booked.\nWe had the most amazing trip and everything was just perfect for us. We’re already planning our next trip with Bonni, thanks again!"}, {"id": "ffb-2026-11-09-chelsiehanspal", "p": "Facebook", "d": "2026-11-09", "n": "Chelsie Hanspal", "s": 0, "t": "We booked a Disney hotel and tickets package through Bonni and went last month.\nBonni was amazing from start to finish, always quick to help with any questions we had. She sent a pack out a week or so before we travelled which was full of tips and tricks and was super helpful!\nShe came highly recommended by a family member and I will definitely use her again to book our next Disney trip"}, {"id": "g1", "p": "Google", "d": "2026-11-08", "n": "Jasmine Barnes", "s": 5, "t": "We booked our Disneyland Paris tickets through bonni and the booking and help was AMAZING! (For someone who didn’t have a clue) the guide she sends out helped so much we managed to get everyone on the virtual queue we wanted to meet and made the trip so much easier. We are now looking into booking the whole trip for next year through her and when 2029 dates get released we will be booking Disneyland Florida with her!\nHighly recommend 5*"}, {"id": "ffb-2026-11-08-louiseboast", "p": "Facebook", "d": "2026-11-08", "n": "Louise Boast", "s": 0, "t": "We booked our Disneyland Paris tickets through bonni and the booking and help was AMAZING! (For someone who didn’t have a clue) the guide she sends out helped so much we managed to get everyone on the virtual queue we wanted to meet and made the trip so much easier. We are now looking into booking the whole trip for next year through her and when 2029 dates get released we will be booking Disneyland Florida with her!\nHighly recommend 5*"}, {"id": "ffb-2026-10-26-charliejade", "p": "Facebook", "d": "2026-10-26", "n": "Charlie Jade", "s": 0, "t": "100% recommended\nBonni made our Disney trip so incredibly special! This was my first time visiting as an adult so naturally I had no idea how anything worked or what to expect. Bonni was so knowledgable and could answer every question we had. Her recommendations were 10/10 for where to stand for fireworks, where to meet characters and all the hidden gems we would have otherwise missed. We had a small issue on our trip at a restaurant and within minutes of me texting Bonni she was helping me with what to do and who to speak to (despite it being almost 11 at night!). She listens to exactly what we wanted out of our trip and made it all happen effortlessly. She took all the stress out of the planning so we could just embrace the magic. We will be returning to Disney in the (hopefully) near future and there’s no one else I would trust to book this trip other than Bonni. You have made lifetime clients with us. If you’re in any doubt about booking with Bonni don’t be, you won’t be disappointed"}, {"id": "ffb-2026-10-13-clairebrown", "p": "Facebook", "d": "2026-10-13", "n": "Claire Brown", "s": 0, "t": "5 STARS – We couldn’t recommend Bonnie enough!\nWe honestly cannot thank Bonnie enough for all her incredible help, support and guidance in planning our dream Florida holiday!\nFrom the very beginning, Bonnie was absolutely amazing, helping us plan every little detail of our three-week Florida adventure and making sure everything was just perfect. Her knowledge, advice and recommendations were invaluable, and thanks to her, we had the most magical holiday and made memories that we will treasure forever!\nOur stay at Portofino Bay was absolutely stunning!\nSuch a beautiful hotel, and having the boats to take us straight to the Universal parks made everything feel that little bit more special. If our budget had allowed, we would happily have stayed there for the entire trip!\nAnd then there was Disney… pure magic!\nFrom meeting our favourite characters to experiencing all the incredible rides, seeing the parks come alive during the day and then transform into something even more magical at night, it really was like stepping into a fairytale! We managed to fit so much into our three weeks without ever feeling rushed, which made the whole experience even more special.\nBut what really made Bonnie stand out was her genuine care and personal touch throughout the entire experience.\nShe checked in with us regularly throughout the whole planning process, always making sure we were happy, answering our questions and offering advice whenever we needed it.\nAnd it didn’t stop once we went on holiday!\nBonnie even took the time to check in with us while we were away to make sure everything was going smoothly, that we were having the best time and that everything was okay. That extra little touch of care was truly magical and meant so much to us!\nIt’s those thoughtful gestures that really make all the difference and show just how much she genuinely cares about the families and holidays she helps create.\nWe honestly couldn’t have asked for a better experience. From start to finish, Bonnie went above and beyond, and it was so reassuring knowing she was there if we needed anything.\nIf you’re thinking about booking a holiday, we would 100% recommend Bonnie!\nHer knowledge, dedication, kindness and attention to detail are second to none. She doesn’t just help you book a holiday; she helps you create memories that will last a lifetime!\nThank you so much, Bonnie, for helping make our Florida adventure everything we dreamed of and so much more! We had the most incredible three weeks, and we’re already dreaming of going back!\nWe wouldn’t hesitate to book with you again!"}, {"id": "ffb-2026-10-09-hazelrose", "p": "Facebook", "d": "2026-10-09", "n": "Hazel Rose", "s": 0, "t": "Bonni booked us a very special holiday at Disneyland Paris. She took away all of the stress of trying to book everything from the hotels and parks, to special meals and experience.\nAmazing and really lovely lady. She is so friendly and approachable, nothing was too much for her. Always a speedy response and even worked her magic to make changes we requested.\nIf/when the time comes to book another holiday, I will always consider Bonni as she did a fantastic job planning a beautiful and memorable holiday.\nMy sweet girl had the most magical birthday with the Princesses so thank you so much for doing all of the planning and making my busy mum life easier"}, {"id": "ffb-2026-09-14-kellygodden", "p": "Facebook", "d": "2026-09-14", "n": "Kelly Godden", "s": 0, "t": "I would highly recommend using Bonni's services - she was a huge help with booking and planning for our recent trip to DLP. She was very proactive, thoughtful and happy to answer any questions and gave us some great tips and advice for making the most of our trip!! She is also easily contactable via WhatsApp and always happy to help - nothing is too much trouble! Thank you Bonni!"}, {"id": "ffb-2026-08-16-debicoggins", "p": "Facebook", "d": "2026-08-16", "n": "Debi Coggins", "s": 0, "t": "Bonni truly is the most magical fairy godmother\nI met Bonni in Disneyland Paris in 2024 through what some would say was chance but I would definitely say was pure magic. Bonni pixie dusted me with some of her very magical tips and as a stressed out, overwhelmed mum of two young kids, I was eternally grateful.\nFlash forward 18 months and Bonni has now helped us book & enjoy a fantastic trip to Turkey (at a better price than the main holiday companies!!!!) and we’re also on countdown for the most magical trip of a lifetime at DLP in 2027.\nBonni thinks of all the details big & small, sorts everything & takes all the stress out of holiday planning. She’s been on the other end of the phone at the drop of a hat to help me out, for which I’m so so grateful. I will never book a trip without Bonni again, she truly is the best!!"}, {"id": "ffb-2026-08-07-samsimpson", "p": "Facebook", "d": "2026-08-07", "n": "Sam Simpson", "s": 0, "t": "My wife and I booked Disneyland Paris for our honeymoon. This was our first time going abroad so we needed a lot of help. Along came Bonni. She was amazing! She listened to what we wanted, our budget and she worked her magic! We had a fantastic time and it was down to Bonni. She was even on hand to answer our questions when we were there. We cant thank you enough Bonni for making our honeymoon truly magical.\nwe will certainly book with you again in the future and we highly recommend you"}, {"id": "ffb-2026-07-30-jemmabirley", "p": "Facebook", "d": "2026-07-30", "n": "Jemma Birley", "s": 0, "t": "I can't recommend Bonni highly enough. She is incredibly helpful, kind, and always goes above and beyond to make sure everything is perfect. Her attention to detail is second to none, and she always manages to find amazing deals that save us money without compromising on quality. Nothing is ever too much trouble, and she genuinely cares about making sure you have the best holiday possible. If you're looking for someone who is knowledgeable, reliable, and provides outstanding customer service, I wouldn't hesitate to recommend her. Thank you for making booking holidays such an easy and enjoyable experience!"}, {"id": "ffb-2026-07-23-cheyennelangham", "p": "Facebook", "d": "2026-07-23", "n": "Cheyenne Langham", "s": 0, "t": "Bonni helped us book our family trip to Disneyland, and I honestly couldn’t fault her. She took care of every little detail and made sure our trip was as magical as possible from start to finish.\nI must have asked Bonni hundreds of questions (sorry!\n), but nothing was ever too much trouble. She was always patient, knowledgeable, and happy to help, which made the whole experience completely stress-free.\nThank you so much for everything you do. I wouldn’t hesitate to recommend you to anyone looking to book a truly special holiday!"}, {"id": "ffb-2026-07-20-aileenburke", "p": "Facebook", "d": "2026-07-20", "n": "Aileen Burke", "s": 0, "t": "Bonni is awesome! we booked with her for Disneyland Paris and added a week at Centre Parcs nearby and a night in Paris. I've never used a travel agent before but I would def use Bonni again and not just for Disney but if you are booking for Disney do not hesitate to use her as her Magic Pack, which told you where to stand for Parades and Fireworks amongst lots of other really useful info, was AMAZING! Thanks for all your help Bonni!!"}, {"id": "ffb-2026-07-13-gemmamaria", "p": "Facebook", "d": "2026-07-13", "n": "Gemma Maria", "s": 0, "t": "Booked a trip to Turkey with Bonni. I had to change the booking and Bonni was great and dealt with everything for me which I really appreciated. This was my 2nd booking with Bonni, the first was Disneyland\nthank you so much. I will be back for our next trip xxx"}, {"id": "ffb-2026-07-10-kayleighdundon", "p": "Facebook", "d": "2026-07-10", "n": "Kayleigh Dundon", "s": 0, "t": "she is truly a fairy god mother.\nbonni helped me book my first Disney trip and she was amazing her magic gide book helped us so much.i will definitely be booking again with bonni not just for my Disney holiday ."}, {"id": "ffb-2026-07-07-hannahparker", "p": "Facebook", "d": "2026-07-07", "n": "Hannah Parker", "s": 0, "t": "Bonni just gets it right every time! Nothing is too much trouble and her absolutely priority is making the process seamless from start to finish! Another Disney countdown is here!! Thank you so much"}, {"id": "ffb-2026-07-01-lydiaansonia", "p": "Facebook", "d": "2026-07-01", "n": "Lydia Ansonia", "s": 0, "t": "A fairy godmother is an understatement for this incredible lady. From initially booking- finding us an on site hotel of similar price to off site and perfect flight times, giving us all the tips and tricks before we went, and giving me options when one adult in the group couldn't come with only 6 weeks to go. Bonni kept me sane, went above and beyond when I thought we were going to have to cancel, and checked in with me in the lead up and during our holiday. The booklet provided by Bonni before you go is everything you need to know. It honestly felt like we had Bonni with us for our whole holiday. I wouldn't have had the head space to make the last minute amendments without her leading the way and our magical trip wouldn't have happened. I'm so glad I found Bonni before we booked. Our life long memories were made possible by this fabulous lady. She shares all your excitement...if anyone was made for this job it was Bonni. I will 100% be booking a holiday through Bonni again."}, {"id": "ffb-2026-07-01-samanthahackett", "p": "Facebook", "d": "2026-07-01", "n": "Samantha Hackett", "s": 0, "t": "Bonni is truly the fairy godmother of Disney!! She takes care of absolutely everything!! Her magic pack containing all the hints and tips took our holiday from good to absolutely incredible. 2/2 for virtual queues and the most perfect view of Tales of Magic for our 6 year old by following Bonni’s recommendations! She even went the extra mile to contact the Premier Inn we booked for the night before our flight to ensure that they kept Buzz Lightyear safe after we accidentally left him behind!! I honestly can’t thank you enough, your attention to detail and excitement for us really made such a difference!"}, {"id": "ffb-2026-06-16-staceymccarthy", "p": "Facebook", "d": "2026-06-16", "n": "Stacey McCarthy", "s": 0, "t": "Bonni helped me and my husband book one of our dream holidays to shanghai disneyland. she was very patient with me when my husband kept changing his mind. Always happy to get me quotes or tweak them. we had a fantastic dream holiday and we will be booking with bonni again xx"}, {"id": "ffb-2026-05-29-chelseytaylor", "p": "Facebook", "d": "2026-05-29", "n": "Chelsey Taylor", "s": 0, "t": "A HUGE thank you to Bonni for helping us sort our first trip to DLP! It was absolutely wonderful and the help and support the whole time was out of this world. Bonni was always on hand via whatsapp to answer all our questions before and during our trip. Bonni even messaged us just to check everything was okay. The magic pack guide was so helpful and informative. Everything was personalised and individual for our needs too. We have now booked our second summer holiday with Bonni too and her attention to detail and information she provided us to choose the right hotel for our family was incredible! Thank you Bonni, it won't be too long until we are back in touch because we have got the Disney bug now!"}, {"id": "ffb-2026-05-11-sarahkate", "p": "Facebook", "d": "2026-05-11", "n": "Sarah Kate", "s": 0, "t": "Bibbidi Bobbidi Bonni - what can I say..... so helpful, alleviated all our stresses and worries, always a whatsapp message away to answer any questions. Thank you so much for organising our magical first trip to DLP and Paris. Both exceeded our expectations, it was the perfect family holiday, thank you for your help and invaluable knowledge and tips. cant recommend enough."}, {"id": "ffb-2026-05-02-lucykavanagh", "p": "Facebook", "d": "2026-05-02", "n": "Lucy Kavanagh", "s": 0, "t": "The BEST Holiday We’ve Ever Had – Thank You Bibbidi Bobbidi Bonni!\nWe’ve just returned from an absolute marathon Florida trip – Disney, Universal, Kennedy Space Center, SeaWorld and Discovery Cove – and I can honestly say it was the best holiday we have ever had.\nI’ve always booked our holidays direct before and would class myself as a fairly experienced Disneyland Paris regular and cruiser, but this was our first Florida trip since the 90s and our first with the whole family. Add in work getting busier and the sheer scale of planning Florida properly – I was starting to feel completely overwhelmed.\nBy chance I stumbled across Bonni’s TikTok advertising her Disneyland Paris services. On a whim I messaged her to ask if she did Florida too… and she replied almost instantly.\nFrom that moment on, she handled everything.\nFlights\nPark tickets\nNumerous date swaps (sorry Bonni!)\nLightning Lane strategy advice\nSecured our Universal Express passes\nExcursions\nDining bookings\nAnd most importantly… she coped with my need for military-level planning complete with multiple colour-coded spreadsheets\nNothing was ever too much trouble. She was patient, knowledgeable, calm and genuinely invested in making it perfect for us. Every detail was covered, every question answered, and every tweak accommodated.\nThe result? Zero stress. No second-guessing. No 2am panic research sessions. Just pure excitement — and the most magical, smooth, action-packed family holiday we could have hoped for.\nWe’ve already booked three more holidays with Bonni — two Disney Cruises (one from Florida and one from Southampton, which I absolutely would have booked independently in the past!) — and a completely non-Disney trip for Christmas in New York with her too.\nThat alone should tell you everything.\nIf you’re feeling overwhelmed, short on time, or just want someone who genuinely knows her stuff and cares — message Bibbidi Bobbidi Bonni.\nShe doesn’t just book holidays… she removes the stress and elevates the entire experience.\nWe wouldn’t book without her now."}, {"id": "ffb-2026-04-26-laurenwhite", "p": "Facebook", "d": "2026-04-26", "n": "Lauren White", "s": 0, "t": "We went on our trip of a lifetime earlier this year, on Disney cruise and fly drive all thanks to Bonnie. From the beginning she was helpful, informative and dealt with any question or concern I had. She felt like a friend rather than a travel agent and was always available and nothing was ever a problem. This has been there all the way through. Even while we were away from travel day to the dreaded coming home, she helped me with amendments to bookings and just wanting to make sure we were having the best time. She really is dedicated to what she does and cares about everyone. Can’t thank you enough! I would highly recommend to anyone who is thinking of booking a trip not just to Disney but also elsewhere."}, {"id": "ffb-2026-03-27-carloxborrow", "p": "Facebook", "d": "2026-03-27", "n": "Carl Oxborrow", "s": 0, "t": "You are in safe hands with Bonni, she is absolutely fabulous! She handled booking the trip of a lifetime for my mum, sister and the grandkids, which my mum was booking for them for their Xmas present. Unfortunately my mum passed away before the trip and Bonni stepped in and took care of all of the amendments so that we didn’t even have to worry - even saving a small amount in the process. And on the day of the trip itself, when my sister and the kids missed their Eurostar due to rail connection issues, Bonni was at hand with her advice as always - even on a Sunday morning! She was constantly checking in to make sure they were ok. They had the most amazing time thanks to Bonni’s hints and tips that she sent through before they went and my mum would have been absolutely thrilled! Thank you so so so much, can’t thank you or recommend you enough"}, {"id": "ffb-2026-03-25-clairehamill", "p": "Facebook", "d": "2026-03-25", "n": "Claire HaMiLL", "s": 0, "t": "Just back from child first Disneyland Paris trip that been in the planning since August 25. Have since also booked a Disney cruise from UK and thinking about another disneyland Paris trip this time with other family member... Always friendly and full of info and Disney chat"}, {"id": "ffb-2026-03-13-ellieatkinson", "p": "Facebook", "d": "2026-03-13", "n": "Ellie Atkinson", "s": 0, "t": "Where do we start with our experience with Bonni! She truly is MAGIC\nBonni popped up on my suggested on Facebook and I’m so glad we found her! From start to finish she has made our Disney wishes come true, she’s so attentive and knowledgable and nothing is ever an issue for her! We had the most fantastic trip and will definitely be using Bonni again for all our travel needs Disney and beyond! Thank you Bonni you’re the best!"}, {"id": "ffb-2026-03-10-robyneasterbywood", "p": "Facebook", "d": "2026-03-10", "n": "Robyn Easterby-Wood", "s": 0, "t": "Bonni is amazing!\nShe truly is the fairy godmother for travel.\nWe had our first ever Disneyland Paris holiday that was also our first ever out of country holiday with our little boy so was rather anxious. However Bonni sorted everything for us and made the whole process very easy.\nIf anyone is thinking of going Disneyland then Bonni is 100% your go to person. Won't be booking with anyone else!\nThank you Bonni for the most magical holiday"}, {"id": "ffb-2026-03-01-sallyking", "p": "Facebook", "d": "2026-03-01", "n": "Sally King", "s": 0, "t": "Bonni literally made our dreams come true last week!! i was ready to book our 2027 cruise with an American agent when it all fell apart at the last minute. I happened across Bonni on Facebook and got in contact with her in a complete panic and she immediately made me feel right at ease\nAs we were booking an accessible room I knew the demand was huge and Bonni stepped right in and swept all the worry away, suggesting appropriate alternatives if the rooms we wanted weren’t available.\nShe was an absolute dream to work with and it was lovely to share in our excitement with her! AND she managed to secure us a Frozen room for our trip to Norway!! Thrilled!!\nI’m looking forward to working more with Bonni on the this trip and future ones too! Thank you so much for everything so far"}, {"id": "ffb-2026-02-21-nicolahawksley", "p": "Facebook", "d": "2026-02-21", "n": "Nicola Hawksley", "s": 0, "t": "We went on our first family Disney cruise last year and loved it! We have previously booked our holidays direct or through our high street travel agent but we quickly learned that Disney has so many unique quirks that this wasn’t the best way! We found Bonni online as someone who is passionate and specialised in Disney and she taught us the quirks of rotational dining, reminders of the different dates which came up for booking activities and princesses, provided a personalised guide for us and answered my many, MANY questions!\nWe fell in love with Disney cruising and fast forward a few months we were ready for the next booking window. Naively we thought “we kind of get this whole Disney cruise thing now” and did not expect it to be a big deal! Well how wrong we were! Luckily we had Bonni on hand!! Even when everything was crazy and IT was crashing on her, Bonni worked through our questions, our panic about the rising prices and consequent change of mind on itineraries midway through the process\n, placeholder dramas and the fact that Disney phone wait lines were hours long! At one point I honestly thought we wouldn’t get anything we wanted but Bonni told me to have faith and trust her. The next afternoon Bonni had secured the cruise we wanted, with our placeholder at the original reduced price!\nWhen something as magical as Disney can cause so much stress to book, it’s a bit ironic! But with Bonni on hand we ended up with everything we wanted and are super super grateful for everything she did!"}, {"id": "ffb-2026-02-16-kayleighmills", "p": "Facebook", "d": "2026-02-16", "n": "Kayleigh Mills", "s": 0, "t": "Absolutely fantastic service. Very knowledgeable and helpful in every aspect. Continue to spread your pixie dust"}, {"id": "ffb-2026-01-26-beckyjoel", "p": "Facebook", "d": "2026-01-26", "n": "Becky Joel", "s": 0, "t": "We booked through Bonni for our Disney trip and were blown away with how much help and support we had. The booking process was easy and smooth. Bonni constantly checked in on us. We also got some Bonni exclusive Disney tips which helped massively with our stay. We did have an issue whilst in our holiday which was Disneys fault, Bonni was an amazing support and helped us so much more than the staff on site to get a resolution. Thank you so much for this. It was lovely having someone to reach out to so our holiday wasn’t spoilt! Bonni is so knowledgeable in Disney which was a great perk when booking our first time trip. Thank you so much for all you have done and making our trip magical. We will be back to book our next holiday with you soon!"}, {"id": "ffb-2025-12-29-jenniferwhiteakersheroski", "p": "Facebook", "d": "2025-12-29", "n": "Jennifer Whiteaker Sheroski", "s": 0, "t": "Being from the States I’m very familiar with WDW but wanted an agent that specialized in Paris. I found Bonni by chance and am SO grateful that I did. I can’t say enough about her. Even with a time change she was incredibly attentive and responsive. Any question I had was answered promptly and thoroughly and she was full of tips and tricks to make our trip magical. We had a transatlantic Disney cruise already booked as part of this trip before I met Bonni. Had I known her I 100% would have used her for that too. She had no benefit on that given she didn’t book but it didn’t stop her from checking in both during and after our cruise to see how it was going. She absolutely goes above and beyond and that is what you want in a travel agent."}, {"id": "ffb-2025-12-27-tanyshaheggie", "p": "Facebook", "d": "2025-12-27", "n": "Tanysha Heggie", "s": 0, "t": "I cannot recommend Bronni enough! From reminding to check in, finding emails and dropping all the hints and tips to make our Christmas visit extra extra magical! Thank you so much bronni, we really do appreciate the work and personal touches through out"}, {"id": "ffb-2025-12-24-katarinapage", "p": "Facebook", "d": "2025-12-24", "n": "Katarina Page", "s": 0, "t": "Bonni goes above and beyond for everyone. I don't think you would find anyone better organising the trip especially the Disney one. As she has vast personal experience of Disneyland Paris to say the least, she knows what happens when, best spots for parades, best places to eat, any tips and tricks always on hand as Bonni has done it all herself many many times. She does reply to messages very promptly no matter the time. And her Fairy Godmother dusting is unbelievable. I am still getting over the surprise she had for us on our first trip. Fairy dusting is not given, never expect it, which we didn't and it just blew my mind when it happened. She knows how to make your trip breeze through, with no stress, unforgettable and one you want to return to."}, {"id": "ffb-2025-11-26-terriannscoble", "p": "Facebook", "d": "2025-11-26", "n": "Terriann Scoble", "s": 0, "t": "I booked my holiday through Bibbidi bobbidi Bonni, and the experience was fantastic from start to finish. Bonni provided amazing service, was always quick to answer any questions, and made the entire process smooth and stress-free.\nShe even secured the perfect location in Disney, which was a wonderful surprise for my boys and made the trip truly magical.\nWhat really stood out were the little check-ins during our holiday to make sure everything was going well. It meant so much to know she genuinely cared that we were having the best time possible.\nHer attention to detail, kindness, and genuine care made the whole experience exceptional. I highly recommend Booked by Bonni to anyone looking for friendly, efficient, and heartfelt holiday planning support."}, {"id": "ffb-2025-11-19-laurenshannon", "p": "Facebook", "d": "2025-11-19", "n": "Lauren Shannon", "s": 0, "t": "I 10000% recommend Bonni for your magical trip\nMy first trip to Disneyland Paris was an eventful one to say the least! And I am so so SO beyond grateful that I booked with Bibbidi Bobbidi Bonni, a real life fairy godmother\nThe Disneyland experience was beautifully magical, above and beyond my expectations! The joy and excitement in my kids faces is a memory I’ll forever cherish. However, this was an unforgettable trip in more ways than one; when the magic turned to terror… our passports were stolen the night before we were due to come home\nbut here I am writing this from the comfort of my own home only 72 hours later than expected. Which is a miracle in itself considering how long things can take in France.\nNow Bonni was amazing from the very beginning of my booking, with tips, tricks and advice that made our trip perfect. But Bonni then went above and beyond during one of the most stressful situations I’ve ever been in. Our passports were stolen at 9.30pm Saturday night and I sent Bonni an “SOS” at 10pm to which she replied at 10.01pm. Bonni was calm, knowledgeable and gave me a step by step to do list to get through this nightmare. She sent me contact numbers, links, travel routes, reminders and reassurance through messages, voice notes and calls every step of the way.\nNow this could have been the start of a complete mental breakdown because I was scared, stressed and completely broken at the thought of being stranded with my babies. BUT I HAD BONNI\nWithout her, I would have been alone, clueless and homeless in the middle of France!!\nWith her we had a FREE extra night in Newport Bay and a heavily discounted two nights in the Explorers hotel!\nSo instead of crying about not knowing what to do we had a solid plan and were crying over the Pixar Together Show. Instead of running around in terror we knew what was going on and was riding the Tower of Terror for the 5th time. Instead of begging people for help Bonni was sorting everything out and we were watching our little girls face light up at the Eiffel Tower. Instead of stressing about where we were going to sleep Bonni had already sorted the bookings and we were swimming amongst the pirate ship. Instead of waving our arms around in panic we were waving to the main man himself, Mickey Mouse!!\nSo from the very bottom of my heart I owe Bonni the biggest thanks for everything she has done for me and my family this week\nI really can’t thank her enough for her guidance, knowledge, support and care that saved my trip and got my family home safely\nI am truly grateful for the magic that Bonni brought us"}, {"id": "ffb-2025-11-15-sophiehowell", "p": "Facebook", "d": "2025-11-15", "n": "Sophie Howell", "s": 0, "t": "I found bonni on Facebook after we had just got back from our first trip to Disney as we just have to go back!\nI couldn’t belive how easy she made booking didn’t complain once about my random late night messages and my changes here and there we have finally booked for Christmas next year and I’m so excited!\nshe made it fun and told me she will be with me every step of the way\nI can’t recommend her enough! We’ve got our very own fairy godmother in you bonni"}, {"id": "ffb-2025-11-03-beccacalvert", "p": "Facebook", "d": "2025-11-03", "n": "Becca Calvert", "s": 0, "t": "I found Bonni on tiktok and reached out to her for help planning my sisters 40th birthday DLP trip with some of our girlfriends & mum. Nothing was too much trouble, even though we changed the quote 3 times before going back to the first one. Payments were easy to make and any questions I had were always answered quickly. Bonni was also proactive in sharing updates about the parks, ride closures and dining updates. Bonni is super friendly, it wasn't robotic and tick box feeling just like planning a holiday with a friend. We will definitely look to Bonni again for future bookings. PS the rest of the group loved reading the holiday pack as I didnt tell them anything! This was a great added extra."}, {"id": "ffb-2025-11-03-lauragordon", "p": "Facebook", "d": "2025-11-03", "n": "Laura Gordon", "s": 0, "t": "We had the best experience of having Bonni book our Disneyland holiday\nshe was so quick to respond to all my questions and even checked in on us while we were there to make sure everything was ok\nThe booking process was easy, I can’t actually believe how much Bonni knows about Disneyland!! We received the most helpful information pack which was updated when requested with info regarding the Bambi Band.\nI’d definitely recommend booking with Bibbidi Bobbidi Bonni - we are already looking to book our next family trip!\nThank you Bonni for adding to the magic and for being so genuinely excited for our holiday"}, {"id": "ffb-2025-10-13-claireangell", "p": "Facebook", "d": "2025-10-13", "n": "Claire Angell", "s": 0, "t": "Bonni is the real life fairy godmother!! Our first Disney trip and this wonderful lady took the stress out of booking and planning! I don’t know how we would’ve done it without her expertise!!\nFrom the very first message I knew we were in safe hands Bonni is so lovely and kind she really wants the best for you and your family and to make your experience and magical as possible!\nBonni became like an extra family member on our trip to the point I was sending her pictures none stop of the kids with characters which she loved!\nAnyone looking to book a Disney trip or any holiday I would highly recommend this wonderful lady!!\nxx"}, {"id": "ffb-2025-10-04-hollywallacelangan", "p": "Facebook", "d": "2025-10-04", "n": "Holly Wallace-Langan", "s": 0, "t": "Could not recommend this fantastic lady more!!\nI stumbled across Bonni whilst swiping through TikTok back in 2024 and spoke with the her about a holiday but found we weren’t financially ready for the trip. After a year of contemplating and saving, I reached back out to Bonni to help me price up a last minute trip! I have to say the entire experience was\nMAGICAL\nfrom start to finish.\nWhat Bonni doesn’t know about Disney just isn’t worth knowing and as someone who had never been, it really paid off having a fairy godmother to answer all my questions!\nNothing was too much, no question was too silly and she had all the answers! I clicked with Bonni straight away like an old friend and I felt comfortable to contact her at every and any point of the journey - from booking all the way through the lead up to the trip and during the trip - I knew I could contact her at any time!\nShe added so much magic to our trip with her insider knowledge and we can not wait to book our next visit with her\nthank you for everything Bonni"}, {"id": "ffb-2025-09-19-ginagraham", "p": "Facebook", "d": "2025-09-19", "n": "Gina Graham", "s": 0, "t": "I honestly can’t recommend Bonni highly enough!\nPlanning a last minute Disney holiday can feel so overwhelming, but she made everything completely stress-free. She answered every question I had and took care of all the little details, and her Disney knowledge is second to none. What made it even more special is how knowledgeable and fantastic she was in giving advice about travelling to and around Disney as a disabled wheelchair user – it made me feel so reassured. Thank you so much, Bonni, for making our magical once in a lifetime trip possible!"}, {"id": "ffb-2025-09-09-ameliaalice", "p": "Facebook", "d": "2025-09-09", "n": "Amelia Alice", "s": 0, "t": "So glad to have found Bonni! I was very overwhelmed with the amount of choice and detail needed for a Disney trip. I've never been and really needed some support. Bonni was fantastic at answering all my questions (day and night!!). She made me feel like no question was too small or any request too big. She helped me to create a perfect package. I was skeptical at first but she sent me over all her details to thoroughly check who she was and that she could be trusted to handle any payments. Bonni has been nothing short of amazing. She not only booked our trip but handled all our dinner reservations too as the app wasn't working! She really did bring the magic. We are now so excited for our trip next year!"}, {"id": "ffb-2025-09-09-lilycowell", "p": "Facebook", "d": "2025-09-09", "n": "Lily Cowell", "s": 0, "t": "I can't reccomend Bonni enough! planning a disney holiday can feel overwhelming with all the options, but she made the whole process stress free. She has handled all the little details and her knowledge of Disney is outstanding. Thank you so much Bonni"}, {"id": "ffb-2025-08-24-laurasimmons", "p": "Facebook", "d": "2025-08-24", "n": "Laura Simmons", "s": 0, "t": "Bonni was great when booking our disney trip. Happily provided lots of different quotes for different dates and accommodation options, even having to ring Disney to check if the accommodation we wanted was available. She provided a personalised brochure for our trip with hints and tips. Answered questions when I had then, even whilst I was there. Amended details for the booking when we changed car a couple of weeks before we were due to travel. Would recommend anyone using Bonni to book a holiday"}, {"id": "ffb-2025-08-11-vickypreston", "p": "Facebook", "d": "2025-08-11", "n": "Vicky Preston", "s": 0, "t": "Where do I start.. This lady is a star\nFrom start to finish. I was travelling solo with my little boy to Disneyland Paris and it was perfect ..Got me 3 nights in a lovely hotel flights transfers and park tickets for a really great price. Hotel was lovely and Bonni made every step easy for me with her beautiful welcome magic pack full of information and helpful tips. Anything I needed I only had to message her and she would be there with advice and help.. I would have been lost without her.\nrecommend anyone to book with Bonni she really is amazing\n5 stars all day long !"}, {"id": "ffb-2025-08-05-zoemorgan", "p": "Facebook", "d": "2025-08-05", "n": "Zoe Morgan", "s": 0, "t": "Wow what can I say, Bonnie really is the best Fairy Godmother! She made the whole process of booking our holiday as stress free as possible and was a call or text away whenever I was unsure of something. Nothing was ever too much trouble and her recommendations and knowledge made our holiday thr best it could be. We will definitely be booking again though Bonnie"}, {"id": "ffb-2025-07-26-haleypeacockdoherty", "p": "Facebook", "d": "2025-07-26", "n": "Haley Peacock-Doherty", "s": 0, "t": "wow wow wow\nwhat can I say about Bonnie other than she is a piece of magical heaven that came to save the day when booking out trip to Disneyland. It was so confusing and I wasnt sure what to book when. Bonnie made the experience really easy and magical and we now have the perfect trip booked"}, {"id": "ffb-2025-06-04-sammiefarquhar", "p": "Facebook", "d": "2025-06-04", "n": "Sammie Farquhar", "s": 0, "t": "Bonni made our trip easy and stress free from start to finish. As a first timer to disney she was happy to answer LOTS of questions with lots of information. She gave lots of different options for booking to make our holiday perfect for us, she got to know us as a family and gave lots of tips and tricks to what would help us along the way. Bonni checked in with us up to the booking date and was at the end of the phone whilst we was on our trip too. Our trip was a suprise for the children and bonni matched my excitement on surprising them! She sure added that extra magic and sparkle on our trip and would 100% recommend this lady to anybody!\nThank you"}, {"id": "ffb-2025-06-02-cattinashinn", "p": "Facebook", "d": "2025-06-02", "n": "Cattina Shinn", "s": 0, "t": "5 stars for sure!! Bonni is a life saver!! I couldn’t plan our trip so easy without her! Highly recommend!!"}, {"id": "ffb-2025-05-29-louisacrosland", "p": "Facebook", "d": "2025-05-29", "n": "Louisa Crosland", "s": 0, "t": "We had an amazing trip and with some inside knowledge from Bonni we got to have a personal meet n greet with Festival of Music Minnie!"}, {"id": "ffb-2025-05-27-amyemarshall", "p": "Facebook", "d": "2025-05-27", "n": "Amye Marshall", "s": 0, "t": "From the moment we started planning our magical adventure to Disneyland Paris, it was clear that we had found our very own fairy godmother in “Bibbidi Bobbidi Bonni”!\nAs we sit on the train heading home from an enchanting four nights and five days at the stunning Newport Bay Hotel, we can’t help but reflect on the seamless wonder of our trip, all thanks to Bonni’s impeccable organization and dedication. From our first inquiry, she was like a sprinkle of pixie dust, turning our dreams into reality with her magical touch.\nBonni was not just a travel agent; she was our guide through the whimsical world of Disney. She kept in constant contact, always just a message away on email or WhatsApp. Her personalized tips and tricks were invaluable, especially for navigating the parks with our little princess who dreams of being a Disney royalty! She provided us with insider knowledge that made our experience truly unforgettable—whether it was a secret spot for the best character interactions or the best times to hit the rides, Bonni's insights felt like pure magic!\nWe especially appreciated the half-board meal plan she arranged for us. Each meal was a delightful experience, perfectly timed to keep our energy up for all the adventures! Bonni even sent us reminders about online check-ins and a delightful countdown to our magical getaway, which made the anticipation so much more exciting.\nEven when we encountered a couple of bumps along the way, Bonni’s quick responses were nothing short of heroic. With the speed of Mickey himself, she swooped in to resolve any hiccups, ensuring our trip remained a fairy tale from start to finish. It was as if she had a magic wand, effortlessly fixing everything before we even had time to worry!\nBonni’s exceptional service is truly unmatched, and her prices are unbeatable. Why book directly when you can have a personal fairy godmother to sprinkle a little extra magic on your holiday? Her passion for creating unforgettable experiences shines through in every detail, making her an absolute rock star in the world of travel planning!\nIn summary, if you are looking to create your own Disney dream holiday, look no further than Bibbidi Bobbidi Bonni. She has not only made our trip seamless and stress-free, but she has also turned our vacation into a cherished family memory filled with laughter, joy, and endless magic. We are forever grateful for her whimsical touch and can’t wait to plan our next adventure with her!\nThank you, Bonni, for being our ultimate fairy godmother!"}, {"id": "ffb-2025-05-21-louisewoolley", "p": "Facebook", "d": "2025-05-21", "n": "Louise Woolley", "s": 0, "t": "One word - S-U-P-E-R-C-A-L-I-F-R-A-G-I-L-I-S-T-I-C-E-X-P-I-A-L-I-D-O-C-I-O-U-S !!!! Bonni is simply amazing and has helped me to book one of my bucket list trips on a Disney Cruise! She went above and beyond to get me exactly what I wanted and more. At the last minute, I needed to add another adult (they wanted in when I showed them the virtual cruise!) and it was no problem. She answered my endless questions, got us a perfectly placed room and has been an absolute dream to work with to build our holiday. Would absolutely recommend and will definitely be using you again! xx"}, {"id": "ffb-2025-04-28-alexparlour", "p": "Facebook", "d": "2025-04-28", "n": "Alex Parlour", "s": 0, "t": "My own fairy godmother Bonni is or miricle worker.. I couldn't of done my trip without her.. her magical tips got us front row and a high five from Stitch who we were struggling to see with this new virtual queue..it made my daughters holiday.. I was in disney for 4 days and tried the virtual queue and failed each time.. with Bonnis tips on our last try we got in the queue and made my daughters dream come true... honestly me and my friend were both crying down the phone to her and she will never know how greatful I am.. (BTW we never cry\n) would 100% recommend Bonni .. because of Bonnis help.. we done all rides and shows and got the best views each time.. my daughter spent her 6th birthday with the best experience of disney and I will forever be greatful"}, {"id": "ffb-2025-03-06-joday", "p": "Facebook", "d": "2025-03-06", "n": "Jo Day", "s": 0, "t": "The most helpful person on the internet"}, {"id": "ffb-2025-02-22-thomaslevoireharris", "p": "Facebook", "d": "2025-02-22", "n": "Thomas Levoire Harris", "s": 0, "t": "I cant rate Bonni highly enough, she is with you every step of the way from booking right through till when you get back, she will always get you the best deals and make sure that the choices are right for your family holiday needs, you will also get completely personalised information about the whole trip with regular updates, unlike other companies that just book your holiday and tell you where to go with Bonni you are definatley part of her holiday family and not just a number on a screen, I will be using Bonni for all my future trips and will be recomending to everyone I know thank you so much Bonni"}, {"id": "ffb-2025-02-10-samanthashort", "p": "Facebook", "d": "2025-02-10", "n": "Samantha Short", "s": 0, "t": "Where do I start…I wanted to leave a review to firstly thank Bonnie for the amazing Disneyland Paris trip but also to provide reassurance to others who are thinking of booking through her. I was sceptical about handing over our money to a random Disney lover I found scrolling through TikTok but it was the reviews that convinced me. Bonni took care of everything and I genuinely feel she cared about our holiday as much as I did. From start to finish she was on the end of the phone for all my silly questions and the “Magic Pack” she created was an amazing touch we never would have had booking independently. I work long shifts and it was a surprise for our children, Bonni was available to me to book during “unsocial” hours to fit around our hectic life. I’d recommend Bonni to anyone planning a Disney trip"}, {"id": "ffb-2025-01-20-channonhillyer", "p": "Facebook", "d": "2025-01-20", "n": "Channon Hillyer", "s": 0, "t": "From the first message everything has just been a dream! gone above and beyond for 2 families who never thought this would be possible. we nearly ended up in Butlins! everything we looked at just wouldn't add up or even make sense ! now we have our dream trip booked 4 adults 5 children with 2 day park tickets in an amazing hotel b &B at over half of what one of the quotes was! I cannot thank you enough!! for being up most honest with us to getting us the most magical deal"}, {"id": "ffb-2025-01-20-ambermayfriday", "p": "Facebook", "d": "2025-01-20", "n": "Amber May Friday", "s": 0, "t": "Bonnie was absolutely fabulous! So informative, super efficient and quick to reply. I had my DLP holiday booked in a matter of hours after first messaging on FB. I would highly recommend and I would always use Bonnie as an independent agent any time I go in the future. Bonnie also secured a lower price than I had been quoted online. THANK YOU"}, {"id": "ffb-2025-01-07-chloejade", "p": "Facebook", "d": "2025-01-07", "n": "Chloe Jade", "s": 0, "t": "Booked a last minute trip to Disneyland Paris and Bonni helped with booking the hotel, Eurostar, photopass and luggage express! We had the best holiday and we went at such a magical time! I’ve just enquired for a price for my next booking! Thank you!"}, {"id": "ffb-2025-01-05-victoriablakemore", "p": "Facebook", "d": "2025-01-05", "n": "Victoria Blakemore", "s": 0, "t": "Bonni is truly amazing and really full of magic.\nShe sorted everything for our trip today and we have 150 days to go! Excited doesn’t begin to cover it.\nWe are so grateful for everything she did today in booking our trip but knowing she’s there all the way to D day and beyond.\nTrying to book a Disney trip is a daunting thing, there are soo many sites and so many options and so many Facebook groups with so many tips and tricks.\nBonni knows them all, she got us not only a better room but came in hundreds cheaper than me trying to do it myself, not even including the added extras and her invaluable knowledge and always being there at the phone. You cannot buy that kind of amazing customer service.\nI’ve already recommended her to two other families and spoken to her about an additional holiday we are hoping to take in Dec 2025.\nMagical Bonni, if we do any more trips to Disney she’s who we will be calling first. Xxx"}, {"id": "ffb-2024-12-30-nicolereannewhite", "p": "Facebook", "d": "2024-12-30", "n": "Nicole Reanne White", "s": 0, "t": "She booked me an amazing trip to Disney and there was little effort on my end! She found exactly what I wanted for a great price and has been helping me with every question I've had!"}, {"id": "ffb-2024-12-06-jodycox", "p": "Facebook", "d": "2024-12-06", "n": "Jody Cox", "s": 0, "t": "Bonni was amazing, I took a sneaky overnight stay recently and she made sure I had a massive info pack showing all the meet and greet spots, the parade routes and info on all the new festive snacks and food! It can be overwhelming to know where to start but Bonni made it so easy.\nwas lovely to meet her in the park as well"}, {"id": "ffb-2024-12-02-aleksandarobucina", "p": "Facebook", "d": "2024-12-02", "n": "Aleksandar Obucina", "s": 0, "t": "When I was in DLP in October I had barely missed Joy on my last day of my trip\nWhen they announced her for the DLP Annual Pass Christmas Night Bibbidi Bobbidi Bonni did instantly think of me and messaged me about the good news right away\nDuring the actual Pass Night she then did ABSOLUTELY EVERYTHING in her power to make sure I would get to meet Joy!\nWithout her amazing \"character meeting spot finding skills\" I would have probably never even found the right spot, not to mention getting so many cute pics with Joy (which were all taken by Bibbidi Bobbidi Bonni because I'm REALLY bad with taking selfies\nThank you so much for making that evening so magical\nfor me Bibbidi Bobbidi Bonni - you truly are a Disney Fairy Godmother, even when you're not on the job"}, {"id": "ffb-2024-11-04-racheljones", "p": "Facebook", "d": "2024-11-04", "n": "Rachel Jones", "s": 0, "t": "I came across Bonni when researching for a Disneyland Paris holiday.\nBonni is full of knowledge and took all the stress away - handling the booking and my many many subsequent questions!\nBonni gave us lots of helpful hints and tips and a tailored guide for our family.\nWe had an amazing holiday and I would re book with Bonni in a heartbeat!"}, {"id": "ffb-2024-11-03-kaylashield", "p": "Facebook", "d": "2024-11-03", "n": "Kayla Shield", "s": 0, "t": "I came across Bonni when looking for Disneyland trips for me and my family of 5.\nFrom the get to Bonni was super helpful and full of knowledge about all our needs for our trip.\nBonni stayed in contact throughout the months leading up to our holiday which was reassuring and gave us all the useful tips for our trip that we would not have known!\nWould 100% recommend and use Bonni again in the future.\nFab service, thank you for helping make our trip so special!"}, {"id": "ffb-2024-10-14-tonicroston", "p": "Facebook", "d": "2024-10-14", "n": "Toni Croston", "s": 0, "t": "I came across bonni while searching about Disney world. After speaking to me and my other half she came back with an amazing holiday we just couldn’t turn down! I told her how much stress looking at Disney was giving me and she rest assured me she would help me out in any possible way and she did just that if not more! All the “silly” questions didn’t feel silly anymore asking her as she reassured me and gave me all the information we needed! We have now booked a 14 night holiday to Orlando for the whole family with the help of Bonni, I would 100% recommend her to everyone! Thank you so much lovely!!"}, {"id": "ffb-2024-10-01-daisybiggerstaff", "p": "Facebook", "d": "2024-10-01", "n": "Daisy Biggerstaff", "s": 0, "t": "I can across Bonni on TikTok, I got in touch and from the first message I just knew that I was going to be able to book an amazing trip for my daughters. This was all down to Bonni our fairy godmother. I would recommend Bonni to anyone now. She is so knowledgeable, friendly and helpful.\nI can not wait for our trip next year and all the updates and count down that we have started.\nThank you so much Bonni x"}, {"id": "ffb-2024-09-08-scotthastings", "p": "Facebook", "d": "2024-09-08", "n": "Scott Hastings", "s": 0, "t": "I had never booked anything this way but I could not of asked for a better person. Bonni answered all of my questions and even the ones I threw at her last min! I can't wait for our trip next year!\nThank you so much for all the help in booking and finding us the best deal."}, {"id": "ffb-2024-09-07-katielouise", "p": "Facebook", "d": "2024-09-07", "n": "Katie Louise", "s": 0, "t": "Bonni. What can I say. Thank you for making this whole experience so magical and I haven’t even been yet. This planning, chatting, giggling, the holiday is lasting for more than five days! Thank you for EVERYTHING can’t wait to start planning 2026 with you\nBonni certainly helps dreams come true"}, {"id": "ffb-2024-09-06-teganvorley", "p": "Facebook", "d": "2024-09-06", "n": "Tegan Vorley", "s": 0, "t": "I have just booked a trip to Disneyland Paris through Bonni, and the experience has been nothing short of magical! From the moment I inquired, she has been incredibly attentive, knowledgeable, and patient, guiding me through every detail of the trip. Bonni handled everything from the accommodations to park tickets and dining options, ensuring I have the best experience possible.\nWhat impressed me most was her personal touch – she provided fantastic knowledge on all things Disney!\nIf you're looking for a seamless and stress-free way to plan your Disney adventure, I can't recommend Bonni enough. She made the whole process smooth and magical, and I can’t wait to be at Disney next year!"}, {"id": "ffb-2024-09-05-laurenduffy", "p": "Facebook", "d": "2024-09-05", "n": "Lauren Duffy", "s": 0, "t": "I found Bonni on tiktok when mentioning the 2025/26 dates being released, got an enquiry form off her and from there it was all really easy so we went ahead and booked through her! She’s really quick to respond and easy to get hold of with the extra questions I thought of after having already sent my form! Plus it seems like she has so many hints and tips under her belt that we will always be happy to take on board! Thank you again, can’t wait!"}, {"id": "ffb-2024-09-04-margaretmealeysmith", "p": "Facebook", "d": "2024-09-04", "n": "Margaret Mealey Smith", "s": 0, "t": "i first came across Bonni on TikTok when I saw her video about the 2025/2026 dates being released. Sent her a message and from there it was honestly plain sailing and our first Disney trip is booked!! Honestly so glad and appreciative that I found Bonnie as I was so stressed trying to organise this myself, so having Bonnie on hand has been an absolute pleasure\nBonnie is so lovely and made sure she got us exactly what we were after and explained all the extras which was really helpful as we've never done a Disney holiday and I know she will be on hand leading upto our holiday"}, {"id": "ffb-2024-06-17-joycecrisell", "p": "Facebook", "d": "2024-06-17", "n": "Joyce Crisell", "s": 0, "t": "Bonni very helpful with our request, nothing was too much trouble.\nI highly recommend her for your travel needs."}, {"id": "ffb-2024-05-28-donnaskipp", "p": "Facebook", "d": "2024-05-28", "n": "Donna Skipp", "s": 0, "t": "Bonni has been an absolute star with helping me to secure a referral booking for a friend with some very specific requirements! not only was the quote received cheaper than the one that I had found via the travel operators website, but the attention to detail, the extra touches added to make the trip truly unforgettable and the keeping in contact throughout the whole process - Bonni honestly went above and beyond to make everything perfect. I would not hesitate in recommending Bonni, and very much hope that we get to work together again in the future xx"}, {"id": "ffb-2024-05-01-anjakaminskas", "p": "Facebook", "d": "2024-05-01", "n": "Anja Kaminskas", "s": 0, "t": "Bonni is absolutely magical\nSo happy to have stumbled across her page!\nShe is soo helpful , goes above and beyond… or should I say to infinity and beyond\nHonestly from just asking the basics to booking it’s been so easy and stress free!"}, {"id": "ffb-2024-04-14-sharonpreen", "p": "Facebook", "d": "2024-04-14", "n": "Sharon Preen", "s": 0, "t": "I came across this page late last night and I’m so glad I did as I messaged the lovely bonni today to enquire about booking and she has been absolutely amazing and transparent with everything and very helpful and thanks to this amazing lady me and my 2 kids are now of to Disney"}, {"id": "ffb-2024-03-12-letitiaredmond", "p": "Facebook", "d": "2024-03-12", "n": "Letitia Redmond", "s": 0, "t": "This lady is a kind , caring and beautiful soul inside and out. She has helped me to book some lovely getaways and puts her heart and soul into the business! 100% reccomend!! Thank you Bonni xx"}];
+</script>
+<script>
+(function(){
+  const W = 1080, H = 1920;
+  const C = {navy:"#1D1338", purple:"#46349A", gold:"#E9C490", pink:"#FFD3EA", soft:"#4A4266", pale:"#F4FAFC", muted:"#BDB3D6"};
+  const REVIEW_URL = "g.page/r/CeVHKQZVmGvDEBM/review";
+  const SOURCE_OF = {Google: "Google review", Facebook: "Facebook review"};
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("card");
+  let ctx = canvas.getContext("2d");
+  const els = {review:$("review"), name:$("name"), trip:$("trip"), source:$("source"), photo:$("photo"),
+    real:$("realCheck"), download:$("download"), status:$("status"), count:$("count")};
+
+  // ---------- Saved looks (style + colours + trip), one per card, kept in this browser ----------
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem("bbbCardLooks") || "{}") || {}; } catch(e){ return {}; } },
+    set(v){ try { localStorage.setItem("bbbCardLooks", JSON.stringify(v)); } catch(e){} }
+  };
+  let LOOKS = store.get();
+  let defaultStyle = "midnight";
+  try { const s = localStorage.getItem("bbbReviewStyle"); if (s) defaultStyle = s; } catch(e){}
+
+  // Current editor state
+  let current = null;          // review id being edited, or null for a pasted one
+  let rating = 5;              // 0 = "Recommended" with no stars
+  let photoImg = null;
+  let style = defaultStyle;
+  let colours = {};            // overrides: bg, accent, card, text, name
+
+  // ---------- Colour helpers ----------
+  const hexRgb = h => { const m = String(h).replace("#","").match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i); return m ? [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16)] : [0,0,0]; };
+  const rgba = (h, a) => { const [r,g,b] = hexRgb(h); return `rgba(${r},${g},${b},${a})`; };
+  const lum = h => { const c = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; };
+  const shade = (h, k) => { const [r,g,b] = hexRgb(h).map(v => Math.max(0, Math.min(255, Math.round(v * k)))); return "#" + [r,g,b].map(v => v.toString(16).padStart(2,"0")).join(""); };
+
+  // ---------- Star buttons ----------
+  const starSvg = (fill) => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="${fill}"/></svg>`;
+  const starsWrap = $("stars");
+  for (let i = 1; i <= 5; i++){
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", i + (i === 1 ? " star" : " stars"));
+    b.addEventListener("click", () => { rating = i; paintStarButtons(); draw(); });
+    starsWrap.appendChild(b);
+  }
+  const recBtn = document.createElement("button");
+  recBtn.type = "button"; recBtn.className = "rec"; recBtn.textContent = "No stars";
+  recBtn.setAttribute("aria-label", "No stars, show Recommended instead");
+  recBtn.addEventListener("click", () => { rating = 0; paintStarButtons(); draw(); });
+  starsWrap.appendChild(recBtn);
+  function paintStarButtons(){
+    [...starsWrap.children].forEach((b, idx) => {
+      if (b === recBtn){ b.classList.toggle("on", rating === 0); b.setAttribute("aria-pressed", rating === 0 ? "true" : "false"); return; }
+      const on = idx < rating;
+      b.classList.toggle("on", on);
+      b.innerHTML = starSvg(on ? C.gold : "#D6D1E4");
+      b.setAttribute("aria-pressed", idx + 1 === rating ? "true" : "false");
+    });
+  }
+  paintStarButtons();
+
+  // ---------- Drawing helpers (all draw on the current ctx) ----------
+  function starPath(cx, cy, outer, inner){
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++){
+      const r = i % 2 === 0 ? outer : inner;
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function sparkleC(cx, cy, s, alpha, color){
+    ctx.save(); ctx.globalAlpha = Math.min(alpha, 1); ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(cx, cy - s);
+    ctx.quadraticCurveTo(cx, cy, cx + s, cy); ctx.quadraticCurveTo(cx, cy, cx, cy + s);
+    ctx.quadraticCurveTo(cx, cy, cx - s, cy); ctx.quadraticCurveTo(cx, cy, cx, cy - s);
+    ctx.fill(); ctx.restore();
+  }
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function centred(text, y, font, color){
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(text, W / 2, y);
+  }
+  function fitSingleLine(text, maxW, weightFamily, start, min){
+    let s = start;
+    while (s > min){ ctx.font = `${weightFamily.replace("{s}", s)}`; if (ctx.measureText(text).width <= maxW) break; s -= 1; }
+    return s;
+  }
+  function wrap(text, maxW){
+    const lines = [];
+    const paras = text.replace(/\r/g, "").split(/\n\s*\n|\n/).map(p => p.trim()).filter(Boolean);
+    paras.forEach((para, pi) => {
+      const words = para.split(/\s+/);
+      let line = "";
+      for (const w of words){
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width <= maxW){ line = test; continue; }
+        if (line) lines.push({t: line});
+        if (ctx.measureText(w).width > maxW){
+          let chunk = "";
+          for (const ch of w){
+            if (ctx.measureText(chunk + ch).width > maxW){ lines.push({t: chunk}); chunk = ch; }
+            else chunk += ch;
+          }
+          line = chunk;
+        } else line = w;
+      }
+      if (line) lines.push({t: line});
+      if (pi < paras.length - 1) lines.push({gap: true});
+    });
+    return lines;
+  }
+  function fitText(text, maxW, maxH, fontFn, LH){
+    fontFn = fontFn || (s => `400 ${s}px Poppins`); LH = LH || 1.42; const GAP = 0.5;
+    let lo = 16, hi = 68, best = null;
+    while (lo <= hi){
+      const mid = (lo + hi) >> 1;
+      ctx.font = fontFn(mid);
+      const lines = wrap(text, maxW);
+      const h = lines.reduce((sum, l) => sum + (l.gap ? mid * GAP : mid * LH), 0);
+      if (h <= maxH){ best = {size: mid, lines, h, LH, GAP}; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    if (!best){
+      ctx.font = fontFn(16);
+      const lines = wrap(text, maxW);
+      best = {size: 16, lines, h: lines.length * 16 * LH, LH, GAP};
+    }
+    return best;
+  }
+  function glowAt(x, y, r, rgb, a){
+    const g = ctx.createRadialGradient(x, y, 40, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function blob(x, y, r, rgb, a){
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.6, `rgba(${rgb},${a*0.55})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function diamond(x, y, s, color){
+    ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function gildedFrame(col){
+    ctx.strokeStyle = col; ctx.lineWidth = 3; roundRect(48, 48, W-96, H-96, 28); ctx.stroke();
+    ctx.lineWidth = 1.5; roundRect(66, 66, W-132, H-132, 18); ctx.stroke();
+    [[48,48],[W-48,48],[48,H-48],[W-48,H-48]].forEach(([x,y]) => diamond(x, y, 16, col));
+  }
+
+  // ---------- Styles ----------
+  const THEMES = {
+    midnight: {
+      bg(){ const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1D1338"); g.addColorStop(1,"#241848");
+        ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+        glowAt(W/2, 380, 900, "70,52,154", 0.75); glowAt(W, H, 800, "70,52,154", 0.45); },
+      sparkles: {color: C.gold, scale: 1},
+      brand: C.gold, tagline: C.muted, ring: C.gold,
+      starOn: C.gold, starOff: "rgba(233,196,144,0.55)",
+      card: {fill: "#FFFFFF", shadow: "rgba(0,0,0,0.35)", border: null, tab: C.pink},
+      quote: C.gold, text: C.navy, textFont: s => `400 ${s}px Poppins`, placeholder: "#C9C3DA",
+      name: C.purple, underline: C.gold, meta: C.soft,
+      ask: C.gold, url: C.pale, urlPill: null,
+      defaults: {bg: "#1D1338", accent: "#E9C490", card: "#FFFFFF", text: "#1D1338", name: "#46349A"}
+    },
+    blush: {
+      bg(){ ctx.fillStyle = "#F4FAFC"; ctx.fillRect(0,0,W,H);
+        blob(140, 260, 420, "255,211,234", 0.95); blob(980, 760, 460, "227,223,242", 0.95);
+        blob(120, 1500, 420, "227,223,242", 0.85); blob(960, 1780, 440, "255,211,234", 0.9); },
+      sparkles: {color: C.purple, scale: 0.55, lift: 0.25},
+      brand: C.navy, tagline: C.purple, ring: C.pink,
+      starOn: C.purple, starOff: "rgba(70,52,154,0.3)",
+      card: {fill: "rgba(255,255,255,0.92)", shadow: "rgba(29,19,56,0.12)", border: "#D6D1E4", tab: C.gold},
+      quote: C.pink, quoteStroke: C.purple, text: C.navy, textFont: s => `400 ${s}px Poppins`, placeholder: "#BDB3D6",
+      name: C.navy, underline: C.pink, underlineH: 12, meta: C.soft,
+      ask: C.purple, url: C.navy, urlPill: C.pink,
+      defaults: {bg: "#F4FAFC", accent: "#46349A", card: "#FFFFFF", text: "#1D1338", name: "#1D1338"}
+    },
+    gilded: {
+      bg(){ ctx.fillStyle = "#1D1338"; ctx.fillRect(0,0,W,H);
+        glowAt(W/2, H/2, 1000, "70,52,154", 0.45); gildedFrame(C.gold); },
+      sparkles: {color: C.gold, scale: 0.6, only: [0,1,5,6], drop: 60},
+      brand: C.gold, tagline: C.muted, ring: C.gold,
+      starOn: C.gold, starOff: "rgba(233,196,144,0.4)",
+      card: null,
+      quote: C.gold, text: C.pale, textFont: s => `italic 400 ${s}px Newsreader`, lineHeight: 1.36, placeholder: "#6F6596",
+      name: C.gold, underline: null, divider: true, dividerCol: C.gold, meta: C.muted,
+      ask: C.pink, url: C.pale, urlPill: null,
+      defaults: {bg: "#1D1338", accent: "#E9C490", card: null, text: "#F4FAFC", name: "#E9C490"}
+    }
+  };
+
+  // A theme with this card's colour choices laid over it
+  function themeFor(styleName, ov){
+    const base = THEMES[styleName] || THEMES.midnight;
+    const T = Object.assign({}, base, {sparkles: Object.assign({}, base.sparkles), card: base.card ? Object.assign({}, base.card) : null});
+    ov = ov || {};
+    if (ov.bg){
+      const bg = ov.bg, dark = lum(bg) < 0.35;
+      const glow = hexRgb(dark ? shade(bg, 1.9) : shade(bg, 0.92)).join(",");
+      T.bg = () => {
+        const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0, bg); g.addColorStop(1, shade(bg, dark ? 1.25 : 0.96));
+        ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+        glowAt(W/2, 380, 900, glow, dark ? 0.55 : 0.6); glowAt(W, H, 800, glow, dark ? 0.35 : 0.4);
+        if (styleName === "gilded") gildedFrame(ov.accent || base.defaults.accent);
+      };
+      T.tagline = dark ? rgba("#FFFFFF", 0.72) : rgba("#1D1338", 0.7);
+      T.url = dark ? C.pale : C.navy;
+      if (!T.card){ T.meta = dark ? rgba("#FFFFFF", 0.7) : C.soft; T.placeholder = dark ? "#6F6596" : "#BDB3D6";
+        T.text = dark ? C.pale : C.navy; if (!dark) T.name = C.navy; }
+      if (!ov.accent) T.brand = dark ? (styleName === "blush" ? C.gold : base.brand) : C.navy;
+    }
+    if (ov.accent){
+      const a = ov.accent;
+      Object.assign(T, {brand: a, ring: a, starOn: a, starOff: rgba(a, 0.45), quote: a, ask: a, dividerCol: a});
+      T.sparkles.color = a;
+      if (T.underline) T.underline = a;
+      if (!T.card) T.name = a;
+      if (T.quoteStroke) T.quoteStroke = shade(a, 0.7);
+      if (styleName === "gilded" && !ov.bg) T.bg = () => { ctx.fillStyle = "#1D1338"; ctx.fillRect(0,0,W,H); glowAt(W/2, H/2, 1000, "70,52,154", 0.45); gildedFrame(a); };
+    }
+    if (ov.card && T.card){ T.card.fill = ov.card; T.meta = lum(ov.card) < 0.35 ? rgba("#FFFFFF", 0.7) : C.soft; }
+    if (ov.wt){ const wt = ov.wt; T.textFont = styleName === "gilded" ? (s => `italic ${wt} ${s}px Newsreader`) : (s => `${wt} ${s}px Poppins`); }
+    if (ov.text) T.text = ov.text;
+    if (ov.name) T.name = ov.name;
+    return T;
+  }
+
+  // ---------- Paint one card onto the current ctx ----------
+  function paint(d){
+    const T = themeFor(d.style, d.colours);
+    const review = (d.review || "").trim(), name = (d.name || "").trim(), trip = (d.trip || "").trim(), source = d.source || "";
+    ctx.save(); T.bg(); ctx.restore();
+
+    const SP = [[120,150,18,.55],[960,210,24,.6],[880,90,10,.4],[70,520,12,.35],[1010,640,14,.45],
+     [150,1800,16,.4],[940,1820,20,.5],[60,1150,10,.3],[1030,1300,12,.35],[540,96,9,.4]];
+    SP.forEach((s, i) => {
+      if (T.sparkles.only && !T.sparkles.only.includes(i)) return;
+      sparkleC(s[0], s[1] + (T.sparkles.drop || 0), s[2], s[3] * T.sparkles.scale + (T.sparkles.lift || 0), T.sparkles.color);
+    });
+
+    let y = 290;
+    const brandSize = fitSingleLine("Bibbidi Bobbidi Bonni", 880, "700 {s}px 'Playfair Display SC'", 66, 40);
+    centred("Bibbidi Bobbidi Bonni", y, `700 ${brandSize}px 'Playfair Display SC'`, T.brand);
+    centred("The Travel Fairy Godmother", y + 58, "italic 400 40px Newsreader", T.tagline);
+
+    y = y + 110;
+    if (d.photo){
+      const r = 175, cx = W / 2, cy = y + r + 10;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r + 12, 0, Math.PI * 2); ctx.fillStyle = T.ring; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+      const iw = d.photo.naturalWidth, ih = d.photo.naturalHeight;
+      const scale = Math.max((2 * r) / iw, (2 * r) / ih);
+      ctx.drawImage(d.photo, cx - iw * scale / 2, cy - ih * scale / 2, iw * scale, ih * scale);
+      ctx.restore();
+      y = cy + r + 12 + 40;
+    } else y += 30;
+
+    const sOuter = 44, sInner = 19, gap = 112, sy = y + sOuter;
+    if (d.rating > 0){
+      const startX = W / 2 - gap * 2;
+      for (let i = 0; i < 5; i++){
+        starPath(startX + i * gap, sy, sOuter, sInner);
+        if (i < d.rating){ ctx.fillStyle = T.starOn; ctx.fill(); }
+        else { ctx.lineWidth = 4; ctx.strokeStyle = T.starOff; ctx.stroke(); }
+      }
+    } else {
+      const label = source === "Facebook review" ? "Recommended on Facebook" : "Highly recommended";
+      centred(label, sy + 16, "italic 500 54px Newsreader", T.starOn);
+    }
+    y = sy + sOuter + 50;
+
+    const cardX = 80, cardW = W - 160, cardTop = y, cardBottom = 1545;
+    if (T.card){
+      ctx.save();
+      ctx.shadowColor = T.card.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+      roundRect(cardX, cardTop, cardW, cardBottom - cardTop, 44);
+      ctx.fillStyle = T.card.fill; ctx.fill();
+      ctx.restore();
+      if (T.card.border){ ctx.lineWidth = 2; ctx.strokeStyle = T.card.border; roundRect(cardX, cardTop, cardW, cardBottom - cardTop, 44); ctx.stroke(); }
+      roundRect(W / 2 - 70, cardTop - 6, 140, 12, 6); ctx.fillStyle = T.card.tab; ctx.fill();
+    }
+
+    if (T.quoteStroke){
+      ctx.font = "700 170px 'Playfair Display SC'"; ctx.textAlign = "center";
+      ctx.fillStyle = T.quote; ctx.fillText("“", W / 2, cardTop + 150);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = T.quoteStroke; ctx.strokeText("“", W / 2, cardTop + 150);
+    } else centred("“", cardTop + 150, `700 ${T.card ? 170 : 200}px 'Playfair Display SC'`, T.quote);
+
+    const meta = [trip, source].filter(Boolean).join("  |  ");
+    const footerH = meta ? 170 : 120;
+    const textTop = cardTop + 175;
+    const textBottom = cardBottom - footerH - (T.divider ? 70 : 30);
+    const padX = T.card ? 80 : 70, maxW = cardW - padX * 2;
+
+    if (review){
+      const fit = fitText(review, maxW, textBottom - textTop, T.textFont, T.lineHeight || 1.42);
+      ctx.font = T.textFont(fit.size); ctx.fillStyle = T.text; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      let ty = textTop + (textBottom - textTop - fit.h) / 2 + fit.size * 1.0;
+      fit.lines.forEach(l => { if (l.gap){ ty += fit.size * fit.GAP; return; } ctx.fillText(l.t, W / 2, ty); ty += fit.size * fit.LH; });
+    } else {
+      centred("Paste a real client review", (textTop + textBottom) / 2, "500 44px Poppins", T.placeholder);
+      centred("or pick one from Your reviews below", (textTop + textBottom) / 2 + 62, "400 34px Poppins", T.placeholder);
+    }
+
+    const nameY = cardBottom - footerH + 50;
+    if (T.divider){
+      ctx.strokeStyle = T.dividerCol; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W/2 - 150, nameY - 78); ctx.lineTo(W/2 - 24, nameY - 78);
+      ctx.moveTo(W/2 + 24, nameY - 78); ctx.lineTo(W/2 + 150, nameY - 78); ctx.stroke();
+      diamond(W/2, nameY - 78, 9, T.dividerCol);
+    }
+    const shownName = name || "First name";
+    const nameSize = fitSingleLine(shownName, maxW, "700 {s}px 'Playfair Display SC'", 58, 32);
+    ctx.font = `700 ${nameSize}px 'Playfair Display SC'`;
+    const nw = Math.min(ctx.measureText(shownName).width, 420);
+    if (T.underline){
+      const uh = T.underlineH || 6;
+      ctx.fillStyle = T.underline;
+      roundRect(W / 2 - nw / 2, nameY + (uh > 6 ? 2 : 18), nw, uh, uh / 2); ctx.fill();
+    }
+    centred(shownName, nameY, `700 ${nameSize}px 'Playfair Display SC'`, name ? T.name : T.placeholder);
+    if (meta){
+      const ms = fitSingleLine(meta, maxW, "400 {s}px Poppins", 32, 22);
+      centred(meta, nameY + 78, `400 ${ms}px Poppins`, T.meta);
+    }
+
+  }
+  // Paint onto any canvas at any size
+  function paintOn(cv, d){
+    const saved = ctx; ctx = cv.getContext("2d");
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    try { paint(d); } finally { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx = saved; }
+  }
+
+  // ---------- Reviews library ----------
+  const byId = new Map(REVIEWS.map(r => [r.id, r]));
+  const firstName = n => String(n || "").trim().split(/\s+/)[0] || "";
+  function cardData(r){
+    const look = LOOKS[r.id] || {};
+    return { review: r.t, name: firstName(r.n), trip: look.trip || "", source: SOURCE_OF[r.p] || "",
+      rating: r.s || 0, style: look.style || defaultStyle, colours: look.colours || {}, photo: null };
+  }
+
+  // ---------- Style buttons ----------
+  const styleBtns = [...document.querySelectorAll("#styles button")];
+  function paintStyleButtons(){ styleBtns.forEach(b => b.classList.toggle("on", b.dataset.style === style)); }
+  styleBtns.forEach(b => b.addEventListener("click", () => {
+    style = b.dataset.style; colours = {}; paintStyleButtons(); paintColourInputs();
+    if (!current){ defaultStyle = style; try { localStorage.setItem("bbbReviewStyle", style); } catch(e){} }
+    saveLook(); draw();
+  }));
+  paintStyleButtons();
+
+  // ---------- Colour inputs ----------
+  const CKEYS = ["bg", "accent", "card", "text", "name"];
+  const cIn = {bg: $("cBg"), accent: $("cAccent"), card: $("cCard"), text: $("cText"), name: $("cName")};
+  function paintColourInputs(){
+    const def = (THEMES[style] || THEMES.midnight).defaults;
+    CKEYS.forEach(k => {
+      const v = colours[k] || def[k];
+      cIn[k].value = v || "#FFFFFF";
+      cIn[k].disabled = k === "card" && !def.card;
+      cIn[k].closest("label").classList.toggle("off", k === "card" && !def.card);
+    });
+    $("cardNote").hidden = !!def.card;
+    paintPresets();
+  }
+  CKEYS.forEach(k => cIn[k].addEventListener("input", () => { colours[k] = cIn[k].value; saveLook(); draw(); }));
+  $("resetColours").addEventListener("click", () => { colours = {}; paintColourInputs(); saveLook(); draw(); });
+  $("applyAll").addEventListener("click", () => {
+    const look = {style, colours: Object.assign({}, colours)};
+    REVIEWS.forEach(r => { LOOKS[r.id] = Object.assign({}, LOOKS[r.id] || {}, {style: look.style, colours: Object.assign({}, look.colours)}); });
+    defaultStyle = style; try { localStorage.setItem("bbbReviewStyle", style); } catch(e){}
+    store.set(LOOKS); renderLib();
+    flash("This look is now on every card.");
+  });
+  // ---------- Quote Studio style choices: background swatches, highlight, weight ----------
+  const PRESETS = {
+    navy:  {bg:"#1D1338", match:"gold"},
+    lilac: {bg:"#C9BCEA", match:"purple"},
+    pink:  {bg:"#E26FB4", match:"purple"},
+    blush: {bg:"#FFD3EA", match:"purple"},
+    gold:  {bg:"#E9C490", match:"purple"},
+    cloud: {bg:"#F4FAFC", match:"pink"}
+  };
+  // a version of each highlight for dark backgrounds and one for light, so it always shows up
+  const HLV = {
+    gold:   {dark:"#E9C490", light:"#B8893A"},
+    lilac:  {dark:"#C9BCEA", light:"#7A5FC9"},
+    pink:   {dark:"#FFD3EA", light:"#C24C92"},
+    purple: {dark:"#BDB3D6", light:"#46349A"}
+  };
+  const styleDefaults = () => (THEMES[style] || THEMES.midnight).defaults;
+  const curBg = () => String(colours.bg || styleDefaults().bg).toLowerCase();
+  const presetKey = () => Object.keys(PRESETS).find(k => PRESETS[k].bg.toLowerCase() === curBg()) || null;
+  const contrastOf = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const hlColour = key => { const v = HLV[key], bg = curBg(); return contrastOf(v.dark, bg) >= contrastOf(v.light, bg) ? v.dark : v.light; };
+  function applyHl(key){
+    colours.hl = key;
+    if (key === "auto"){
+      const p = presetKey();
+      if (p && colours.bg) colours.accent = hlColour(PRESETS[p].match); else delete colours.accent;
+      delete colours.hl;
+    } else colours.accent = hlColour(key);
+  }
+  function paintPresets(){
+    const pk = presetKey();
+    document.querySelectorAll("#presetCols .col").forEach(b => b.setAttribute("aria-pressed", b.dataset.col === pk));
+    const hl = colours.hl || (colours.accent ? "custom" : "auto");
+    document.querySelectorAll("#hls .opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.hl === hl));
+    const wt = colours.wt || 400;
+    document.querySelectorAll("#wts .opt").forEach(b => b.setAttribute("aria-pressed", +b.dataset.wt === wt));
+  }
+  function lookChanged(){ ["bg","accent"].forEach(k => { cIn[k].value = colours[k] || styleDefaults()[k] || "#FFFFFF"; }); paintPresets(); saveLook(); draw(); }
+  $("presetCols").addEventListener("click", e => {
+    const b = e.target.closest("[data-col]"); if (!b) return;
+    const bg = PRESETS[b.dataset.col].bg;
+    if (bg.toLowerCase() === String(styleDefaults().bg).toLowerCase()) delete colours.bg; else colours.bg = bg;
+    applyHl("auto");
+    lookChanged();
+  });
+  $("hls").addEventListener("click", e => { const b = e.target.closest("[data-hl]"); if (!b) return; applyHl(b.dataset.hl); lookChanged(); });
+  $("wts").addEventListener("click", e => {
+    const b = e.target.closest("[data-wt]"); if (!b) return;
+    const wt = +b.dataset.wt; if (wt === 400) delete colours.wt; else colours.wt = wt;
+    paintPresets(); saveLook(); draw();
+  });
+  cIn.accent.addEventListener("input", () => { colours.hl = "custom"; paintPresets(); saveLook(); });
+  cIn.bg.addEventListener("input", paintPresets);
+
+  // ---------- Save on phone ----------
+  $("phone").addEventListener("click", () => {
+    if ($("phone").disabled) return;
+    draw();
+    $("vimg").src = canvas.toDataURL("image/png");
+    $("viewer").classList.add("show");
+  });
+  $("vclose").addEventListener("click", () => $("viewer").classList.remove("show"));
+
+  paintColourInputs();
+
+  function saveLook(){
+    if (!current) return;
+    LOOKS[current] = {style, colours: Object.assign({}, colours), trip: els.trip.value.trim()};
+    store.set(LOOKS);
+    const fig = document.querySelector(`.libcard[data-id="${CSS.escape(current)}"] canvas`);
+    if (fig) paintOn(fig, cardData(byId.get(current)));
+  }
+
+  // ---------- Main draw ----------
+  function draw(){
+    paintOn(canvas, { review: els.review.value, name: els.name.value, trip: els.trip.value, source: els.source.value,
+      rating, style, colours, photo: photoImg });
+    updateState();
+  }
+  function updateState(){
+    const n = els.review.value.trim().length;
+    els.count.textContent = n + (n === 1 ? " character" : " characters");
+    const ready = n > 0 && els.name.value.trim().length > 0 && els.real.checked;
+    els.download.disabled = !ready;
+    $("phone").disabled = !ready;
+    $("editing").textContent = current ? `Editing ${firstName(byId.get(current).n) || "this review"}'s ${byId.get(current).p} review. Colours save to this card.` : "New card from a pasted review.";
+    if (!ready){
+      const missing = [];
+      if (!n) missing.push("the review");
+      if (!els.name.value.trim()) missing.push("their first name");
+      if (!els.real.checked) missing.push("tick the real review box");
+      els.status.textContent = "To download, add " + missing.join(", ").replace(/, ([^,]*)$/, " and $1") + ".";
+    } else if (!els.status.dataset.keep){
+      els.status.textContent = "Ready to download.";
+    }
+  }
+  function flash(msg){ els.status.dataset.keep = "1"; els.status.textContent = msg; }
+
+  // ---------- Inputs ----------
+  ["review","name","source","real"].forEach(k => els[k].addEventListener("input", () => { delete els.status.dataset.keep; draw(); }));
+  els.trip.addEventListener("input", () => { delete els.status.dataset.keep; saveLook(); draw(); });
+  els.real.addEventListener("change", draw);
+  els.photo.addEventListener("change", () => {
+    const f = els.photo.files && els.photo.files[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => { photoImg = img; $("photoName").textContent = f.name; $("removePhoto").hidden = false; draw(); };
+    img.onerror = () => { $("photoName").textContent = "That file couldn't be opened as an image"; };
+    img.src = URL.createObjectURL(f);
+  });
+  $("removePhoto").addEventListener("click", () => {
+    photoImg = null; els.photo.value = ""; $("photoName").textContent = "No photo chosen"; $("removePhoto").hidden = true; draw();
+  });
+  $("clear").addEventListener("click", () => {
+    current = null; style = defaultStyle; colours = {}; paintStyleButtons(); paintColourInputs();
+    els.review.value = ""; els.name.value = ""; els.trip.value = ""; els.source.value = "";
+    els.real.checked = false; rating = 5; paintStarButtons();
+    photoImg = null; els.photo.value = ""; $("photoName").textContent = "No photo chosen"; $("removePhoto").hidden = true;
+    $("fallback").style.display = "none"; markEditing();
+    delete els.status.dataset.keep; draw(); els.review.focus();
+  });
+  $("copyLink").addEventListener("click", async () => {
+    const link = $("reviewLink").textContent;
+    try { await navigator.clipboard.writeText(link); $("copyLink").textContent = "Copied"; }
+    catch(e){ $("copyLink").textContent = "Select and copy the link above"; }
+    setTimeout(() => $("copyLink").textContent = "Copy link", 2200);
+  });
+
+  // Load a review from the library into the editor
+  function edit(id){
+    const r = byId.get(id); if (!r) return;
+    const d = cardData(r);
+    current = id; style = d.style; colours = Object.assign({}, d.colours);
+    els.review.value = r.t; els.name.value = d.name; els.trip.value = d.trip; els.source.value = d.source;
+    els.real.checked = true; rating = d.rating;
+    photoImg = null; els.photo.value = ""; $("photoName").textContent = "No photo chosen"; $("removePhoto").hidden = true;
+    $("fallback").style.display = "none";
+    paintStyleButtons(); paintStarButtons(); paintColourInputs(); markEditing();
+    delete els.status.dataset.keep; draw();
+    document.querySelector("main").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+  function markEditing(){ document.querySelectorAll(".libcard").forEach(c => c.classList.toggle("on", c.dataset.id === current)); }
+
+  // ---------- Download ----------
+  let downloadsApi;
+  const apiReady = (window.claude && typeof window.claude.use === "function")
+    ? window.claude.use("downloads").then(api => (downloadsApi = api)).catch(() => (downloadsApi = null))
+    : Promise.resolve(downloadsApi = null);
+  function fileName(name, st){
+    const n = String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "client";
+    const d = new Date(); const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    return `bbb-review-${n}-${st}-${stamp}.png`;
+  }
+  async function save(blob, filename, onFallback){
+    await Promise.race([apiReady, new Promise(r => setTimeout(r, 3000))]);
+    if (!downloadsApi){ onFallback(); return "fallback"; }
+    try { await downloadsApi.save({filename, data: blob}); return "saved"; }
+    catch(err){ const code = err && err.code; if (code === "declined") return "declined"; if (code === "rate_limited") return "wait"; onFallback(); return "fallback"; }
+  }
+  els.download.addEventListener("click", async () => {
+    draw();
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+    if (!blob){ flash("Something went wrong making the image. Please try again."); return; }
+    flash("Preparing your image...");
+    const out = await save(blob, fileName(els.name.value, style), () => { $("fallbackImg").src = URL.createObjectURL(blob); $("fallback").style.display = "block"; });
+    flash({saved: "Saved. Post it as a story and add a Link sticker with your review link.", declined: "Download cancelled. Press the button again whenever you're ready.", wait: "One moment, then press download again.", fallback: "Use the image below to save it."}[out]);
+  });
+
+  // ---------- Library grid ----------
+  let libLimit = 12;
+  const grid = $("libGrid");
+  function libRows(){
+    const f = $("libFilter").value, q = $("libSearch").value.trim().toLowerCase();
+    return REVIEWS.filter(r => (!f || r.p === f) && (!q || (r.n + " " + r.t).toLowerCase().includes(q)));
+  }
+  function renderLib(){
+    const rows = libRows();
+    $("libCount").textContent = `${Math.min(rows.length, libLimit)} of ${rows.length} cards`;
+    $("libMore").hidden = rows.length <= libLimit;
+    grid.replaceChildren();
+    if (!rows.length){ const p = document.createElement("p"); p.className = "hint"; p.textContent = "No reviews match that."; grid.append(p); return; }
+    rows.slice(0, libLimit).forEach(r => {
+      const fig = document.createElement("figure"); fig.className = "libcard"; fig.dataset.id = r.id;
+      const cv = document.createElement("canvas"); cv.width = 270; cv.height = 480;
+      cv.setAttribute("role", "img"); cv.setAttribute("aria-label", `Review card for ${firstName(r.n)}`);
+      paintOn(cv, cardData(r));
+      const cap = document.createElement("figcaption");
+      const nm = document.createElement("b"); nm.textContent = firstName(r.n) || "Client";
+      const sub = document.createElement("span");
+      const dt = new Date(r.d + "T00:00:00Z");
+      sub.textContent = `${r.p}${isNaN(dt) ? "" : " · " + dt.toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"})}`;
+      cap.append(nm, sub);
+      const acts = document.createElement("div"); acts.className = "libacts";
+      const e = document.createElement("button"); e.type = "button"; e.className = "btn ghost small"; e.textContent = "Edit";
+      e.setAttribute("aria-label", `Edit ${firstName(r.n)}'s card`); e.addEventListener("click", () => edit(r.id));
+      const dl = document.createElement("button"); dl.type = "button"; dl.className = "btn primary small"; dl.textContent = "Download";
+      dl.setAttribute("aria-label", `Download ${firstName(r.n)}'s card`);
+      dl.addEventListener("click", async () => {
+        dl.disabled = true; dl.textContent = "Making...";
+        const big = document.createElement("canvas"); big.width = W; big.height = H;
+        const d = cardData(r); paintOn(big, d);
+        const blob = await new Promise(res => big.toBlob(res, "image/png"));
+        if (!blob){ dl.disabled = false; dl.textContent = "Try again"; return; }
+        const out = await save(blob, fileName(d.name, d.style), () => { const img = document.createElement("img"); img.alt = `Review card for ${d.name}. Press and hold, or right-click, to save.`; img.src = URL.createObjectURL(blob); fig.append(img); });
+        dl.disabled = false; dl.textContent = {saved: "Downloaded", declined: "Download", wait: "Try again", fallback: "Save below"}[out];
+      });
+      acts.append(e, dl);
+      fig.append(cv, cap, acts);
+      grid.append(fig);
+    });
+    markEditing();
+  }
+  $("libFilter").addEventListener("change", () => { libLimit = 12; renderLib(); });
+  $("libSearch").addEventListener("input", () => { libLimit = 12; renderLib(); });
+  $("libMore").addEventListener("click", () => { libLimit += 12; renderLib(); });
+  $("libTotal").textContent = `${REVIEWS.length} reviews: ${REVIEWS.filter(r => r.p === "Google").length} from Google and ${REVIEWS.filter(r => r.p === "Facebook").length} from Facebook.`;
+
+  // ---------- Start once fonts are in ----------
+  draw(); renderLib();
+  const fontLoads = [
+    "700 60px 'Playfair Display SC'", "italic 400 40px Newsreader", "italic 500 40px Newsreader",
+    "italic 600 40px Newsreader", "400 40px Poppins", "500 40px Poppins", "600 40px Poppins"
+  ].map(f => document.fonts.load(f).catch(() => null));
+  Promise.all(fontLoads).then(() => document.fonts.ready).then(() => { draw(); renderLib(); });
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;1,400&display=swap">
+<style id="bbb-brand">
+/* ---------- BBB brand look, shared by every tool in the Business Hub ---------- */
+html:root:root{color-scheme:light;--bbb-navy:#1D1338;--bbb-purple:#46349A;--bbb-gold:#E9C490;--bbb-pink:#FFD3EA;--bbb-paper:#F4FAFC;--bbb-lilac:#E3DFF2;--bbb-line:#E6E3EF;--bbb-soft:#4A4266}
+.bbb-bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #E6E3EF;padding:10px max(4vw,16px);font-family:Poppins,system-ui,sans-serif;box-sizing:border-box;position:relative;z-index:30}
+.bbb-bar .bbb-logo{height:56px;width:auto;display:block;max-width:58vw}
+.bbb-bar .bbb-name{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;font-size:19px;color:#46349A;margin-right:auto;border-left:1px solid #E6E3EF;padding-left:16px;line-height:1.2}
+.bbb-bar .bbb-hub{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:999px;background:#1D1338;color:#fff;text-decoration:none;font:500 14px Poppins,system-ui,sans-serif;white-space:nowrap}
+.bbb-bar .bbb-hub:hover{background:#46349A;color:#fff}
+.bbb-bar .bbb-hub:focus-visible{outline:3px solid #E9C490;outline-offset:2px}
+@media (max-width:560px){.bbb-bar .bbb-logo{height:44px}.bbb-bar .bbb-name{font-size:16px;padding-left:12px}}
+.bbb-banner{background:#1D1338;color:#F4FAFC;border-bottom:4px solid #E9C490;padding:clamp(20px,3vw,32px) max(4vw,16px)}
+.bbb-banner .in{max-width:980px;margin:0 auto}
+.bbb-banner h1{font-family:"Playfair Display SC",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color:#fff}
+.bbb-banner p{margin:8px 0 0;color:#DDD6F5;max-width:640px}
+@media print{.bbb-bar{display:none}}
+
+header.top{background:#1D1338!important;border-bottom:4px solid #E9C490}
+header.top h1{font-family:'Playfair Display SC',Georgia,serif!important;font-weight:400!important}
+header.top p{color:#DDD6F5}
+</style>
+</body>
+</html>
