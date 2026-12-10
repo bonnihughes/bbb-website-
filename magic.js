@@ -70,10 +70,16 @@
 
   function sky() {
     var h1 = document.querySelector('main section h1');
-    if (!h1 || location.pathname.replace(/index\.html$/, '') !== '/') return;
+    if (!h1) return;
     var sec = h1.closest('section');
-    if (!sec || sec.hasAttribute('data-bbb-hero')) return;
-    sec.setAttribute('data-bbb-hero', '');
+    if (!sec || sec.hasAttribute('data-bbb-hero') || sec.querySelector('.bbb-sky')) return;
+    var home = location.pathname.replace(/index\.html$/, '') === '/';
+    if (!home) {
+      // every other page: twinkling stars in its navy opening section
+      var st = (sec.getAttribute('style') || '').replace(/\s/g, '').toLowerCase();
+      if (!/rgb\(29,19,56\)|#1d1338/.test(st) && !sec.classList.contains('rv-hero')) return;
+      sec.classList.add('bbb-starry');
+    } else sec.setAttribute('data-bbb-hero', '');
     var html = '';
     for (var i = 0; i < 60; i++) {
       var s = (Math.random() * 2 + 1).toFixed(1);
@@ -82,7 +88,8 @@
     }
     var skyEl = document.createElement('div'); skyEl.className = 'bbb-sky'; skyEl.setAttribute('aria-hidden', 'true'); skyEl.innerHTML = html;
     var glow = document.createElement('div'); glow.className = 'bbb-glow'; glow.setAttribute('aria-hidden', 'true');
-    sec.insertBefore(glow, sec.firstChild); sec.insertBefore(skyEl, sec.firstChild);
+    if (home) sec.insertBefore(glow, sec.firstChild);
+    sec.insertBefore(skyEl, sec.firstChild);
   }
 
   // enquiry sent: a burst of sparkles over the thank-you message
