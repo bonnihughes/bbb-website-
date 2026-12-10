@@ -32,6 +32,16 @@ a:focus-visible { outline: 3px solid #46349a; outline-offset: 3px; }
 .h5:hover{background: #e9c490 !important; color: #1d1338 !important; border-color: #e9c490 !important}
 .h6:hover{background: #fffaf2 !important}
 .h7:hover{color: #46349a !important}
+
+.bbb-sky{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2e2260 0%,#1d1338 60%,#160e2c 100%);border-radius:0 0 32px 32px;margin:0 -16px;padding:34px 20px 30px}
+.bbb-sky>*{position:relative;z-index:1}
+.bbb-sky::before,.bbb-sky::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-repeat:repeat}
+.bbb-sky::before{background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 88% 46%,#f3d98f 50%,transparent 51%),radial-gradient(1.2px 1.2px at 30% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 62% 30%,#f3d98f 50%,transparent 51%),radial-gradient(1px 1px at 46% 84%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 6% 74%,#f3d98f 50%,transparent 51%),radial-gradient(1px 1px at 94% 88%,#fff 50%,transparent 51%);background-size:260px 300px;animation:bbb-twinkle 4s ease-in-out infinite alternate}
+.bbb-sky::after{background-image:radial-gradient(1px 1px at 22% 40%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 70% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#f3d98f 50%,transparent 51%),radial-gradient(1.2px 1.2px at 84% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 36% 92%,#f3d98f 50%,transparent 51%);background-size:190px 220px;animation:bbb-twinkle 5.5s ease-in-out infinite alternate-reverse}
+@keyframes bbb-twinkle{from{opacity:.35}to{opacity:1}}
+.bbb-sky .bbb-spark{position:absolute;color:#f3d98f;font-size:14px;line-height:1;text-shadow:0 0 8px rgba(243,217,143,.8);animation:bbb-twinkle 3s ease-in-out infinite alternate;z-index:0}
+@media (prefers-reduced-motion:reduce){.bbb-sky::before,.bbb-sky::after,.bbb-sky .bbb-spark{animation:none}}
+.bbb-sky .h0:hover{background:#e9c490!important;border-color:#e9c490!important;color:#1d1338!important}
 </style>
 </head>
 <body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NV3C6N7N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -39,29 +49,30 @@ a:focus-visible { outline: 3px solid #46349a; outline-offset: 3px; }
 
   <p style="background: #1d1338; color: #f4fafc; font-size: 12px; font-weight: 500; letter-spacing: .05em; text-align: center; padding: 10px 16px">ABTA P8607 · ATOL 12851 protected · Expert planning at no extra cost</p>
 
-  <main style="max-width: 480px; margin: 0 auto; padding: 32px 16px 40px; display: flex; flex-direction: column; gap: 36px">
+  <main style="max-width: 480px; margin: 0 auto; padding: 0 16px 40px; display: flex; flex-direction: column; gap: 36px">
 
-    <section aria-labelledby="bio-h" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
-      <img src="/images/bbb-portrait-436e9c.jpg" alt="Bonni Hughes, Disney travel specialist" style="width: 124px; height: 124px; object-fit: cover; border-radius: 999px; border: 3px solid #e9c490">
-      <img src="/images/brand/bbb-logo.png" alt="Bibbidi Bobbidi Bonni, family travel fairy godmother" style="width: 230px; height: auto">
-      <p style="font-family: 'Playfair Display SC', Georgia, serif; font-size: 14px; font-weight: 700; letter-spacing: .05em; color: #1d1338">Your Travel Fairy Godmother</p>
-      <h1 id="bio-h" style="font-size: 26px; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance">Stress-free Disney holiday planning for busy UK families</h1>
-      <p style="font-size: 15.5px; line-height: 1.65; max-width: 38ch; text-wrap: pretty">At Disneyland Paris every month and at Walt Disney World every year. Expert planning at no extra cost, and support from your first message to your welcome home.</p>
+    <section aria-labelledby="bio-h" class="bbb-sky" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+      <span class="bbb-spark" aria-hidden="true" style="top:22px;left:12%">✦</span><span class="bbb-spark" aria-hidden="true" style="top:64px;right:10%;font-size:18px;animation-delay:1.2s">✦</span><span class="bbb-spark" aria-hidden="true" style="top:46%;left:6%;font-size:11px;animation-delay:.6s">✦</span><span class="bbb-spark" aria-hidden="true" style="bottom:90px;right:7%;font-size:12px;animation-delay:2s">✦</span>
+      <img src="/images/bbb-portrait-436e9c.jpg" alt="Bonni Hughes, Disney travel specialist" style="width: 124px; height: 124px; object-fit: cover; border-radius: 999px; border: 3px solid #e9c490; box-shadow: 0 0 0 6px rgba(233,196,144,.15), 0 0 40px 6px rgba(233,196,144,.35)">
+      <img src="/images/brand/bbb-logo-sticker.png" alt="Bibbidi Bobbidi Bonni, family travel fairy godmother" width="640" height="216" style="width: 280px; height: auto; filter: drop-shadow(0 0 14px rgba(243,217,143,.25))">
+      <p style="font-family: 'Playfair Display SC', Georgia, serif; font-size: 14px; font-weight: 700; letter-spacing: .05em; color: #e9c490">✦ Your Travel Fairy Godmother ✦</p>
+      <h1 id="bio-h" style="color: #fff; font-size: 26px; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance">Stress-free Disney holiday planning for busy UK families</h1>
+      <p style="color: #ddd6f5; font-size: 15.5px; line-height: 1.65; max-width: 38ch; text-wrap: pretty">At Disneyland Paris every month and at Walt Disney World every year. Expert planning at no extra cost, and support from your first message to your welcome home.</p>
       <div style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e6e3ef; border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 500; color: #1d1338">
         <svg width="78" height="14" viewBox="0 0 78 14" role="img" aria-label="Five stars"><g fill="#e9c490" stroke="#c99a5a" stroke-width=".8"><path d="M7 1l1.8 3.9 4.2.5-3.1 2.9.8 4.2L7 10.4 3.3 12.5l.8-4.2L1 5.4l4.2-.5z"></path><path transform="translate(16 0)" d="M7 1l1.8 3.9 4.2.5-3.1 2.9.8 4.2L7 10.4 3.3 12.5l.8-4.2L1 5.4l4.2-.5z"></path><path transform="translate(32 0)" d="M7 1l1.8 3.9 4.2.5-3.1 2.9.8 4.2L7 10.4 3.3 12.5l.8-4.2L1 5.4l4.2-.5z"></path><path transform="translate(48 0)" d="M7 1l1.8 3.9 4.2.5-3.1 2.9.8 4.2L7 10.4 3.3 12.5l.8-4.2L1 5.4l4.2-.5z"></path><path transform="translate(64 0)" d="M7 1l1.8 3.9 4.2.5-3.1 2.9.8 4.2L7 10.4 3.3 12.5l.8-4.2L1 5.4l4.2-.5z"></path></g></svg>
         <span>5-star rated from 89 reviews</span>
       </div>
       <nav aria-label="Social" style="display: flex; gap: 10px">
-        <a href="https://www.instagram.com/bibbidibobbidibonni" aria-label="Instagram" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1d1338; border-radius: 999px; color: #1d1338" class="h0">
+        <a href="https://www.instagram.com/bibbidibobbidibonni" aria-label="Instagram" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #e9c490; border-radius: 999px; color: #e9c490" class="h0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg>
         </a>
-        <a href="https://www.tiktok.com/@bibbidibobbidibonni" aria-label="TikTok" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1d1338; border-radius: 999px; color: #1d1338" class="h0">
+        <a href="https://www.tiktok.com/@bibbidibobbidibonni" aria-label="TikTok" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #e9c490; border-radius: 999px; color: #e9c490" class="h0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"></path></svg>
         </a>
-        <a href="https://www.facebook.com/bibbidibobbidibonni" aria-label="Facebook" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1d1338; border-radius: 999px; color: #1d1338" class="h0">
+        <a href="https://www.facebook.com/bibbidibobbidibonni" aria-label="Facebook" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #e9c490; border-radius: 999px; color: #e9c490" class="h0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg>
         </a>
-        <a href="mailto:bonnihughes@thegood.co.uk" aria-label="Email Bonni" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #1d1338; border-radius: 999px; color: #1d1338" class="h0">
+        <a href="mailto:bonnihughes@thegood.co.uk" aria-label="Email Bonni" style="width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #e9c490; border-radius: 999px; color: #e9c490" class="h0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg>
         </a>
       </nav>
@@ -94,17 +105,17 @@ a:focus-visible { outline: 3px solid #46349a; outline-offset: 3px; }
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a></li>
         <li><a href="https://canva.link/x2znrmbgculmo45" style="display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e6e3ef; border-radius: 16px; padding: 14px 16px" class="h4">
-          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span>
+          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11l2-1.5V7h2v2h2V5l2-2 2 2v4h2V7h2v2.5l2 1.5v10z"></path><path d="M10 21v-4a2 2 0 0 1 4 0v4"></path></svg></span>
           <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15.5px; font-weight: 600; color: #1d1338">Disneyland Paris Masterclass (101)</span><span style="font-size: 13px; color: #5a5276">Everything a first-timer needs to know</span></span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a></li>
       <li><a href="https://bibbidibobbidibonni.co.uk/quiz" style="display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e6e3ef; border-radius: 16px; padding: 14px 16px" class="h4">
-          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span>
-          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15.5px; font-weight: 600; color: #1d1338">Which Disney adventure is yours?</span><span style="font-size: 13px; color: #5a5276">Find your perfect Disney holiday</span></span>
+          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15.5px; font-weight: 600; color: #1d1338">Which holiday is yours?</span><span style="font-size: 13px; color: #5a5276">Find your perfect Disney holiday</span></span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a></li>
         <li><a href="https://bibbidibobbidibonni.co.uk/travel-guides" style="display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #e6e3ef; border-radius: 16px; padding: 14px 16px" class="h4">
-          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span>
+          <span style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: #f4fafc; border-radius: 12px; color: #1d1338"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path><path d="M9 8h7"></path></svg></span>
           <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15.5px; font-weight: 600; color: #1d1338">Travel tips &amp; guides</span><span style="font-size: 13px; color: #5a5276">Meal plans, first trips and money-saving tips</span></span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d1338" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
         </a></li>
