@@ -130,3 +130,7 @@ a.scp1[href*="enquir"]{border:2px solid #E9C490!important;box-shadow:0 5px 0 #B8
 a.scp1[href*="enquir"]:hover{transform:translateY(-2px);box-shadow:0 7px 0 #B8945A!important}
 a.scp1[href*="enquir"]:active{transform:translateY(3px);box-shadow:0 2px 0 #B8945A!important}
 @media (prefers-reduced-motion:reduce){a.scp1[href*="enquir"]{transition:none}a.scp1[href*="enquir"]:hover,a.scp1[href*="enquir"]:active{transform:none}}
+
+/* Free groups link in the top bar: own line on phones */
+@media (max-width:600px){.bbb-topgroups{display:block;margin-top:2px}.bbb-topgroups>a{font-size:12.5px}}
+.bbb-topgroups{white-space:nowrap}
