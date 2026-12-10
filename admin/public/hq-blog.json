@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:35:57Z",
+ "updated": "2026-12-10T10:24:43Z",
  "plan_url": "https://claude.ai/artifact/6WTSANvb5ttrsmkjLgMXbA",
  "posts": [
   {
@@ -7,9 +7,9 @@
    "title": "Disneyland Paris at Christmas 2026: The Fairy Godmother's Survival Guide",
    "type": "Blog",
    "destination": "Disneyland Paris",
-   "status": "Preview",
-   "preview": "https://bibbidibobbidibonni.co.uk/blog/disneyland-paris-christmas-2026",
-   "live": null
+   "status": "Live",
+   "preview": null,
+   "live": "https://bibbidibobbidibonni.co.uk/blog/disneyland-paris-christmas-2026"
   },
   {
    "date": "2026-12-14",
