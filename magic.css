@@ -139,3 +139,6 @@ a.scp1[href*="enquir"]:active{transform:translateY(3px);box-shadow:0 2px 0 #B894
 .bbb-starry{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 30%,#2e2260 0%,#1d1338 55%,#160e2c 100%)!important}
 .bbb-starry > :not(.bbb-sky){position:relative;z-index:1}
 .bbb-starry .bbb-sky i{opacity:.35}
+
+/* Footer partner logos: matching white badges with a soft gold glow */
+img[src*="bbb-atol-6c2c95"][style*="padding"],img[src*="bbb-advantage-3a728d"][style*="padding"]{height:58px!important;width:auto!important;background:#fff!important;padding:9px 16px!important;border-radius:14px;border:1.5px solid rgba(233,196,144,.75);box-shadow:0 0 0 4px rgba(233,196,144,.1),0 0 22px rgba(233,196,144,.28);box-sizing:content-box}
