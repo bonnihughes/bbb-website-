@@ -3,6 +3,8 @@
   "name": "bbb-website",
   "main": "cf-worker.js",
   "compatibility_date": "2026-12-01",
+  // client quotes come from the bbb-quotes worker (deploy that one first)
+  "services": [{ "binding": "QUOTES", "service": "bbb-quotes" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

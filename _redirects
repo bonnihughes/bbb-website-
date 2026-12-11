@@ -9,8 +9,6 @@ http://bio.bibbidibobbidibonni.co.uk/*  https://bio.bibbidibobbidibonni.co.uk/:s
 /reviews/google  https://g.page/r/CeVHKQZVmGvDEBM/review   302
 /facebookreview  https://www.facebook.com/bibbidibobbidibonni/reviews   302
 /facebook-review  https://www.facebook.com/bibbidibobbidibonni/reviews   302
-/quote/*    https://bbb-quotes.netlify.app/q/:splat   200
-/q/*  https://bbb-quotes.netlify.app/q/:splat  200
 # Other domains and www all go to the main address
 https://bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!
 http://bibbidibobbidibonni.com/*  https://bibbidibobbidibonni.co.uk/:splat  301!

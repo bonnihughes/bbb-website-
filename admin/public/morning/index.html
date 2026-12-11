@@ -237,7 +237,7 @@ async function listCal(cal,startS,endD,retried){
     throw err;
   }
 }
-const cleanDesc=d=>{const t=document.createElement('div');t.innerHTML=String(d||'').replace(/<br\s*\/?>/gi,'\n');return (t.textContent||'').replace(/\u00a0/g,' ')};
+const cleanDesc=d=>{const t=new DOMParser().parseFromString(String(d||'').replace(/<br\s*\/?>/gi,'\n'),'text/html');return (t.body.textContent||'').replace(/\u00a0/g,' ')};
 const evDay=ev=>(ev.start&&(ev.start.date||(ev.start.dateTime||'').slice(0,10)))||'';
 const isOwn=ev=>/BONITAHUGHES19@GMAIL\.COM/i.test(ev.description||'');
 function group(evs,target){
