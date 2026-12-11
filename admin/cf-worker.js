@@ -16,7 +16,8 @@ import syncHourly from './netlify/functions/sync-hourly.mjs';
 const routes = [[accpw, accpwC], [blob, blobC], [google, googleC], [mm, mmC], [source, sourceC], [status, statusC], [store, storeC], [sync, syncC]]
   .flatMap(([fn, c]) => [].concat(c.path).map((p) => [p.endsWith('/*') ? { prefix: p.slice(0, -1) } : { exact: p }, fn]));
 const match = (path) => { for (const [m, fn] of routes) if (m.exact ? path === m.exact : path.startsWith(m.prefix)) return fn; return null; };
-const CALENDAR = 'https://bonnicalendar.netlify.app';
+// content calendar: the bonnicalendar worker, reached through the service binding CALENDAR
+const CALENDAR = 'https://bonnicalendar.internal';
 
 // Checks Cloudflare Access's signed sign-in token, so the email can't be faked by anyone who reaches
 // the worker another way. Needs two Cloudflare settings (Variables): CF_ACCESS_TEAM (e.g. bbb, from
@@ -43,14 +44,9 @@ async function accessEmail(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    // Content calendar, shown here behind the admin site's sign-in (as Netlify did)
-    if (url.pathname === '/calendar' || url.pathname.startsWith('/calendar/')) {
-      const t = new URL(url.pathname.replace(/^\/calendar\/?/, '/') + url.search, CALENDAR);
-      const r = await fetch(t, { headers: { 'user-agent': request.headers.get('user-agent') || '' } });
-      return new Response(r.body, r);
-    }
     const fn = match(url.pathname);
-    if (!fn) return env.ASSETS.fetch(request);
+    const isCal = url.pathname === '/calendar' || url.pathname.startsWith('/calendar/');
+    if (!fn && !isCal) return env.ASSETS.fetch(request);
     const allowed = String(env.ALLOWED_EMAIL || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
     // the testing switch only works on this computer, never on the real address
     const local = env.LOCAL_TEST && /^(localhost|127\.0\.0\.1)$/.test(url.hostname);
@@ -58,6 +54,12 @@ export default {
     if (env.CF_ACCESS_TEAM && env.CF_ACCESS_AUD) { try { who = await accessEmail(request, env); } catch { who = ''; } }
     else who = String(request.headers.get('cf-access-authenticated-user-email') || '').toLowerCase();
     if (!local && (!who || !allowed.includes(who))) return new Response(JSON.stringify({ error: 'Not signed in' }), { status: 403, headers: { 'content-type': 'application/json' } });
+    // Content calendar, shown here only to the signed-in emails above
+    if (isCal) {
+      const t = new URL(url.pathname.replace(/^\/calendar\/?/, '/') + url.search, CALENDAR);
+      const r = await env.CALENDAR.fetch(new Request(t, { headers: { 'user-agent': request.headers.get('user-agent') || '' } }));
+      const res = new Response(r.body, r); res.headers.set('cache-control', 'no-store'); return res;
+    }
     try { return await fn(request, { env, ctx }); }
     catch (e) { console.error('[admin]', url.pathname, e && e.name); return new Response(JSON.stringify({ error: 'Something went wrong' }), { status: 500, headers: { 'content-type': 'application/json' } }); }
   },
