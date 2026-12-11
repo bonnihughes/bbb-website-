@@ -18,6 +18,28 @@ const routes = [[accpw, accpwC], [blob, blobC], [google, googleC], [mm, mmC], [s
 const match = (path) => { for (const [m, fn] of routes) if (m.exact ? path === m.exact : path.startsWith(m.prefix)) return fn; return null; };
 const CALENDAR = 'https://bonnicalendar.netlify.app';
 
+// Checks Cloudflare Access's signed sign-in token, so the email can't be faked by anyone who reaches
+// the worker another way. Needs two Cloudflare settings (Variables): CF_ACCESS_TEAM (e.g. bbb, from
+// bbb.cloudflareaccess.com) and CF_ACCESS_AUD (the Application Audience tag in Zero Trust > Access > Applications).
+const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
+let jwks = null;
+async function accessEmail(request, env) {
+  const token = request.headers.get('cf-access-jwt-assertion') || '';
+  const [h, p, sig] = token.split('.');
+  if (!h || !p || !sig) return '';
+  const head = JSON.parse(new TextDecoder().decode(b64u(h)));
+  const body = JSON.parse(new TextDecoder().decode(b64u(p)));
+  const issuer = `https://${env.CF_ACCESS_TEAM}.cloudflareaccess.com`;
+  if (!jwks || jwks.at < Date.now() - 3600e3) jwks = { at: Date.now(), keys: (await (await fetch(issuer + '/cdn-cgi/access/certs')).json()).keys || [] };
+  const jwk = jwks.keys.find((k) => k.kid === head.kid);
+  if (!jwk || head.alg !== 'RS256') return '';
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sig), new TextEncoder().encode(h + '.' + p));
+  const aud = [].concat(body.aud || []);
+  if (!ok || body.iss !== issuer || !aud.includes(env.CF_ACCESS_AUD) || !(body.exp * 1000 > Date.now())) return '';
+  return String(body.email || '').toLowerCase();
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -30,10 +52,14 @@ export default {
     const fn = match(url.pathname);
     if (!fn) return env.ASSETS.fetch(request);
     const allowed = String(env.ALLOWED_EMAIL || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
-    const who = String(request.headers.get('cf-access-authenticated-user-email') || '').toLowerCase();
-    if (!env.LOCAL_TEST && (!who || !allowed.includes(who))) return new Response(JSON.stringify({ error: 'Not signed in' }), { status: 403, headers: { 'content-type': 'application/json' } });
+    // the testing switch only works on this computer, never on the real address
+    const local = env.LOCAL_TEST && /^(localhost|127\.0\.0\.1)$/.test(url.hostname);
+    let who = '';
+    if (env.CF_ACCESS_TEAM && env.CF_ACCESS_AUD) { try { who = await accessEmail(request, env); } catch { who = ''; } }
+    else who = String(request.headers.get('cf-access-authenticated-user-email') || '').toLowerCase();
+    if (!local && (!who || !allowed.includes(who))) return new Response(JSON.stringify({ error: 'Not signed in' }), { status: 403, headers: { 'content-type': 'application/json' } });
     try { return await fn(request, { env, ctx }); }
-    catch (e) { return new Response(JSON.stringify({ error: e.message || 'Something went wrong' }), { status: 500, headers: { 'content-type': 'application/json' } }); }
+    catch (e) { console.error('[admin]', url.pathname, e && e.name); return new Response(JSON.stringify({ error: 'Something went wrong' }), { status: 500, headers: { 'content-type': 'application/json' } }); }
   },
   async scheduled(event, env, ctx) { ctx.waitUntil(syncHourly(new Request('https://admin.bibbidibobbidibonni.co.uk/'), { env, ctx })); },
 };
