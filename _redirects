@@ -31,3 +31,5 @@ http://www.bibbidibobbidibonni.co.uk/*  https://bibbidibobbidibonni.co.uk/:splat
 /quote  /enquiry  301
 /free-quote  /enquiry  301
 /destinations  /#destinations  301
+/meal-plan-quiz  /meal-plan-quiz/  301
+/mealplanquiz  /meal-plan-quiz/  301
